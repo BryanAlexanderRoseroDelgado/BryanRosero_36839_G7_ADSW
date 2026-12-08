@@ -1,0 +1,5 @@
+L00412021 "Rosero" "Bryan" "bryan.rosero@espe.edu.ec" 16.50 17.20 18.30 17.33 "APROBADO"
+L00007077 "Ruiz Robalino" "Jenny" "jenny.ruiz@espe.edu.ec" 14.00 15.50 16.00 15.17 "APROBADO"
+L00123456 "Perez" "Juan Carlos" "juan.perez@espe.edu.ec" 11.50 12.00 13.00 12.17 "NO APROBADO"
+L00654321 "Gomez" "Maria Elena" "maria.gomez@espe.edu.ec" 13.90 14.00 14.00 13.97 "NO APROBADO"
+
