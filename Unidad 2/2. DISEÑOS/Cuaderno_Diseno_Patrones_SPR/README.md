@@ -1,6 +1,6 @@
 # Cuaderno de Diseño — Patrones de Diseño (Backlog SPR + GI)
 
-Carpeta central con la documentación de diseño orientada a objetos (sin capas arquitectónicas ni infraestructura), diagramas PlantUML, código Java 21 verificable y presentación funcional P.A.R.A. enfocados exclusivamente en los requisitos priorizados de `backlog1G7.xlsx`.
+Carpeta central con la documentación de diseño orientada a objetos (sin capas arquitectónicas ni infraestructura), diagramas PlantUML, código Java 21 verificable y presentación funcional P.A.R.A. enfocados exclusivamente en los requisitos priorizados de `backlog1G7_v2.xlsx` (segunda versión alineada con los sprints de Jira).
 
 ## Patrones implementados (3 patrones sin capas)
 
@@ -14,3 +14,4 @@ Carpeta central con la documentación de diseño orientada a objetos (sin capas 
 - `diagramas/`: Código `.puml` y diagramas `.png` compilados.
 - `codigo_ejemplo/`: Código Java compilable (`adapter/`, `strategy/`, `state/`).
 - `presentacion_G7/`: Presentación Beamer (`presentacion_G7.pdf` y `.tex`).
+
