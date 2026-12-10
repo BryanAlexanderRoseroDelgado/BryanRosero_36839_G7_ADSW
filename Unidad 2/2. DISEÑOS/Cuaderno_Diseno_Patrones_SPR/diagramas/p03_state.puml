@@ -1,5 +1,5 @@
 @startuml
-title Patrón State - Control Estricto del Ciclo de Vida del Pedido (SPR)
+title Patrón State - Ciclo de Vida del Pago y Liberación de Pedido o Reserva (RF-038, RF-040)
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam roundcorner 6
@@ -15,77 +15,68 @@ skinparam note {
   FontSize 10
 }
 
-class Pedido <<Context>> {
-  - idPedido : String
-  - ubicacionEntrega : String
-  - pagoAsociado : boolean
-  - stockLiberado : boolean
-  - reembolsoSolicitado : boolean
-  - horaDespacho : String
-  - estadoActual : EstadoPedido
-  + Pedido(idPedido : String, ubicacionEntrega : String, pagoAsociado : boolean)
-  + cambiarEstado(nuevoEstado : EstadoPedido) : void
-  + preparar() : void
-  + despachar() : void
-  + entregar() : void
-  + cancelar() : void
+class Pago <<Context>> {
+  - idPago : String
+  - idRecursoAsociado : String
+  - metodoPago : String
+  - monto : double
+  - referenciaBanco : String
+  - recursoLiberado : boolean
+  - estadoActual : EstadoPago
+  + Pago(idPago : String, idRecursoAsociado : String, metodoPago : String, monto : double)
+  + cambiarEstado(nuevoEstado : EstadoPago) : void
+  + confirmar(validadoBancariamente : boolean, referenciaBanco : String) : void
+  + rechazar(motivo : String) : void
+  + expirarPorTiempo() : void
+  + reembolsar() : void
   + obtenerNombreEstado() : String
 }
 
-interface EstadoPedido <<State>> {
-  + preparar(pedido : Pedido) : void
-  + despachar(pedido : Pedido) : void
-  + entregar(pedido : Pedido) : void
-  + cancelar(pedido : Pedido) : void
+interface EstadoPago <<State>> {
+  + confirmar(pago : Pago, validado : boolean, referencia : String) : void
+  + rechazar(pago : Pago, motivo : String) : void
+  + expirarPorTiempo(pago : Pago) : void
+  + reembolsar(pago : Pago) : void
   + nombreEstado() : String
 }
 
-class EstadoPendiente <<ConcreteState>> {
-  + preparar(pedido : Pedido) : void
-  + cancelar(pedido : Pedido) : void
+class EstadoPagoPendiente <<ConcreteState>> {
+  + confirmar(pago : Pago, validado : boolean, referencia : String) : void
+  + rechazar(pago : Pago, motivo : String) : void
+  + expirarPorTiempo(pago : Pago) : void
   + nombreEstado() : String
 }
 
-class EstadoEnPreparacion <<ConcreteState>> {
-  + despachar(pedido : Pedido) : void
+class EstadoPagoConfirmado <<ConcreteState>> {
+  + reembolsar(pago : Pago) : void
   + nombreEstado() : String
 }
 
-class EstadoDespachado <<ConcreteState>> {
-  + entregar(pedido : Pedido) : void
+class EstadoPagoRechazado <<ConcreteState>> {
   + nombreEstado() : String
 }
 
-class EstadoEntregado <<ConcreteState>> {
+class EstadoPagoReembolsado <<ConcreteState>> {
   + nombreEstado() : String
 }
 
-class EstadoCancelado <<ConcreteState>> {
-  + nombreEstado() : String
-}
+Pago o--> "1" EstadoPago : estadoActual
+EstadoPago <|.. EstadoPagoPendiente
+EstadoPago <|.. EstadoPagoConfirmado
+EstadoPago <|.. EstadoPagoRechazado
+EstadoPago <|.. EstadoPagoReembolsado
 
-Pedido o--> "1" EstadoPedido : estadoActual
-EstadoPedido <|.. EstadoPendiente
-EstadoPedido <|.. EstadoEnPreparacion
-EstadoPedido <|.. EstadoDespachado
-EstadoPedido <|.. EstadoEntregado
-EstadoPedido <|.. EstadoCancelado
-
-note right of Pedido
-  RF-034, RF-035 y RF-037:
-  Secuencia lineal estricta:
-  pendiente -> en preparacion -> despachado -> entregado.
-  Rechaza el 100% de saltos inválidos.
+note right of EstadoPagoPendiente
+  Backlog RF-038 y RF-040:
+  - Inicia en pendiente (expira a los 15 min
+    liberando pedido RF-030 o reserva RF-022).
+  - Nunca confirma transferencia sin validación
+    bancaria válida (RF-040).
 end note
 
-note bottom of EstadoPendiente
-  Solo en estado pendiente el cliente
-  puede cancelar (RF-037):
-  libera stock y solicita reembolso.
-end note
-
-note bottom of EstadoEntregado
-  Estados terminales (Entregado / Cancelado):
-  rechazan cualquier transición posterior.
+note bottom of EstadoPagoConfirmado
+  Solo un pago confirmado puede pasar a
+  reembolsado (RF-038). Rechazado y
+  Reembolsado son estados terminales.
 end note
 @enduml

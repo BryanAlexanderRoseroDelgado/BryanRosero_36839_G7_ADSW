@@ -1,0 +1,80 @@
+@startuml
+title Patrón Strategy - Generación y Exportación de Reportes en PDF y Excel (RF-044)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #1E293B
+  FontSize 11
+}
+skinparam note {
+  BackgroundColor #FEF9C3
+  BorderColor #A16207
+  FontSize 10
+}
+
+class GeneradorReportes <<Context>> {
+  - estrategiaExportacion : EstrategiaExportacion
+  + GeneradorReportes(estrategiaExportacion : EstrategiaExportacion)
+  + establecerEstrategia(estrategia : EstrategiaExportacion) : void
+  + generarYExportar(tipo : TipoReporte, inicio : LocalDate, fin : LocalDate, metodoPago : String) : String
+  - calcularIngresosNetos(confirmadosTienda : double, confirmadosCanchas : double, devoluciones : double) : double
+}
+
+interface EstrategiaExportacion <<Strategy>> {
+  + exportar(datos : DatosReporte) : String
+  + obtenerFormato() : String
+}
+
+class ExportacionPDFStrategy <<ConcreteStrategy>> {
+  + exportar(datos : DatosReporte) : String
+  + obtenerFormato() : String
+}
+
+class ExportacionExcelStrategy <<ConcreteStrategy>> {
+  + exportar(datos : DatosReporte) : String
+  + obtenerFormato() : String
+}
+
+class DatosReporte <<DomainEntity>> {
+  - tipoReporte : TipoReporte
+  - fechaInicio : LocalDate
+  - fechaFin : LocalDate
+  - filtroMetodoPago : String
+  - filas : List<String>
+  - totalTienda : double
+  - totalCanchas : double
+  - totalNeto : double
+  + validarRangoMaximoUnMes() : void
+}
+
+enum TipoReporte {
+  PRODUCTOS
+  PEDIDOS
+  RESERVAS
+  INGRESOS
+}
+
+GeneradorReportes o--> "1" EstrategiaExportacion : delega formato
+EstrategiaExportacion <|.. ExportacionPDFStrategy
+EstrategiaExportacion <|.. ExportacionExcelStrategy
+GeneradorReportes ..> DatosReporte : construye
+EstrategiaExportacion ..> DatosReporte : exporta
+DatosReporte --> "1" TipoReporte : clasifica
+
+note right of GeneradorReportes
+  Backlog RF-044 (RF-044-1):
+  4 reportes independientes con filtro
+  de fecha (<= 1 mes) y método de pago.
+  Ingresos = confirmados - devoluciones
+  (separado tienda y canchas) en < 5 s.
+end note
+
+note bottom of ExportacionPDFStrategy
+  Backlog RF-044-2:
+  Intercambia exportación PDF o Excel
+  en ejecución sin condicionales if/else.
+end note
+@enduml

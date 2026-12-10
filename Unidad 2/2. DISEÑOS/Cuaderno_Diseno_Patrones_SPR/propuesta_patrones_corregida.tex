@@ -57,7 +57,7 @@
       {\bfseries\fontsize{10.5pt}{13.5pt}\selectfont
       PROPUESTA DE PATRONES DE DISEÑO\par
       \vspace{1pt}
-      JUSTIFICADA CON EL SRS (SPR + GI),\par
+      JUSTIFICADA CON EL BACKLOG SPR,\par
       \vspace{1pt}
       CARRERA: ING. DE SOFTWARE,\par
       \vspace{1pt}
@@ -88,98 +88,84 @@
 {\bfseries\fontsize{12pt}{14pt}\selectfont A.-\quad OBJETIVO.-}
 
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
-  \item Proponer y justificar la aplicación de tres patrones de diseño orientados a objetos (\textbf{Adapter}, \textbf{Observer} y \textbf{State}) para el \textit{Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR)} con su módulo de \textit{Gestión de Ingresos (GI)}, estableciendo trazabilidad directa con los requisitos funcionales y no funcionales del SRS v4.0 (\bcode{G2\_SRS29148\_30719.pdf}).
-  \item Delimitar el alcance de diseño exclusivamente al nivel de clases, interfaces y relaciones de cada patrón, excluyendo capas de arquitectura, detalles de infraestructura y patrones descartados bajo los principios \textbf{KISS} y \textbf{YAGNI}.
-  \item Servir como documento maestro de justificación dentro del \textit{Cuaderno de Diseño} enlazando los tres informes independientes (patrón por patrón) con su definición en PlantUML, diagramas y código Java de ejemplo.
+  \item Proponer y justificar tres patrones de diseño orientados a objetos (\textbf{Adapter}, \textbf{Strategy} y \textbf{State}) enfocados exclusivamente en resolver los requisitos e historias de usuario priorizadas en el archivo de Backlog del proyecto (\bcode{backlog1G7.xlsx}) y trazados con el SRS v4.0 (\bcode{G2\_SRS29148\_30719.pdf}).
+  \item Evaluar los nueve requisitos del Backlog (\textbf{RF-002}, \textbf{RF-007}, \textbf{RF-010}, \textbf{RF-022}, \textbf{RF-023}, \textbf{RF-030}, \textbf{RF-038}, \textbf{RF-040} y \textbf{RF-044}) para aplicar patrones únicamente donde aportan valor real, descartando sobre-ingeniería y capas arquitectónicas en esta entrega.
+  \item Conectar esta propuesta con los tres informes independientes del \textit{Cuaderno de Diseño} (uno por patrón), sus diagramas PlantUML y su implementación de ejemplo en Java 21.
 \end{enumerate}
 
 \vspace{0.25cm}
 
 {\bfseries\fontsize{12pt}{14pt}\selectfont B.-\quad DESARROLLO.-}
 
-\textbf{1. Alcance del Diseño y Criterio de Selección (3 Patrones sin Capas de Arquitectura)}
+\textbf{1. Cobertura Completa de los Requisitos del Backlog (\bcode{backlog1G7.xlsx})}
 
-El proyecto \textbf{SPR + GI} automatiza la reserva de canchas deportivas, pedidos de productos desde las gradas con ubicación GPS o sectorización, control de inventario y cobros en efectivo o transferencia bancaria. Siguiendo el lineamiento académico del \textit{Cuaderno de Diseño}, esta propuesta:
-\begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Se acota a tres patrones GoF:} \textbf{Adapter} (Estructural), \textbf{Observer} (Comportamental) y \textbf{State} (Comportamental), atacando los tres problemas de mayor riesgo técnico especificados en el SRS v4.0 sin caer en sobre-ingeniería.
-  \item \textbf{Excluye capas de arquitectura e infraestructura:} No se modelan capas de presentación, lógica de negocio, persistencia ni transacciones de base de datos; por esa razón se excluye también \textit{Facade} en esta entrega.
-  \item \textbf{Separa la documentación:} Cada patrón cuenta además con su documento independiente en el Cuaderno de Diseño para evitar ambigüedades al consultar trazabilidad, diagramas PlantUML o código fuente.
-\end{itemize}
-
-\textbf{2. Matriz Maestra de Justificación con Requerimientos del SRS v4.0}
-
-La \textbf{Tabla 1} resume exactamente qué requisitos del documento \bcode{G2\_SRS29148\_30719.pdf} justifican cada patrón seleccionado.
+El Backlog priorizado del Grupo 7 contiene exactamente nueve requisitos distribuidos en tres Sprints de implementación. Para respetar el alcance sin diseño de capas arquitectónicas y evitar patrones innecesarios (\textbf{KISS} y \textbf{YAGNI}), en la \textbf{Tabla 1} se analiza cada historia del Backlog y se justifica dónde interviene un patrón GoF y dónde basta una implementación directa.
 
 \begin{center}
-{\bfseries\small Tabla 1: Justificación de los 3 patrones propuestos frente a requisitos del SRS v4.0}\par\vspace{3pt}
+{\bfseries\small Tabla 1: Análisis de los 9 requisitos del Backlog frente a patrones de diseño}\par\vspace{3pt}
 \renewcommand{\arraystretch}{1.15}
-{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}p{2.75cm}|>{\raggedright\arraybackslash}p{4.2cm}|Y|}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{4.35cm}|Y|}
   \hline
-  \rowcolor{headgray} \textbf{Patrón (Tipo)} & \textbf{Requisitos SRS} & \textbf{Exigencia / Métrica del SRS} & \textbf{Justificación de Diseño} \\
+  \rowcolor{headgray} \textbf{Sprint} & \textbf{Req.} & \textbf{Historia / Criterio en Backlog} & \textbf{Decisión de Diseño} \\
   \hline
-  \textbf{Adapter} \newline (Estructural) & \textbf{RF-040}, \textbf{RF-041}, \textbf{RNF-009}, \textbf{RNF-013}, \textbf{RNF-020} & Integración con Banco Pichincha y \textit{sandbox} (3 casos); espera máx. 5\,s, hasta 2 reintentos, idempotencia y referencia con marca de tiempo no editable. & Aísla contratos incompatibles del SDK externo tras \bcode{ServicioBancario} e intercambia \bcode{AdaptadorSandbox} en pruebas sin tocar la lógica de cobro. \\
+  Sprint 1 & \textbf{RF-002} & Login, roles y bloqueo de 5 min tras 5 fallos; cifrado \textit{bcrypt} (\textbf{RNF-001}). & \textbf{Sin patrón GoF:} validación directa de credenciales y contador de intentos fallidos. \\
   \hline
-  \textbf{Observer} \newline (Comportamental) & \textbf{RF-032}, \textbf{RNF-011}, \textbf{RF-011}, \textbf{RNF-012} & Alerta visual/sonora de nuevo pedido a todos los vendedores activos en $\le 5\text{ s}$ (hasta 3 reintentos) y alerta de stock mínimo en $\le 1\text{ min}$. & Desacopla el evento de nuevo pedido mediante \bcode{GestorEventosPedido} y \bcode{ObservadorPedido}, disparando alertas de vendedor y control de umbral sin mezclar canchas (\textbf{RF-020}). \\
+  Sprint 1 & \textbf{RF-007} & Registro de productos (precio 2 decimales, nombre único por categoría). & \textbf{Sin patrón GoF:} validación directa de campos y unicidad en catálogo plano. \\
   \hline
-  \textbf{State} \newline (Comportamental) & \textbf{RF-034}, \textbf{RF-035}, \textbf{RF-037} & Secuencia lineal \texttt{pendiente} $\rightarrow$ \texttt{en preparación} $\rightarrow$ \texttt{despachado} $\rightarrow$ \texttt{entregado}; 100\% rechazo de saltos; hora exacta de despacho; cancelar solo en \texttt{pendiente}. & Encapsula cada estado en una clase \bcode{Estado*} eliminando bloques \texttt{if/else} en \bcode{Pedido} y garantizando rechazo estructural de transiciones inválidas. \\
+  Sprint 1 & \textbf{RF-010} & Consulta paginada (máx. 8 ítems) por nombre o categoría en $< 3\text{ s}$ (\textbf{RNF-010}). & \textbf{Sin patrón GoF:} filtros directos con dos criterios simples y paginación nativa. \\
+  \hline
+  Sprint 2 & \textbf{RF-022} & Reserva de cancha en franjas de 1 h, máx. 30 días de anticipación, $< 3\text{ s}$. & \textbf{Enlace con State:} si su pago asociado (\textbf{RF-038}) expira en 15 min o se rechaza, se libera la cancha. \\
+  \hline
+  Sprint 2 & \textbf{RF-023} & Validar no solapamiento ni fechas pasadas y bloquear horario (\textbf{RNF-006}). & \textbf{Sin patrón GoF:} validación temporal directa y bloqueo transaccional propio del motor. \\
+  \hline
+  Sprint 2 & \textbf{RF-030} & Pedido con 100\% de stock, reserva temporal de 5 min y estado inicial \texttt{pendiente}. & \textbf{Enlace con State:} reserva de stock vinculada al ciclo de vida y expiración del pago (\textbf{RF-038}). \\
+  \hline
+  Sprint 3 & \textbf{RF-038} & Iniciar pago (efectivo/transferencia) en $\le 2$ pasos (\textbf{RNF-017}); expira en 15 min liberando pedido/reserva; 4 estados. & \textbf{Patrón State:} encapsula los 4 estados (\texttt{pendiente}, \texttt{confirmado}, \texttt{rechazado}, \texttt{reembolsado}) y sus reglas. \\
+  \hline
+  Sprint 3 & \textbf{RF-040} & Transferencia con banca móvil: \textit{timeout} 5 s (\textbf{RNF-013}), 2 reintentos, idempotencia, \textit{sandbox} (\textbf{RNF-009}). & \textbf{Patrón Adapter:} aísla la API externa de banca móvil y permite ambiente \textit{sandbox} en pruebas. \\
+  \hline
+  Sprint 3 & \textbf{RF-044} & 4 reportes independientes (productos, pedidos, reservas, ingresos) filtrables y exportables en \textbf{PDF y Excel}. & \textbf{Patrón Strategy:} intercambia dinámicamente el algoritmo de exportación a PDF o Excel sin \texttt{if/else}. \\
   \hline
 \end{tabularx}}
 \end{center}
 
-\textbf{3. Análisis Justificado de Cada Patrón en el Proyecto}
+\textbf{2. Justificación Detallada de los 3 Patrones Seleccionados sobre el Backlog}
 
-\textbf{3.1 Patrón Adapter (Estructural) --- Aislamiento de la Plataforma de Banca Móvil}
+\textbf{2.1 Patrón Adapter (Estructural) --- Soluciona RF-040 (y tarea RF-040-1)}
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Por qué se justifica en el SRS:} El \textbf{RNF-009} obliga a integrar el módulo de Gestión de Ingresos con la API de Banco Pichincha (y con un ambiente \textit{sandbox} para validar al menos confirmación, rechazo y devolución antes de producción). Además, \textbf{RF-040} y \textbf{RNF-013} exigen tiempo límite de 5\,s, hasta 2 reintentos automáticos e idempotencia para no duplicar pagos confirmados, mientras \textbf{RF-041} requiere devoluciones por el mismo método y \textbf{RNF-020} exige conservar referencia y marca de tiempo no editables.
-  \item \textbf{Solución sin capas arquitectónicas:} \bcode{GestorPagoTransferencia} (\textit{Client}) depende solo de \bcode{ServicioBancario} (con \bcode{verificarTransferencia} y \bcode{solicitarReembolso} usando token de transacción). \bcode{AdaptadorBancoPichincha} adapta hacia el SDK externo, aplica espera de 5\,s, hasta 2 reintentos y control de tokens confirmados, y \bcode{AdaptadorSandbox} cubre \textbf{RNF-009}.
+  \item \textbf{Problema en el Backlog:} La tarea \bcode{RF-040-1} exige integrar la API externa de Banca Móvil (y su ambiente \textit{sandbox} de \textbf{RNF-009}) con espera máxima de 5 segundos (\textbf{RNF-013}), hasta 2 reintentos automáticos e idempotencia para no duplicar registros, además de guardar referencia y marca de tiempo (\textbf{RNF-020}).
+  \item \textbf{Solución:} \bcode{GestorPagoTransferencia} (\textit{Client}) depende solo de \bcode{ServicioBancario} (\textit{Target}); \bcode{AdaptadorBancoPichincha} adapta hacia el SDK bancario ejecutando los reintentos dentro de 5\,s y validando tokens confirmados, e intercambia \bcode{AdaptadorSandbox} en pruebas.
 \end{itemize}
 
-\textbf{3.2 Patrón Observer (Comportamental) --- Alertas de Pedidos y Stock Mínimo}
+\textbf{2.2 Patrón Strategy (Comportamental) --- Soluciona RF-044 (y tareas RF-044-1, RF-044-2)}
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Por qué se justifica en el SRS:} Cuando ingresa un pedido desde las gradas, \textbf{RF-032} y \textbf{RNF-011} exigen alertar a todos los vendedores activos en $\le 5\text{ s}$ (con hasta 3 reintentos si falta confirmación y detalle exacto de productos/ubicación para apoyar \textbf{RNF-012}), y al mismo tiempo \textbf{RF-011} exige alertar si algún producto alcanza su stock mínimo.
-  \item \textbf{Acotamiento de alcance (sin RF-020):} \bcode{GestorEventosPedido} (\textit{Subject}) notifica a través de \bcode{ObservadorPedido} (\textit{Observer}) a \bcode{NotificadorVendedor} y \bcode{MonitorStockMinimo}. Para preservar cohesión, la interfaz \bcode{ObservadorPedido} se limita exclusivamente a eventos de pedidos y stock (\textbf{RF-032}, \textbf{RNF-011}, \textbf{RF-011}), dejando fuera la alerta de fin de turno de canchas (\textbf{RF-020}).
+  \item \textbf{Problema en el Backlog:} El requisito \textbf{RF-044} exige generar cuatro reportes independientes (productos, pedidos, reservas e ingresos), filtrables por fecha (hasta 1 mes) y método de pago en menos de 5 segundos, con cálculo neto de ingresos (pagos confirmados menos devoluciones, separado entre tienda y canchas) y descarga en dos formatos distintos: \textbf{PDF} y \textbf{Excel} (\bcode{RF-044-2}).
+  \item \textbf{Solución:} \bcode{GeneradorReportes} (\textit{Context}) valida \bcode{DatosReporte} y delega el formato a \bcode{EstrategiaExportacion} (\bcode{ExportacionPDFStrategy} y \bcode{ExportacionExcelStrategy}), evitando condicionales al sumar nuevos formatos; el mismo enfoque aplicaría a futuros medios de pago en \textbf{RF-038}.
 \end{itemize}
 
-\textbf{3.3 Patrón State (Comportamental) --- Control Estricto del Ciclo de Vida del Pedido}
+\textbf{2.3 Patrón State (Comportamental) --- Soluciona RF-038 y regla de RF-040 (vinculado a RF-022 y RF-030)}
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Por qué se justifica en el SRS:} El \textbf{RF-034} impone transiciones lineales estrictas y exige rechazar el 100\% de saltos fuera de tabla; \textbf{RF-035} exige registrar la hora exacta al despachar; y \textbf{RF-037} restringe al cliente a cancelar únicamente mientras el pedido está en \texttt{pendiente}, liberando stock reservado y generando solicitud de reembolso si hubo pago.
-  \item \textbf{Elección frente a Strategy:} Aunque \textit{Strategy} también encapsula comportamientos tras una interfaz, en pedidos no se intercambian algoritmos independientes sino etapas secuenciales con reglas de transición prohibidas y permitidas. \bcode{Pedido} (\textit{Context}) delega sus acciones en \bcode{EstadoPedido} (\bcode{EstadoPendiente}, \bcode{EstadoEnPreparacion}, \bcode{EstadoDespachado}, \bcode{EstadoEntregado} y \bcode{EstadoCancelado}).
+  \item \textbf{Problema en el Backlog:} El requisito \textbf{RF-038} define cuatro estados estrictos para todo pago (\texttt{pendiente}, \texttt{confirmado}, \texttt{rechazado} y \texttt{reembolsado}) y ordena que si permanece \texttt{pendiente} más de 15 minutos, expire automáticamente liberando el pedido (\textbf{RF-030}) o la reserva (\textbf{RF-022}). A su vez, \textbf{RF-040} prohíbe pasar a \texttt{confirmado} sin validación bancaria previa.
+  \item \textbf{Solución:} \bcode{Pago} (\textit{Context}) inicia siempre en \bcode{EstadoPagoPendiente} y delega sus transiciones a \bcode{EstadoPago}, separando reglas válidas e inválidas en \bcode{EstadoPagoPendiente}, \bcode{EstadoPagoConfirmado}, \bcode{EstadoPagoRechazado} y \bcode{EstadoPagoReembolsado}.
 \end{itemize}
 
-\textbf{4. Justificación Crítica de Patrones Descartados (YAGNI, KISS y Alcance Actual)}
+\textbf{3. Justificación de Patrones Descartados Frente al Backlog}
 
-Para evitar la sobre-ingeniería (\textit{Golden Hammer}) y respetar el alcance sin diseño arquitectónico, la \textbf{Tabla 2} justifica por qué no se incluyen los demás patrones en esta entrega.
-
-\begin{center}
-{\bfseries\small Tabla 2: Motivo de exclusión de otros patrones GoF frente al SRS v4.0}\par\vspace{3pt}
-\renewcommand{\arraystretch}{1.15}
-{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.1cm}|Y|}
-  \hline
-  \rowcolor{headgray} \textbf{Patrón / Familia} & \textbf{Justificación de Exclusión en Esta Entrega} \\
-  \hline
-  \textbf{Facade} (Estructural) & Aunque podría coordinar múltiples módulos y atomicidad (\textbf{RNF-007}, \textbf{RNF-021}), orquestar subsistemas y transacciones corresponde a diseño de capas de arquitectura, tema excluido de esta entrega. \\
-  \hline
-  \textbf{Creacionales} (Builder, Prototype, Abstract Factory, Factory Method) & Las entidades del SRS (\bcode{Cancha}, \bcode{Producto}, \bcode{Reserva}, \bcode{Pedido}, \bcode{Pago}) tienen atributos directos sin ensamblajes complejos ni familias multiplataforma que justifiquen fábricas abstractas. \\
-  \hline
-  \textbf{Otros Estructurales} (Composite, Decorator, Proxy, Bridge, Flyweight) & Productos y canchas forman listas planas sin árbol parte-todo (\textbf{RF-007}), no hay recargos por capas dinámicas, el volumen local no satura memoria y RBAC (\textbf{RNF-002}) no requiere proxys manuales por entidad. \\
-  \hline
-  \textbf{Otros Comportamentales} (Command, Memento, Iterator, Mediator, Strategy) & No se exige pila \textit{Undo/Redo} en interfaz (devoluciones contables según \textbf{RF-041}/\textbf{RF-043}); la paginación (\textbf{RF-010}, \textbf{RF-042}) la cubren colecciones nativas; y dado el límite de 3 patrones, \textbf{State} aporta mayor valor crítico sobre \textbf{RF-034} y \textbf{RF-037} que \textbf{Strategy}. \\
-  \hline
-\end{tabularx}}
-\end{center}
-
-\textbf{5. Organización del Paquete del Cuaderno de Diseño}
-
-Esta propuesta se complementa con tres informes individuales (\textit{Adapter}, \textit{Observer} y \textit{State}), cada uno acompañado de su código PlantUML limpio, diagrama compilado y fragmentos de código Java verificados contra las reglas del SRS v4.0.
+Para evitar complejidad accidental y respetar que esta entrega excluye capas de arquitectura:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Facade (descartado para esta fase):} Coordinar múltiples módulos y atomicidad (\textbf{RF-023}, \textbf{RNF-006}) pertenece al diseño arquitectónico de capas de servicio y persistencia, no contemplado en esta entrega.
+  \item \textbf{Observer y otros patrones comportamentales (Command, Memento, Iterator):} Los requisitos del Backlog (\bcode{backlog1G7.xlsx}) no incluyen alertas asíncronas de cocina/stock mínimo, pilas \textit{Undo/Redo} ni iteradores manuales sobre las 8 filas paginadas de \textbf{RF-010}.
+  \item \textbf{Creacionales y otros estructurales (Builder, Factory, Decorator, Composite, Proxy):} Las entidades del Backlog (usuario, producto, reserva, pedido, pago) tienen estructuras directas sin árboles recursivos ni ensamblaje complejo.
+\end{itemize}
 
 \vspace{0.2cm}
 
 {\bfseries\fontsize{12pt}{14pt}\selectfont C.-\quad CONCLUSIONES.-}
 
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
-  \item \textbf{Trazabilidad directa con requisitos críticos:} La selección de \textbf{Adapter}, \textbf{Observer} y \textbf{State} cubre exactamente los puntos de mayor riesgo técnico del SRS v4.0: integración bancaria externa (\textbf{RF-040}, \textbf{RNF-009}, \textbf{RNF-013}), reactividad en tiempo real e inventario (\textbf{RF-032}, \textbf{RNF-011}, \textbf{RF-011}) y control estricto de estados (\textbf{RF-034}, \textbf{RF-035}, \textbf{RF-037}).
-  \item \textbf{Respeto estricto del alcance sin arquitectura:} Excluir \textit{Facade} y mantener cada patrón aislado a nivel de clases e interfaces orientadas a objetos evita mezclar capas arquitectónicas antes de tiempo y facilita la consulta clara en el Cuaderno de Diseño.
-  \item \textbf{Prevención de sobre-ingeniería:} Documentar explícitamente los patrones descartados bajo \textbf{YAGNI} y \textbf{KISS} demuestra criterio técnico para no introducir complejidad accidental en el proyecto.
+  \item \textbf{Enfoque 100\% fiel al Backlog:} Al contrastar con \bcode{backlog1G7.xlsx}, los patrones \textbf{Adapter}, \textbf{Strategy} y \textbf{State} atacan directamente los tres puntos de variabilidad y control del Sprint 3 (\textbf{RF-040}, \textbf{RF-044} y \textbf{RF-038}) y aseguran la liberación de recursos del Sprint 2 (\textbf{RF-022} y \textbf{RF-030}).
+  \item \textbf{Cero sobre-ingeniería en Sprints 1 y 2:} Los requisitos simples de autenticación (\textbf{RF-002}), catálogo plano (\textbf{RF-007}, \textbf{RF-010}) y validación horaria directa (\textbf{RF-023}) se mantienen sin jerarquías GoF innecesarias.
+  \item \textbf{Trazabilidad limpia para el Cuaderno de Diseño:} Cada patrón seleccionado cuenta con su documento independiente, código PlantUML, diagrama y código Java verificable sin mezclar capas arquitectónicas.
 \end{enumerate}
 
 \vspace{0.2cm}
@@ -187,9 +173,9 @@ Esta propuesta se complementa con tres informes individuales (\textit{Adapter}, 
 {\bfseries\fontsize{12pt}{14pt}\selectfont D.-\quad RECOMENDACIONES.-}
 
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
-  \item \textbf{Cargar las fuentes separadas en el Cuaderno de Diseño:} Mantener el SRS v4.0, esta propuesta justificada y los tres documentos individuales de patrón como fuentes separadas para asegurar trazabilidad precisa sin mezclar conceptos entre patrones.
-  \item \textbf{Retomar la evaluación de Facade al diseñar arquitectura:} Cuando se aborden las capas de negocio y persistencia en una etapa posterior, evaluar la orquestación transaccional entre módulos (\textbf{RNF-007}, \textbf{RNF-021}).
-  \item \textbf{Ejecutar pruebas dirigidas por requisito antes de producción:} Validar los 3 casos mínimos de \textit{sandbox} (\textbf{RNF-009}), latencia de alertas con concurrencia (\textbf{RNF-011}) y el 100\% de rechazo de transiciones inválidas (\textbf{RF-034}).
+  \item \textbf{Usar el Backlog Excel como lista de chequeo en pruebas:} Vincular cada caso de prueba unitaria con las tareas exactas \bcode{RF-038-1}, \bcode{RF-040-1}, \bcode{RF-044-1} y \bcode{RF-044-2}.
+  \item \textbf{Mantener separadas las 5 fuentes del Cuaderno de Diseño:} Cargar en NotebookLM el SRS v4.0, esta propuesta alineada al Backlog y los tres informes individuales para evitar cruces con requisitos fuera del Backlog.
+  \item \textbf{Evaluar capas de arquitectura en la siguiente unidad:} Solo cuando se aborden arquitectura y persistencia formalmente, integrar el manejo transaccional ACID de \textbf{RF-023} y \textbf{RF-030} en servicios coordinadores.
 \end{enumerate}
 
 \vspace{0.25cm}
@@ -200,18 +186,18 @@ Esta propuesta se complementa con tres informes individuales (\textit{Adapter}, 
   \small
   \item Freeman, E., \& Robson, E. (2020). \textit{Head First Design Patterns: Building Extensible and Maintainable Object-Oriented Software} (2nd ed.). O'Reilly Media.
   \item Gamma, E., Helm, R., Johnson, R., \& Vlissides, J. (1994). \textit{Design Patterns: Elements of Reusable Object-Oriented Software}. Addison-Wesley.
-  \item Kerievsky, J. (2004). \textit{Refactoring to Patterns}. Addison-Wesley Professional.
+  \item Grupo 7 (2026). \textit{Product Backlog Priorizado del Proyecto SPR + GI} (\texttt{backlog1G7.xlsx}). Universidad de las Fuerzas Armadas ESPE.
   \item Quispe, D., Calvache, G., \& Díaz, V. (2026). \textit{Especificación de Requisitos de Software (SRS v4.0): Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR) con Gestión de Ingresos (GI)} (\texttt{G2\_SRS29148\_30719.pdf}). Universidad de las Fuerzas Armadas ESPE.
 \end{itemize}
 
-\vspace{0.55cm}
+\vspace{0.5cm}
 
 \begin{center}
   {\bfseries\fontsize{12pt}{14pt}\selectfont Elaborado Por:}\\[2pt]
   {\bfseries\fontsize{12pt}{14pt}\selectfont Estudiantes}
 \end{center}
 
-\vspace{0.3cm}
+\vspace{0.25cm}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.1}

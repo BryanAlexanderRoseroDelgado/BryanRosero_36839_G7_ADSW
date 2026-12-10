@@ -4,8 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Adaptador Sandbox para pruebas previas a producción (RNF-009):
- * simula confirmación exitosa, rechazo y devolución sin depender del banco real.
+ * Adaptador Sandbox para pruebas previas de RF-040 y RNF-009.
  */
 public class AdaptadorSandbox implements ServicioBancario {
     private final Map<String, RespuestaBancaria> tokensConfirmados = new HashMap<>();
@@ -19,19 +18,9 @@ public class AdaptadorSandbox implements ServicioBancario {
             return new RespuestaBancaria(false, "", "rechazado", "Rechazo simulado en sandbox.");
         }
         RespuestaBancaria ok = new RespuestaBancaria(
-            true, "SBX-" + tokenTransaccion, "confirmado", "Confirmación exitosa en sandbox."
+            true, "SBX-" + tokenTransaccion, "confirmado", "Confirmación válida en sandbox."
         );
         tokensConfirmados.put(tokenTransaccion, ok);
         return ok;
-    }
-
-    @Override
-    public RespuestaBancaria solicitarReembolso(String tokenTransaccion, double monto, String motivo) {
-        if (!tokensConfirmados.containsKey(tokenTransaccion)) {
-            return new RespuestaBancaria(false, "", "rechazado", "Token no encontrado en sandbox.");
-        }
-        return new RespuestaBancaria(
-            true, "SBX-REV-" + tokenTransaccion, "reembolsado", "Devolución simulada en sandbox."
-        );
     }
 }

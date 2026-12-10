@@ -73,7 +73,7 @@
     \usebeamerfont{author in head/foot}\textbf{ESPE} | Ing. de Software
   \end{beamercolorbox}%
   \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{palette secondary}%
-    \usebeamerfont{title in head/foot}NRC 36839 -- Proyecto SPR + P.A.R.A.
+    \usebeamerfont{title in head/foot}NRC 36839 -- Backlog SPR + P.A.R.A.
   \end{beamercolorbox}%
   \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{palette primary}%
     \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}%
@@ -118,8 +118,8 @@
 }
 
 % Metadatos Institucionales
-\title[\textbf{Patrones en SPR + P.A.R.A. -- NRC 36839}]{\textbf{Patrones de Diseño en Implementación SPR + GI}}
-\subtitle{Perspectiva Funcional desde P.A.R.A. -- Grupo 7}
+\title[\textbf{Patrones en Backlog SPR -- NRC 36839}]{\textbf{Patrones de Diseño Aplicados al Backlog SPR + GI}}
+\subtitle{Enfoque de Implementación Funcional desde P.A.R.A. -- Grupo 7}
 \author[Rosero, Robalino \& Díaz]{Bryan Rosero \and Benjamín Robalino \and Victoria Díaz}
 \institute[ESPE]{Universidad de las Fuerzas Armadas ESPE\\
 Carrera de Ingeniería de Software\\
@@ -150,8 +150,8 @@ Análisis y Diseño de Software -- NRC: 36839}
     {\normalsize \color{InkDark} \textbf{CARRERA DE INGENIERÍA DE SOFTWARE}}\\[1.1ex]
 
     \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, arc=4mm, width=0.92\textwidth, halign=center, boxrule=1pt, top=7pt, bottom=7pt]
-      {\Large \color{InkDark} \textbf{Patrones de Diseño en Implementación: SPR + GI}}\\[0.5ex]
-      {\small \color{LavAccent} \textbf{Perspectiva Funcional desde la Estructura P.A.R.A. (Canchas Don Pepito)}}
+      {\Large \color{InkDark} \textbf{Patrones de Diseño Aplicados al Backlog SPR + GI}}\\[0.5ex]
+      {\small \color{LavAccent} \textbf{Perspectiva Funcional desde P.A.R.A. (\texttt{backlog1G7.xlsx} -- Canchas Don Pepito)}}
     \end{tcolorbox}
 
     \vspace{0.25cm}
@@ -161,53 +161,53 @@ Análisis y Diseño de Software -- NRC: 36839}
       \textbf{Asignatura:} Análisis y Diseño de Software -- \textbf{NRC:} 36839\\[0.7ex]
       \textbf{Estudiantes (Grupo 7):} Bryan Rosero, Benjamín Robalino \& Victoria Díaz\\[0.3ex]
       \textbf{Docente:} Ing. Jenny Ruiz\\[0.3ex]
-      \textbf{Enfoque:} Implementación Funcional de \textbf{Adapter}, \textbf{Observer} y \textbf{State} (Base SRS v4.0)
+      \textbf{Patrones en Backlog:} \textbf{Adapter} (\texttt{RF-040}), \textbf{Strategy} (\texttt{RF-044}) y \textbf{State} (\texttt{RF-038})
     \end{tcolorbox}
   \end{center}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 2: HOJA DE RUTA (100% IMPLEMENTACIÓN DESDE P.A.R.A.)
+% SLIDE 2: HOJA DE RUTA (100% BACKLOG E IMPLEMENTACIÓN DESDE P.A.R.A.)
 % ------------------------------------------------------------------------------
-\begin{frame}{Hoja de Ruta: Del Espacio P.A.R.A. a la Implementación}
+\begin{frame}{Hoja de Ruta: Del Backlog y P.A.R.A. a la Implementación}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={1. Enfoque P.A.R.A. Centrado en Implementación}, top=3pt, bottom=3pt]
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={1. Enfoque Exclusivo en \texttt{backlog1G7.xlsx}}, top=3pt, bottom=3pt]
         \begin{itemize}\setlength\itemsep{0.08em}
           \scriptsize
-          \item Proyecto activo: \textbf{SPR + Gestión de Ingresos (Canchas Don Pepito)}.
-          \item Alineación entre Notion P.A.R.A., Sprints de Jira y código ejecutable.
+          \item Cobertura de los \textbf{9 requisitos} del Backlog en 3 Sprints.
           \item Trazabilidad directa con el \textbf{SRS v4.0} (\texttt{G2\_SRS29148\_30719.pdf}).
+          \item Cero patrones innecesarios en ítems simples (\textbf{KISS / YAGNI}).
         \end{itemize}
       \end{tcolorbox}
       \vspace{0.05cm}
-      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={2. Alcance Acotado: 3 Patrones sin Capas}, top=3pt, bottom=3pt]
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={2. Los 3 Patrones Elegidos (Sin Capas)}, top=3pt, bottom=3pt]
         \begin{itemize}\setlength\itemsep{0.08em}
           \scriptsize
-          \item \textbf{Adapter:} Aislamiento de Banco Pichincha y \textit{sandbox}.
-          \item \textbf{Observer:} Alertas de nuevos pedidos y stock mínimo.
-          \item \textbf{State:} Control lineal estricto del ciclo de vida del pedido.
-          \item \textit{Excluidos:} Capas arquitectónicas y Facade en esta entrega.
+          \item \textbf{Adapter:} Transferencias banca móvil y \textit{sandbox} (\textbf{RF-040}).
+          \item \textbf{Strategy:} 4 reportes y exportación PDF/Excel (\textbf{RF-044}).
+          \item \textbf{State:} 4 estados de pago y expiración 15 min (\textbf{RF-038}).
+          \item \textit{Excluidos:} Capas de arquitectura y \textit{Facade} en esta fase.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={3. Implementación Funcional en Código Java}, top=3pt, bottom=3pt]
+      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={3. Implementación Funcional Verificada}, top=3pt, bottom=3pt]
         \begin{itemize}\setlength\itemsep{0.08em}
           \scriptsize
-          \item Reglas operativas reales codificadas y compiladas en Java 21.
-          \item Idempotencia, \textit{timeout} 5\,s y 2 reintentos en pagos bancarios.
-          \item Notificación concurrente $\le 5\text{ s}$ y rechazo del 100\% de saltos de estado.
+          \item Reglas operativas codificadas y compiladas en Java 21.
+          \item Idempotencia, \textit{timeout} 5\,s y 2 reintentos (\textbf{RF-040-1}).
+          \item Filtro 1 mes, cálculo neto y descarga PDF/XLSX (\textbf{RF-044-2}).
         \end{itemize}
       \end{tcolorbox}
       \vspace{0.05cm}
-      \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, colbacktitle=PastelPeach, title={4. Trazabilidad en Cuaderno de Diseño y Pruebas}, top=3pt, bottom=3pt]
+      \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, colbacktitle=PastelPeach, title={4. Cuaderno de Diseño y P.A.R.A. en Notion}, top=3pt, bottom=3pt]
         \begin{itemize}\setlength\itemsep{0.08em}
           \scriptsize
-          \item Carga separada por patrón en \textbf{NotebookLM (Cuaderno 1: Diseño)}.
-          \item Reorganización limpia de \textbf{Proyecto / Áreas / Recursos / Archivos}.
-          \item Verificación funcional de casos límite del SRS.
+          \item 5 fuentes limpias listas para \textbf{NotebookLM (Cuaderno 1: Diseño)}.
+          \item Mapeo directo entre \textbf{Proyecto / Áreas / Recursos} y Jira.
+          \item Respaldo limpio de artefactos en GitHub (\texttt{Unidad 2/2. DISEÑOS}).
         \end{itemize}
       \end{tcolorbox}
     \end{column}
@@ -215,46 +215,45 @@ Análisis y Diseño de Software -- NRC: 36839}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 3: ESTRUCTURA P.A.R.A. PARA IMPLEMENTACIÓN
+% SLIDE 3: ESTRUCTURA P.A.R.A. EN NOTION
 % ------------------------------------------------------------------------------
-\begin{frame}{Estructura P.A.R.A. Aplicada a la Implementación en Notion}
+\begin{frame}{Perspectiva P.A.R.A. para Documentar la Implementación}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={P -- Proyecto (Activo: Implementación SPR + GI)}]
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={P -- Proyecto (Backlog Activo + Jira)}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{0.12em}
-          \item \textbf{Meta activa:} Construir el núcleo funcional y banca móvil.
-          \item \textbf{Alcance ejecutable:} 7 módulos del SRS + Sprints Jira (\texttt{SCRUM-22..33}).
-          \item \textbf{Entregables vivos:} SRS v4.0, Casos de Uso, Prototipo Vercel y matriz de pruebas funcionales.
+          \item \textbf{Alcance activo:} 3 Sprints de \texttt{backlog1G7.xlsx} (\texttt{SCRUM-22..33}).
+          \item \textbf{Casos de prueba vinculados:} \texttt{RF-038-1}, \texttt{RF-040-1}, \texttt{RF-044-1/2}.
+          \item \textbf{Entregables vivos:} SRS v4.0, Prototipo Vercel y cronograma alineado.
         \end{itemize}
       \end{tcolorbox}
       \vspace{0.08cm}
-      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={R -- Recursos (Insumos Reutilizables)}]
+      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={R -- Recursos (Cuaderno y Código)}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{0.12em}
-          \item \textbf{NotebookLM Cuaderno 1 (Diseño):} SRS + 3 PDFs de patrones separados.
-          \item \textbf{Artefactos técnicos:} Diagramas PlantUML (\texttt{.puml/.png}) y paquetes Java (\texttt{codigo\_ejemplo/}).
+          \item \textbf{NotebookLM Cuaderno 1:} SRS + Propuesta Backlog + 3 informes PDF.
+          \item \textbf{Artefactos en GitHub:} PlantUML (\texttt{.puml/.png}) y paquetes Java.
           \item \textbf{Normativa:} LOPDP y Ley de Comercio Electrónico (\textbf{RNF-020}).
         \end{itemize}
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={A -- Áreas (Responsabilidades Continuas)}]
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={A -- Áreas (Prácticas y Patrones Elegidos)}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{0.12em}
-          \item \textbf{Gestión de requisitos:} Trazabilidad continua contra SRS v4.0.
-          \item \textbf{Diseño OOP y Patrones:} \textbf{Adapter}, \textbf{Observer} y \textbf{State} documentados sin capas arquitectónicas.
-          \item \textbf{Implementación y Pruebas:} Reglas críticas en código y sandbox.
-          \item \textbf{UI/UX:} Consistencia con prototipo de usabilidad.
+          \item \textbf{Propuesta de patrones a usar:} \textbf{Adapter}, \textbf{Strategy} y \textbf{State} justificados exclusivamente en el Backlog.
+          \item \textbf{Gestión de requisitos y UML:} Trazabilidad continua con SRS.
+          \item \textbf{Implementación y UI/UX:} Reglas críticas en código y sandbox.
         \end{itemize}
       \end{tcolorbox}
       \vspace{0.08cm}
-      \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, colbacktitle=PastelPeach, title={A -- Archivos (Solo Histórico Inactivo)}]
+      \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, colbacktitle=PastelPeach, title={A -- Archivos (Histórico y Enlaces Limpios)}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{0.12em}
-          \item \textbf{Regla P.A.R.A.:} Lo activo (SRS y checklist vigente) pasa a \textbf{Proyecto}.
-          \item \textbf{Aquí queda:} La propuesta descartada de 5 patrones (que incluía \textit{Facade}) y borradores históricos reemplazados.
+          \item \textbf{Conserva la guía docente:} enlaces directos al SRS en GitHub y checklist de cierre.
+          \item \textbf{Histórico:} propuestas anteriores descartadas (sin alinear al Backlog o con \textit{Facade}).
         \end{itemize}
       \end{tcolorbox}
     \end{column}
@@ -262,49 +261,53 @@ Análisis y Diseño de Software -- NRC: 36839}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 4: MAPA FUNCIONAL DE IMPLEMENTACIÓN (MÓDULOS + SPRINT + PATRÓN)
+% SLIDE 4: COBERTURA COMPLETA DEL BACKLOG (9 RFs EN 3 SPRINTS)
 % ------------------------------------------------------------------------------
-\begin{frame}{Mapa Funcional: Módulos del SPR, Sprints y Patrones Elegidos}
+\begin{frame}{Mapeo Exclusivo con los 9 Requisitos de \texttt{backlog1G7.xlsx}}
   \begin{table}[h]
     \centering
     \scriptsize
-    \renewcommand{\arraystretch}{1.22}
+    \renewcommand{\arraystretch}{1.15}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.6cm}}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.8cm}}
       \toprule
       \rowcolor{ESPEGreen}
-      \textbf{Módulo / Área Funcional} & \textbf{Sprint Jira} & \textbf{Patrón Implementado} & \textbf{Problema Funcional que Resuelve (SRS)} \\
+      \textbf{Sprint} & \textbf{Requisito} & \textbf{Necesidad del Backlog} & \textbf{Decisión de Patrón} \\
       \midrule
-      \rowcolor{SkyLight}
-      \textbf{Gestión de Ingresos (GI)} & Sprint 2 (\texttt{SCRUM-30..33}) & \textbf{Adapter} (Estructural) & Aísla API de Banco Pichincha (\textbf{RF-040}, \textbf{RF-041}, \textbf{RNF-009}); aplica \textit{timeout} 5\,s, 2 reintentos e idempotencia. \\
       \rowcolor{white}
-      \textbf{Pedidos y Productos} & Sprint 0--1 (\texttt{SCRUM-22..29}) & \textbf{Observer} (Comportamental) & Notifica nuevo pedido al vendedor en $\le 5\text{ s}$ (\textbf{RF-032}, \textbf{RNF-011}) y alerta stock mínimo (\textbf{RF-011}). \\
+      Sprint 1 & \texttt{RF-002, 007, 010} & Login/bloqueo 5 min, registro productos y consulta paginada (8/pág). & \textbf{Sin patrón GoF (KISS):} validaciones directas y catálogo plano. \\
+      \rowcolor{SkyLight}
+      Sprint 2 & \texttt{RF-022, 023, 030} & Reserva 1h, bloqueo horario ACID (\textbf{RNF-006}) y stock temporal 5 min. & \textbf{Vinculados a State:} si el pago expira en 15 min, se liberan cancha/stock. \\
       \rowcolor{LavLight}
-      \textbf{Pedidos (Ciclo de Vida)} & Sprint 1 (\texttt{SCRUM-27..29}) & \textbf{State} (Comportamental) & Impone secuencia lineal estricta y bloquea cancelación tras preparación (\textbf{RF-034}, \textbf{RF-035}, \textbf{RF-037}). \\
+      Sprint 3 & \textbf{\texttt{RF-038}} & Iniciar pago (efectivo/transferencia) con 4 estados y expiración 15 min. & \textbf{Patrón State:} \texttt{Pago} + 4 estados (\texttt{pendiente}.. \texttt{reembolsado}). \\
+      \rowcolor{SkyLight}
+      Sprint 3 & \textbf{\texttt{RF-040}} & Transferencia vía API banca móvil: timeout 5\,s, 2 reintentos, idempotencia. & \textbf{Patrón Adapter:} \texttt{ServicioBancario} + \texttt{AdaptadorBancoPichincha/Sandbox}. \\
+      \rowcolor{ESPEGreenLight}
+      Sprint 3 & \textbf{\texttt{RF-044}} & 4 reportes independientes con filtros y descarga en \textbf{PDF y Excel}. & \textbf{Patrón Strategy:} \texttt{GeneradorReportes} + estrategias PDF y Excel. \\
       \bottomrule
     \end{tabular}%
     }
   \end{table}
 
-  \vspace{0.15cm}
-  \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, width=\textwidth, halign=center]
-    \scriptsize \textbf{Decisión Metodológica (Entrega Actual):} No se implementan capas de arquitectura ni el patrón \textit{Facade}; cada patrón resuelve un cuello de botella funcional concreto directamente en el dominio OOP.
+  \vspace{0.1cm}
+  \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, width=\textwidth, halign=center, top=3pt, bottom=3pt]
+    \scriptsize \textbf{Justificación YAGNI:} No se aplican patrones fuera del Backlog (ni alertas ajenas al Excel ni \textit{Facade} arquitectónico); cada patrón atiende un punto real del Sprint 3 conectado con el Sprint 2.
   \end{tcolorbox}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 5: PATRÓN 1 - ADAPTER (MODELO Y TRAZABILIDAD)
+% SLIDE 5: PATRÓN 1 - ADAPTER (MODELO Y BACKLOG RF-040)
 % ------------------------------------------------------------------------------
-\begin{frame}{Patrón 1: Adapter -- Aislamiento de la Banca Móvil (GI)}
+\begin{frame}{Patrón 1: Adapter -- Banca Móvil y Sandbox (\texttt{RF-040})}
   \begin{columns}[T]
     \begin{column}{0.43\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Reglas Funcionales Cubiertas}]
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Criterios Cubiertos de \texttt{RF-040} / \texttt{RF-040-1}}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{0.14em}
-          \item \textbf{RF-040 y RNF-013:} Espera máxima de \textbf{5\,s}, hasta \textbf{2 reintentos} automáticos e \textbf{idempotencia} vía \texttt{tokenTransaccion}.
-          \item \textbf{RF-041:} Devoluciones uniformes mediante \texttt{solicitarReembolso}.
-          \item \textbf{RNF-009:} \texttt{AdaptadorSandbox} intercambiado en pruebas (éxito, rechazo y devolución).
-          \item \textbf{RNF-020:} Retorna \texttt{RespuestaBancaria} con referencia y marca de tiempo no editables.
+          \item \textbf{Timeout y reintentos (\textbf{RNF-013}):} Espera máxima de \textbf{5\,s} y hasta \textbf{2 reintentos automáticos}.
+          \item \textbf{Idempotencia:} Control por \texttt{tokenTransaccion} para nunca duplicar un cobro confirmado.
+          \item \textbf{Sandbox (\textbf{RNF-009}):} \texttt{AdaptadorSandbox} prueba validaciones antes de producción.
+          \item \textbf{Integridad (\textbf{RNF-020}):} Nunca marca \texttt{confirmado} sin validación; guarda referencia y marca de tiempo.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
@@ -319,38 +322,38 @@ Análisis y Diseño de Software -- NRC: 36839}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 6: PATRÓN 1 - ADAPTER (CÓDIGO DE IMPLEMENTACIÓN)
+% SLIDE 6: PATRÓN 1 - ADAPTER (CÓDIGO JAVA)
 % ------------------------------------------------------------------------------
-\begin{frame}[fragile]{Implementación Java: Adapter (Idempotencia, Timeout y Reintentos)}
+\begin{frame}[fragile]{Implementación Java: Adapter (\texttt{RF-040} / \texttt{RF-040-1})}
   \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
+    \begin{column}{0.45\textwidth}
       \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Target y Cliente Desacoplado}]
 \begin{lstlisting}
 public interface ServicioBancario {
     RespuestaBancaria verificarTransferencia(
         String tokenTransaccion, double monto);
-    RespuestaBancaria solicitarReembolso(
-        String tokenTransaccion, double monto, String motivo);
 }
 
 public class GestorPagoTransferencia {
     private final ServicioBancario servicioBancario;
+
     public GestorPagoTransferencia(ServicioBancario sb) {
         this.servicioBancario = sb;
     }
-    public RespuestaBancaria procesarPago(
+
+    public RespuestaBancaria validarTransferencia(
             String token, double monto) {
         return servicioBancario
             .verificarTransferencia(token, monto);
     }
 }
 \end{lstlisting}
-        \tiny \color{SlateAccent}\textbf{Impacto funcional:} Cambiar entre \texttt{AdaptadorSandbox} (pruebas RNF-009) y producción no altera el código de cobro.
+        \tiny \color{SlateAccent}\textbf{Efecto:} Cambiar entre \texttt{AdaptadorSandbox} y producción no altera la lógica del cliente.
       \end{tcolorbox}
     \end{column}
 
-    \begin{column}{0.52\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={AdaptadorBancoPichincha (RF-040 / RNF-013)}]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={AdaptadorBancoPichincha (5\,s, 2 Reintentos e Idempotencia)}]
 \begin{lstlisting}
 public RespuestaBancaria verificarTransferencia(
         String tokenTransaccion, double monto) {
@@ -379,81 +382,86 @@ public RespuestaBancaria verificarTransferencia(
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 7: PATRÓN 2 - OBSERVER (MODELO Y TRAZABILIDAD)
+% SLIDE 7: PATRÓN 2 - STRATEGY (MODELO Y BACKLOG RF-044)
 % ------------------------------------------------------------------------------
-\begin{frame}{Patrón 2: Observer -- Alertas de Pedidos y Stock Mínimo}
+\begin{frame}{Patrón 2: Strategy -- Reportes y Exportación PDF / Excel (\texttt{RF-044})}
   \begin{columns}[T]
     \begin{column}{0.43\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={Trazabilidad Acotada (Sin Mezclar Canchas)}]
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={Criterios Cubiertos de \texttt{RF-044} / \texttt{RF-044-1,2}}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{0.14em}
-          \item \textbf{RF-032:} Alerta visual/sonora con cantidad y productos; avisa a todos los vendedores activos con hasta \textbf{3 reintentos}.
-          \item \textbf{RNF-011 y RNF-012:} Entrega en máximo \textbf{5 segundos} con ubicación del cliente.
-          \item \textbf{RF-011:} Evalúa umbral de \textbf{stock mínimo} tras el pedido y mantiene alerta hasta reposición.
-          \item \textit{Corrección clave:} Se excluye \textbf{RF-020} (canchas) de \texttt{ObservadorPedido}.
+          \item \textbf{4 reportes independientes:} Productos, Pedidos, Reservas e Ingresos.
+          \item \textbf{Filtros válidos:} Rango de fechas de hasta \textbf{1 mes} y método de pago en $< 5\text{ s}$.
+          \item \textbf{Cálculo neto de ingresos:} Pagos \texttt{confirmado} menos devoluciones, separado entre tienda y canchas.
+          \item \textbf{Exportación intercambiable (\texttt{RF-044-2}):} Formato \textbf{PDF} o \textbf{Excel} sin \texttt{if/else}.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.54\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=white, colframe=ESPEGreenDark!60, colbacktitle=ESPEGreen, title={Diagrama de Clases (Sin Infraestructura)}]
+      \begin{tcolorbox}[pastelbox, colback=white, colframe=ESPEGreenDark!60, colbacktitle=ESPEGreen, title={Diagrama de Clases (Sin Capas de Arquitectura)}]
         \centering
-        \includegraphics[width=\linewidth, height=4.4cm, keepaspectratio]{../diagramas/p02_observer.png}
+        \includegraphics[width=\linewidth, height=4.4cm, keepaspectratio]{../diagramas/p02_strategy.png}
       \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 8: PATRÓN 2 - OBSERVER (CÓDIGO DE IMPLEMENTACIÓN)
+% SLIDE 8: PATRÓN 2 - STRATEGY (CÓDIGO JAVA)
 % ------------------------------------------------------------------------------
-\begin{frame}[fragile]{Implementación Java: Observer (Publicador y Suscriptores)}
+\begin{frame}[fragile]{Implementación Java: Strategy (\texttt{RF-044} / \texttt{RF-044-1,2})}
   \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=white, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Publicador GestorEventosPedido}]
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=white, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Contexto GeneradorReportes}]
 \begin{lstlisting}
-public interface ObservadorPedido {
-    void actualizar(Pedido pedido);
+public interface EstrategiaExportacion {
+    String exportar(DatosReporte datos);
+    String obtenerFormato();
 }
 
-public class GestorEventosPedido {
-    private final List<ObservadorPedido> obs = new ArrayList<>();
-
-    public void suscribir(ObservadorPedido o) {
-        if (o != null && !obs.contains(o)) obs.add(o);
+public class GeneradorReportes {
+    private EstrategiaExportacion estrategia;
+    public GeneradorReportes(EstrategiaExportacion e) {
+        this.estrategia = e;
     }
-
-    public void notificarNuevoPedido(Pedido pedido) {
-        for (ObservadorPedido o : obs) {
-            o.actualizar(pedido);
-        }
+    public String generarYExportar(TipoReporte tipo,
+            LocalDate ini, LocalDate fin, String metodo,
+            List<String> filas, double tienda,
+            double canchas, double devoluciones) {
+        double neto = (tipo == TipoReporte.INGRESOS)
+            ? Math.max(0.0, (tienda + canchas) - devoluciones)
+            : 0.0;
+        DatosReporte d = new DatosReporte(tipo, ini, fin,
+            metodo, filas, tienda, canchas, neto);
+        return estrategia.exportar(d);
     }
 }
 \end{lstlisting}
-        \tiny \color{SlateAccent}\textbf{Ventaja:} Cumple OCP; añadir auditoría o métricas solo requiere un nuevo suscriptor.
       \end{tcolorbox}
     \end{column}
 
-    \begin{column}{0.52\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={NotificadorVendedor y MonitorStockMinimo}]
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={Estrategias PDF y Excel + Validación 1 Mes}]
 \begin{lstlisting}
-// NotificadorVendedor (RF-032, RNF-011)
-public void actualizar(Pedido pedido) {
-    String msg = "[ALERTA <=5s] " + pedido.obtenerDetalleResumen();
-    for (String v : vendedoresActivos) {
-        boolean ok = false;
-        for (int t = 1; t <= 3 && !ok; t++)
-            ok = enviarConConfirmacion(v, msg);
-    }
+// En DatosReporte (RF-044)
+public void validarRangoMaximoUnMes() {
+    if (ChronoUnit.DAYS.between(fechaInicio, fechaFin) > 31)
+        throw new IllegalArgumentException(
+            "RF-044: rango maximo de 1 mes.");
 }
 
-// MonitorStockMinimo (RF-011)
-public void actualizar(Pedido pedido) {
-    for (ItemPedido item : pedido.getItems()) {
-        Producto p = item.getProducto();
-        if (p.bajoStockMinimo()) productosEnAlerta.add(p.getCodigo());
-        else productosEnAlerta.remove(p.getCodigo());
-    }
+// ExportacionPDFStrategy (RF-044-2)
+public String exportar(DatosReporte datos) {
+    return "[PDF] " + datos.getTipoReporte()
+        + " | Neto: $" + datos.getTotalNeto();
+}
+
+// ExportacionExcelStrategy (RF-044-2)
+public String exportar(DatosReporte datos) {
+    return String.format("%s;%.2f;%.2f;%.2f",
+        datos.getTipoReporte(), datos.getTotalTienda(),
+        datos.getTotalCanchas(), datos.getTotalNeto());
 }
 \end{lstlisting}
       \end{tcolorbox}
@@ -462,23 +470,24 @@ public void actualizar(Pedido pedido) {
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 9: PATRÓN 3 - STATE (MODELO Y TRAZABILIDAD)
+% SLIDE 9: PATRÓN 3 - STATE (MODELO Y BACKLOG RF-038 + RF-040)
 % ------------------------------------------------------------------------------
-\begin{frame}{Patrón 3: State -- Ciclo de Vida Estricto del Pedido}
+\begin{frame}{Patrón 3: State -- Ciclo de Vida del Pago y Expiración (\texttt{RF-038})}
   \begin{columns}[T]
     \begin{column}{0.43\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={Reglas Funcionales de Transición}]
+      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={Criterios Cubiertos de \texttt{RF-038}, \texttt{RF-040}, \texttt{RF-030}, \texttt{RF-022}}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{0.14em}
-          \item \textbf{RF-034:} Secuencia lineal obligatoria: \texttt{pendiente} $\rightarrow$ \texttt{en preparación} $\rightarrow$ \texttt{despachado} $\rightarrow$ \texttt{entregado}; rechaza el \textbf{100\%} de saltos inválidos.
-          \item \textbf{RF-035:} Al despachar registra \texttt{horaDespacho} exacta en el pedido.
-          \item \textbf{RF-037:} Cliente solo cancela en \texttt{pendiente} (libera stock y pide reembolso); en preparación bloquea cancelación.
+          \item \textbf{4 estados exactos del Backlog:} \texttt{pendiente}, \texttt{confirmado}, \texttt{rechazado} y \texttt{reembolsado}.
+          \item \textbf{Expiración a los 15 min (\texttt{RF-038}):} Libera automáticamente el pedido (\textbf{RF-030}) o reserva de cancha (\textbf{RF-022}).
+          \item \textbf{Bloqueo de fraude (\texttt{RF-040}):} Nunca pasa a \texttt{confirmado} en transferencias sin validación bancaria previa.
+          \item \textbf{Integridad financiera:} Solo un pago confirmado puede pasar a \texttt{reembolsado}.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.54\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=white, colframe=LavAccent!60, colbacktitle=CosmicIndigo, title={Diagrama de Clases (Pedido + 5 Estados Concretos)}]
+      \begin{tcolorbox}[pastelbox, colback=white, colframe=LavAccent!60, colbacktitle=CosmicIndigo, title={Diagrama de Clases (Pago + 4 Estados del Backlog)}]
         \centering
         \includegraphics[width=\linewidth, height=4.4cm, keepaspectratio]{../diagramas/p03_state.png}
       \end{tcolorbox}
@@ -487,54 +496,61 @@ public void actualizar(Pedido pedido) {
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 10: PATRÓN 3 - STATE (CÓDIGO DE IMPLEMENTACIÓN)
+% SLIDE 10: PATRÓN 3 - STATE (CÓDIGO JAVA)
 % ------------------------------------------------------------------------------
-\begin{frame}[fragile]{Implementación Java: State (Contexto Pedido y Estados Concretos)}
+\begin{frame}[fragile]{Implementación Java: State (\texttt{Pago} y \texttt{EstadoPagoPendiente})}
   \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={Contexto Pedido (Delegación Sin If/Else)}]
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={Contexto Pago (Estado Inicial Pendiente)}]
 \begin{lstlisting}
-public class Pedido {
-    private EstadoPedido estadoActual;
+public class Pago {
+    private EstadoPago estadoActual;
+    private boolean recursoLiberado;
 
-    public Pedido(String id, String ubicacion, boolean pagado) {
-        this.idPedido = id;
-        this.ubicacionEntrega = ubicacion;
-        this.pagoAsociado = pagado;
-        this.estadoActual = new EstadoPendiente();
+    public Pago(String idPago, String idRecurso,
+                String metodoPago, double monto) {
+        this.idPago = idPago;
+        this.idRecursoAsociado = idRecurso;
+        this.metodoPago = metodoPago;
+        this.monto = monto;
+        this.estadoActual = new EstadoPagoPendiente();
     }
-
-    public void cambiarEstado(EstadoPedido nuevo) {
-        this.estadoActual = nuevo;
+    public void confirmar(boolean validado, String ref) {
+        estadoActual.confirmar(this, validado, ref);
     }
-    public void preparar()  { estadoActual.preparar(this); }
-    public void despachar() { estadoActual.despachar(this); }
-    public void entregar()  { estadoActual.entregar(this); }
-    public void cancelar()  { estadoActual.cancelar(this); }
+    public void expirarPorTiempo() {
+        estadoActual.expirarPorTiempo(this);
+    }
+    public void reembolsar() {
+        estadoActual.reembolsar(this);
+    }
 }
 \end{lstlisting}
       \end{tcolorbox}
     \end{column}
 
-    \begin{column}{0.52\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, colbacktitle=PastelPeach, title={Reglas en EstadoPendiente y EstadoEnPreparacion}]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, colbacktitle=PastelPeach, title={Reglas en EstadoPagoPendiente y Confirmado}]
 \begin{lstlisting}
-// En EstadoPendiente (RF-037)
-public void cancelar(Pedido pedido) {
-    pedido.marcarStockLiberado();
-    if (pedido.isPagoAsociado())
-        pedido.marcarReembolsoSolicitado();
-    pedido.cambiarEstado(new EstadoCancelado());
+// En EstadoPagoPendiente (RF-038 y RF-040)
+public void confirmar(Pago p, boolean validado, String ref) {
+    if ("TRANSFERENCIA".equalsIgnoreCase(p.getMetodoPago())
+            && !validado) {
+        throw new IllegalStateException(
+            "RF-040: requiere validacion bancaria.");
+    }
+    p.registrarReferenciaBanco(ref);
+    p.cambiarEstado(new EstadoPagoConfirmado());
+}
+public void expirarPorTiempo(Pago p) {
+    p.liberarRecursoAsociado(); // libera RF-030 o RF-022
+    p.cambiarEstado(new EstadoPagoRechazado());
 }
 
-// En EstadoEnPreparacion (RF-035 y RF-037)
-public void despachar(Pedido pedido) {
-    pedido.registrarHoraDespacho(LocalDateTime.now().toString());
-    pedido.cambiarEstado(new EstadoDespachado());
-}
-public void cancelar(Pedido pedido) {
-    throw new IllegalStateException(
-        "No permitido cancelar en preparacion (RF-037).");
+// En EstadoPagoConfirmado (RF-038)
+public void reembolsar(Pago p) {
+    p.liberarRecursoAsociado();
+    p.cambiarEstado(new EstadoPagoReembolsado());
 }
 \end{lstlisting}
       \end{tcolorbox}
@@ -543,9 +559,9 @@ public void cancelar(Pedido pedido) {
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 11: FLUJO INTEGRADO DE IMPLEMENTACIÓN Y PRUEBAS
+% SLIDE 11: FLUJO FUNCIONAL INTEGRADO SOBRE EL BACKLOG
 % ------------------------------------------------------------------------------
-\begin{frame}{Flujo Funcional Integrado y Verificación en Java}
+\begin{frame}{Flujo Funcional Integrado sobre el Backlog y Pruebas Java}
   \centering
   \begin{tikzpicture}[
     scale=0.88, every node/.style={transform shape},
@@ -553,46 +569,46 @@ public void cancelar(Pedido pedido) {
     arrow/.style={-{Stealth[length=2.5mm]}, line width=1.1pt, draw=InkDark!75}
   ]
     \node (p1) [stepnode, fill=LavLight, draw=LavAccent] at (-5.3, 0) {
-      \textbf{1. Creación de Pedido}\\
-      \tiny\textnormal{\textbf{Patrón State} (\texttt{EstadoPendiente})}\\
-      \tiny\textnormal{Controla transiciones RF-034 / RF-037}
+      \textbf{1. Pago Pendiente}\\
+      \tiny\textnormal{\textbf{Patrón State} (\texttt{RF-038})}\\
+      \tiny\textnormal{Expira 15 min $\rightarrow$ libera \texttt{RF-030/022}}
     };
 
     \node (p2) [stepnode, fill=SkyLight, draw=SlateAccent] at (0, 0) {
-      \textbf{2. Validación Bancaria}\\
-      \tiny\textnormal{\textbf{Patrón Adapter} (\texttt{ServicioBancario})}\\
+      \textbf{2. Banca Móvil}\\
+      \tiny\textnormal{\textbf{Patrón Adapter} (\texttt{RF-040})}\\
       \tiny\textnormal{Token idempotente, 5\,s, 2 reintentos}
     };
 
     \node (p3) [stepnode, fill=ESPEGreenLight, draw=ESPEGreenDark] at (5.3, 0) {
-      \textbf{3. Eventos y Stock}\\
-      \tiny\textnormal{\textbf{Patrón Observer} (\texttt{GestorEventosPedido})}\\
-      \tiny\textnormal{Alerta vendedor $\le 5\text{ s}$ + umbral stock}
+      \textbf{3. Reportes PDF/Excel}\\
+      \tiny\textnormal{\textbf{Patrón Strategy} (\texttt{RF-044})}\\
+      \tiny\textnormal{Ingresos netos en PDF o XLSX}
     };
 
-    \draw [arrow] (p1) -- node[above=4pt, align=center, font=\tiny\bfseries, text=InkDark] {si paga\\transferencia} (p2);
+    \draw [arrow] (p1) -- node[above=4pt, align=center, font=\tiny\bfseries, text=InkDark] {si es\\transferencia} (p2);
     \draw [arrow] (p2) -- node[above=4pt, align=center, font=\tiny\bfseries, text=InkDark] {pago\\confirmado} (p3);
   \end{tikzpicture}
 
   \vspace{0.25cm}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={Resultados Verificados en Compilación y Ejecución}]
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={Resultados Verificados en Java 21}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{0.15em}
-          \item \textbf{Adapter:} Idempotencia confirmada (\texttt{IDEMP=true}), timeout mapeado a \texttt{rechazado}, reembolso y sandbox validados.
-          \item \textbf{Observer:} Alerta emitida a \texttt{Vendedor\_1} y \texttt{Vendedor\_2} + alerta activa de stock mínimo (\texttt{P01}).
-          \item \textbf{State:} Transición lineal a \texttt{entregado}; cancelación en preparación rechazada y stock liberado al cancelar en \texttt{pendiente}.
+          \item \textbf{Adapter:} Idempotencia validada (\texttt{IDEMP=true}), timeout mapeado a \texttt{rechazado} y sandbox operativo.
+          \item \textbf{Strategy:} Cálculo neto de ingresos (\texttt{30.00}) exportado en PDF y Excel validando rango $\le 31$ días.
+          \item \textbf{State:} Bloqueo sin validación bancaria (\texttt{STATE\_BLOCKED=true}) y liberación de recurso al expirar.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Conexión Directa con Cuaderno y P.A.R.A.}]
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Coherencia Total con Backlog y Cuaderno}]
         \scriptsize
         \begin{itemize}\setlength\itemsep{0.15em}
-          \item \textbf{NotebookLM Cuaderno 1 (Diseño):} Carga el SRS + los 3 PDFs independientes sin ruido arquitectónico.
-          \item \textbf{Notion P.A.R.A.:} La sección vacía de patrones en \textit{Áreas} se completa y enlaza con el Sprint activo en \textit{Proyecto}.
+          \item \textbf{0 requisitos inventados:} Todo parte exclusivamente de \texttt{backlog1G7.xlsx} (\texttt{RF-002} a \texttt{RF-044}).
+          \item \textbf{Cuaderno de Diseño + GitHub:} 5 PDFs limpios y código fuente listos sin mezcla de capas arquitectónicas.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
@@ -608,9 +624,9 @@ public void cancelar(Pedido pedido) {
       \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={Conclusiones Clave}]
         \scriptsize
         \begin{enumerate}\setlength\itemsep{0.25em}
-          \item \textbf{P.A.R.A. + Implementación real:} Separar lo activo (\textit{Proyecto}), prácticas continuas (\textit{Áreas}) y artefactos de código/PlantUML (\textit{Recursos}) evita duplicidad entre Notion, Jira y el código.
-          \item \textbf{Precisión sobre cantidad:} Tres patrones bien justificados (\textbf{Adapter}, \textbf{Observer}, \textbf{State}) resuelven los puntos críticos del SRS sin sobre-ingeniería ni mezcla temprana de capas arquitectónicas.
-          \item \textbf{Trazabilidad probada:} Cada regla crítica del SRS (timeout 5\,s, idempotencia, alerta $\le 5\text{ s}$, stock mínimo y rechazo de saltos) queda respaldada por diagramas y código Java verificable.
+          \item \textbf{Backlog como eje real:} \textbf{Adapter}, \textbf{Strategy} y \textbf{State} resuelven exactamente los tres requisitos críticos del Sprint 3 (\textbf{RF-040}, \textbf{RF-044}, \textbf{RF-038}) integrándose con el Sprint 2 (\textbf{RF-022}, \textbf{RF-030}).
+          \item \textbf{Disciplina YAGNI en Sprint 1 y 2:} Los requisitos simples de autenticación y catálogo se resuelven de forma directa sin sobre-ingeniería ni capas de arquitectura.
+          \item \textbf{Trazabilidad comprobable:} Cada patrón cuenta con informe separado, PlantUML, código Java ejecutado y soporte dentro de Notion P.A.R.A. y NotebookLM.
         \end{enumerate}
       \end{tcolorbox}
     \end{column}

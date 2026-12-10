@@ -58,7 +58,7 @@
       {\bfseries\fontsize{10.5pt}{13.5pt}\selectfont
       CUADERNO DE DISEÑO --- PATRÓN\par
       \vspace{1pt}
-      STATE (PROYECTO SPR + GI),\par
+      STATE (BACKLOG SPR + GI),\par
       \vspace{1pt}
       CARRERA: ING. DE SOFTWARE,\par
       \vspace{1pt}
@@ -151,33 +151,31 @@
 {\bfseries\fontsize{12pt}{14pt}\selectfont A.-\quad OBJETIVO.-}
 
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
-  \item Diseñar y documentar el patrón de comportamiento \textbf{State} aplicado al control estricto del ciclo de vida de los pedidos en el proyecto \textbf{SPR + GI}, garantizando trazabilidad directa con los requisitos del SRS v4.0 (\bcode{G2\_SRS29148\_30719.pdf}).
-  \item Analizar críticamente sus ventajas, desventajas, impacto en los principios SOLID y comparación frente a estructuras condicionales (\texttt{if/else} o \texttt{switch}) y al patrón \textit{Strategy}.
-  \item Formalizar el diseño mediante su definición PlantUML, diagrama de clases compilado (sin capas arquitectónicas ni detalles de base de datos) y fragmentos de código Java de ejemplo que validen el rechazo de transiciones inválidas.
+  \item Diseñar y documentar el patrón de comportamiento \textbf{State} enfocado exclusivamente en resolver el ciclo de vida de los pagos del requisito \textbf{RF-038} (\bcode{RF-038-1}), la regla de no confirmación sin validación de \textbf{RF-040} y la liberación de pedidos (\textbf{RF-030}) o reservas (\textbf{RF-022}) definidos en el Backlog (\bcode{backlog1G7.xlsx}).
+  \item Analizar críticamente sus ventajas, desventajas, principios SOLID y comparación frente a condicionales \texttt{if/else} y al patrón \textit{Strategy}.
+  \item Formalizar la solución mediante definición \textbf{PlantUML}, diagrama de clases compilado (sin capas arquitectónicas) y fragmentos de código Java 21 verificados.
 \end{enumerate}
 
 \vspace{0.25cm}
 
 {\bfseries\fontsize{12pt}{14pt}\selectfont B.-\quad DESARROLLO.-}
 
-\textbf{1. Alcance en el Cuaderno de Diseño y Trazabilidad con el SRS}
+\textbf{1. Trazabilidad Exclusiva con el Backlog (\bcode{backlog1G7.xlsx})}
 
-Como tercer documento independiente del Cuaderno de Diseño (junto a \textbf{Adapter} y \textbf{Observer}), este informe detalla el patrón \textbf{State} únicamente mediante sus clases de dominio, interfaces y reglas de transición, sin incorporar capas de arquitectura ni coordinación transaccional externa.
-
-El SRS exige un flujo lineal estricto sobre cada pedido: \texttt{pendiente} $\rightarrow$ \texttt{en preparación} $\rightarrow$ \texttt{despachado} $\rightarrow$ \texttt{entregado}, con rechazo total de saltos o cancelaciones fuera de regla. La \textbf{Tabla 1} resume la trazabilidad con el SRS.
+En el Sprint 3 del Backlog, el requisito \textbf{RF-038} (\textit{Iniciar Pago de Pedido o Reserva}) establece los cuatro estados posibles del pago (\texttt{pendiente}, \texttt{confirmado}, \texttt{rechazado} y \texttt{reembolsado}) y la regla de expiración automática a los 15 minutos liberando el pedido (\textbf{RF-030}) o reserva de cancha (\textbf{RF-022}). A su vez, \textbf{RF-040} prohíbe confirmar transferencias sin validación bancaria previa. En la \textbf{Tabla 1} se detalla esta trazabilidad.
 
 \begin{center}
-{\bfseries\small Tabla 1: Trazabilidad del patrón State con el SRS v4.0 (\texttt{G2\_SRS29148\_30719.pdf})}\par\vspace{3pt}
+{\bfseries\small Tabla 1: Trazabilidad del patrón State con \texttt{backlog1G7.xlsx}}\par\vspace{3pt}
 \renewcommand{\arraystretch}{1.15}
-{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.7cm}|Y|}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{4.6cm}|Y|}
   \hline
-  \rowcolor{headgray} \textbf{Requisito} & \textbf{Descripción / Criterio en el SRS} & \textbf{Aporte del Patrón State} \\
+  \rowcolor{headgray} \textbf{Ítem Backlog} & \textbf{Criterio en Backlog / Notas} & \textbf{Solución con el Patrón State} \\
   \hline
-  \textbf{RF-034} (Alta) & Transicionar pedido según secuencia lineal (\texttt{pendiente} $\rightarrow$ \texttt{en preparación} $\rightarrow$ \texttt{despachado} $\rightarrow$ \texttt{entregado}); rechazar el \textbf{100\%} de saltos inválidos o cancelaciones tras \texttt{despachado}. & Cada clase \bcode{Estado*} valida únicamente sus transiciones legales y lanza \bcode{IllegalStateException} ante cualquier salto no permitido. \\
+  \textbf{RF-038} \newline (\bcode{RF-038-1}) & Estado inicial \texttt{pendiente}; estados posibles: \texttt{pendiente}, \texttt{confirmado}, \texttt{rechazado}, \texttt{reembolsado}. & \bcode{Pago} inicia siempre en \bcode{EstadoPagoPendiente} y cada estado concreto controla únicamente las transiciones legales. \\
   \hline
-  \textbf{RF-035} (Alta) & Despachar pedido cambiando a \texttt{despachado} y registrando la hora exacta de despacho en el historial. & \bcode{EstadoEnPreparacion} ejecuta el cambio hacia \bcode{EstadoDespachado} y registra \bcode{horaDespacho} dentro del pedido. \\
+  \textbf{Expiración 15 min} (\textbf{RF-038}, \textbf{RF-022}, \textbf{RF-030}) & Si no se confirma en 15 min, expira liberando el pedido o reserva asociada. & \bcode{EstadoPagoPendiente} marca la liberación del recurso asociado y transiciona a \bcode{EstadoPagoRechazado}. \\
   \hline
-  \textbf{RF-037} (Media) & Permitir al cliente cancelar únicamente en estado \texttt{pendiente}; al cambiar a \texttt{en preparación} desaparece la opción. Al cancelar, liberar stock reservado y solicitar reembolso si hay pago. & \bcode{EstadoPendiente} libera stock, marca la solicitud de reembolso y cambia a \bcode{EstadoCancelado}; desde \bcode{EstadoEnPreparacion} en adelante se rechaza la cancelación. \\
+  \textbf{Regla RF-040} & Nunca marcar \texttt{confirmado} sin validación bancaria. & \bcode{EstadoPagoPendiente.confirmar} bloquea la confirmación de transferencias si \texttt{validadoBancariamente} es falso. \\
   \hline
 \end{tabularx}}
 \end{center}
@@ -185,33 +183,31 @@ El SRS exige un flujo lineal estricto sobre cada pedido: \texttt{pendiente} $\ri
 \textbf{2. Análisis del Problema, Participantes e Interacción}
 
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Problema que resuelve e intención:} Si la clase \bcode{Pedido} controlara su ciclo de vida con cadenas de \texttt{if/else} o \texttt{switch} basadas en un texto o enumeración de estado, cada método (\texttt{preparar}, \texttt{despachar}, \texttt{entregar}, \texttt{cancelar}) crecería con validaciones repetidas y propensas a error cuando cambie una regla. La intención de \textbf{State} es encapsular el comportamiento específico de cada estado en una clase independiente y permitir que el contexto cambie su objeto interno en tiempo de ejecución.
+  \item \textbf{Problema e intención:} Controlar las transiciones entre \texttt{pendiente}, \texttt{confirmado}, \texttt{rechazado} y \texttt{reembolsado} con cadenas de \texttt{if/else} dispersas en la clase \bcode{Pago} genera errores graves (por ejemplo, reembolsar un pago pendiente o confirmar una transferencia sin validar). La intención de \textbf{State} es encapsular el comportamiento de cada estado en su propia clase y delegar en tiempo de ejecución.
   \item \textbf{Flujo de interacción:}
     \begin{enumerate}[label=\arabic*., leftmargin=1.3em]
-      \item Al crearse un \bcode{Pedido} (\textit{Context}), inicia con \bcode{estadoActual} igual a \bcode{EstadoPendiente}.
-      \item Cuando se invoca una operación como \bcode{pedido.cancelar()} o \bcode{pedido.despachar()}, el pedido delega directamente la llamada a \bcode{estadoActual}.
-      \item Si la transición es válida, el estado concreto actualiza el contexto (por ejemplo, liberando stock o registrando la hora) e invoca \bcode{cambiarEstado(...)} con el siguiente estado. Si es inválida, lanza una excepción sin que el contexto evalúe condicionales.
+      \item Todo \bcode{Pago} (\textit{Context}) nace vinculado a un pedido (\textbf{RF-030}) o reserva (\textbf{RF-022}) en \bcode{EstadoPagoPendiente}.
+      \item Cuando vence el plazo de 15 minutos o falla la banca móvil, el contexto delega en \bcode{estadoActual.expirarPorTiempo(this)}, liberando el recurso bloqueado y pasando a \bcode{EstadoPagoRechazado}.
+      \item Solo desde \bcode{EstadoPagoConfirmado} puede ejecutarse \bcode{reembolsar()}, pasando al estado \bcode{EstadoPagoReembolsado}; tanto rechazado como reembolsado son terminales.
     \end{enumerate}
 \end{itemize}
 
 \begin{center}
 {\bfseries\small Tabla 2: Participantes y responsabilidades del patrón State}\par\vspace{3pt}
 \renewcommand{\arraystretch}{1.15}
-{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{2.7cm}|Y|}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{2.35cm}|Y|}
   \hline
-  \rowcolor{headgray} \textbf{Clase / Interfaz} & \textbf{Rol GoF} & \textbf{Responsabilidad en el Proyecto SPR} \\
+  \rowcolor{headgray} \textbf{Clase / Interfaz} & \textbf{Rol GoF} & \textbf{Responsabilidad en Backlog RF-038 y RF-040} \\
   \hline
-  \bcode{Pedido} & \textit{Context} & Conserva los datos del pedido y una referencia a \bcode{estadoActual}, delegando cada transición sin condicionales. \\
+  \bcode{Pago} & \textit{Context} & Mantiene monto, método, referencia bancaria, bandera de liberación y referencia a \bcode{estadoActual}. \\
   \hline
-  \bcode{EstadoPedido} & \textit{State} & Interfaz común que declara \texttt{preparar}, \texttt{despachar}, \texttt{entregar}, \texttt{cancelar} y \texttt{nombreEstado}. \\
+  \bcode{EstadoPago} & \textit{State} & Interfaz común con \texttt{confirmar}, \texttt{rechazar}, \texttt{expirarPorTiempo}, \texttt{reembolsar} y \texttt{nombreEstado}. \\
   \hline
-  \bcode{EstadoPendiente} & \textit{ConcreteState} & Permite pasar a \bcode{EstadoEnPreparacion} o cancelar liberando stock y marcando reembolso (\textbf{RF-037}). \\
+  \bcode{EstadoPagoPendiente} & \textit{ConcreteState} & Valida autorización bancaria en transferencias (\textbf{RF-040}) y libera pedido/reserva al expirar o rechazarse. \\
   \hline
-  \bcode{EstadoEnPreparacion} & \textit{ConcreteState} & Solo permite pasar a \bcode{EstadoDespachado} registrando \bcode{horaDespacho} (\textbf{RF-035}); rechaza cancelar. \\
+  \bcode{EstadoPagoConfirmado} & \textit{ConcreteState} & Único estado desde el cual se permite pasar a \bcode{EstadoPagoReembolsado}. \\
   \hline
-  \bcode{EstadoDespachado} & \textit{ConcreteState} & Solo permite avanzar hacia \bcode{EstadoEntregado}; rechaza cancelación y retrocesos (\textbf{RF-034}). \\
-  \hline
-  \bcode{EstadoEntregado}, \bcode{EstadoCancelado} & \textit{ConcreteState} (terminales) & Representan estados finales del ciclo y rechazan el 100\% de transiciones posteriores. \\
+  \bcode{EstadoPagoRechazado}, \bcode{EstadoPagoReembolsado} & \textit{ConcreteState} (terminales) & Bloquean cualquier transición posterior para proteger la integridad financiera. \\
   \hline
 \end{tabularx}}
 \end{center}
@@ -219,131 +215,106 @@ El SRS exige un flujo lineal estricto sobre cada pedido: \texttt{pendiente} $\ri
 \textbf{3. Evaluación Crítica: Ventajas, Desventajas y Alternativas}
 
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Ventajas e impacto en SOLID:}
-    \begin{itemize}[leftmargin=1.2em]
-      \item \textbf{Responsabilidad Única (SRP) y Abierto/Cerrado (OCP):} Las reglas de cada etapa viven en su propia clase; añadir o ajustar un estado no obliga a editar bloques gigantes en \bcode{Pedido}.
-      \item \textbf{Prevención de saltos inválidos:} Cumple de forma estructural la exigencia de \textbf{RF-034} (100\% de rechazo a transiciones ilegales) porque cada estado define explícitamente lo único que acepta.
-    \end{itemize}
-  \item \textbf{Desventajas y cuándo evitarlo:}
-    \begin{itemize}[leftmargin=1.2em]
-      \item Incrementa el número de clases (una interfaz y cinco clases concretas para pedidos). En entidades con dos estados simples sin reglas diferenciadas (como activo/inactivo), un valor booleano sería preferible.
-    \end{itemize}
-  \item \textbf{Comparación con alternativas y criterio de cambio:}
-    \begin{itemize}[leftmargin=1.2em]
-      \item \textit{Alternativa sin patrón (bloque \texttt{switch}):} Concentrar las validaciones dentro de \bcode{Pedido} genera duplicación y alto acoplamiento cuando varios métodos dependen del estado.
-      \item \textit{Alternativa con otro patrón (Strategy):} Aunque comparten estructura de composición similar, \textit{Strategy} selecciona algoritmos intercambiables desde fuera sin secuencia obligatoria, mientras que \textbf{State} encadena transiciones internas con reglas estrictas de sucesión. Cambiaríamos \textbf{State} por un autómata declarativo en tabla únicamente si el negocio manejara decenas de estados configurables en caliente.
-    \end{itemize}
+  \item \textbf{Ventajas e impacto en SOLID:} Aplica \textbf{SRP} (cada clase de estado encapsula sus propias reglas) y \textbf{OCP} (elimina largos \texttt{switch} sobre el texto del estado dentro de \bcode{Pago}).
+  \item \textbf{Desventajas y cuándo evitarlo:} Requiere cuatro clases concretas y una interfaz. En entidades con solo dos banderas simples (como activo/inactivo en \textbf{RF-007}), no se justifica usar \textit{State}.
+  \item \textbf{Comparación con alternativas:} Un \texttt{if/else} único permite saltos accidentales entre estados si alguien olvida una guarda; frente a \textit{Strategy}, \textbf{State} modela transiciones dirigidas donde los propios estados controlan la secuencia permitida.
 \end{itemize}
 
 \textbf{4. Definición en PlantUML y Diagrama de Clases}
 
-A continuación se presenta la definición limpia en PlantUML y el diagrama de clases compilado (\textbf{Figura 1}), restringidos únicamente a los elementos propios del patrón.
-
-\begin{pumltabla}{Código PlantUML 1: Definición del patrón State (diagramas/p03\_state.puml)}
+\begin{pumltabla}{Código PlantUML 1: Patrón State para RF-038 y RF-040 (diagramas/p03\_state.puml)}
 @startuml
-title Patrón State - Control Estricto del Ciclo de Vida del Pedido (SPR)
+title Patrón State - Ciclo de Vida del Pago y Liberación de Pedido o Reserva (RF-038, RF-040)
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam roundcorner 6
 
-class Pedido <<Context>> {
-  - idPedido : String
-  - ubicacionEntrega : String
-  - pagoAsociado : boolean
-  - stockLiberado : boolean
-  - reembolsoSolicitado : boolean
-  - horaDespacho : String
-  - estadoActual : EstadoPedido
-  + Pedido(idPedido : String, ubicacionEntrega : String, pagoAsociado : boolean)
-  + cambiarEstado(nuevoEstado : EstadoPedido) : void
-  + preparar() : void
-  + despachar() : void
-  + entregar() : void
-  + cancelar() : void
+class Pago <<Context>> {
+  - idPago : String
+  - idRecursoAsociado : String
+  - metodoPago : String
+  - monto : double
+  - referenciaBanco : String
+  - recursoLiberado : boolean
+  - estadoActual : EstadoPago
+  + Pago(idPago : String, idRecursoAsociado : String, metodoPago : String, monto : double)
+  + cambiarEstado(nuevoEstado : EstadoPago) : void
+  + confirmar(validadoBancariamente : boolean, referenciaBanco : String) : void
+  + rechazar(motivo : String) : void
+  + expirarPorTiempo() : void
+  + reembolsar() : void
   + obtenerNombreEstado() : String
 }
 
-interface EstadoPedido <<State>> {
-  + preparar(pedido : Pedido) : void
-  + despachar(pedido : Pedido) : void
-  + entregar(pedido : Pedido) : void
-  + cancelar(pedido : Pedido) : void
+interface EstadoPago <<State>> {
+  + confirmar(pago : Pago, validado : boolean, referencia : String) : void
+  + rechazar(pago : Pago, motivo : String) : void
+  + expirarPorTiempo(pago : Pago) : void
+  + reembolsar(pago : Pago) : void
   + nombreEstado() : String
 }
 
-class EstadoPendiente <<ConcreteState>> {
-  + preparar(pedido : Pedido) : void
-  + cancelar(pedido : Pedido) : void
+class EstadoPagoPendiente <<ConcreteState>> {
+  + confirmar(pago : Pago, validado : boolean, referencia : String) : void
+  + rechazar(pago : Pago, motivo : String) : void
+  + expirarPorTiempo(pago : Pago) : void
   + nombreEstado() : String
 }
 
-class EstadoEnPreparacion <<ConcreteState>> {
-  + despachar(pedido : Pedido) : void
+class EstadoPagoConfirmado <<ConcreteState>> {
+  + reembolsar(pago : Pago) : void
   + nombreEstado() : String
 }
 
-class EstadoDespachado <<ConcreteState>> {
-  + entregar(pedido : Pedido) : void
+class EstadoPagoRechazado <<ConcreteState>> {
   + nombreEstado() : String
 }
 
-class EstadoEntregado <<ConcreteState>> {
+class EstadoPagoReembolsado <<ConcreteState>> {
   + nombreEstado() : String
 }
 
-class EstadoCancelado <<ConcreteState>> {
-  + nombreEstado() : String
-}
+Pago o--> "1" EstadoPago : estadoActual
+EstadoPago <|.. EstadoPagoPendiente
+EstadoPago <|.. EstadoPagoConfirmado
+EstadoPago <|.. EstadoPagoRechazado
+EstadoPago <|.. EstadoPagoReembolsado
 
-Pedido o--> "1" EstadoPedido : estadoActual
-EstadoPedido <|.. EstadoPendiente
-EstadoPedido <|.. EstadoEnPreparacion
-EstadoPedido <|.. EstadoDespachado
-EstadoPedido <|.. EstadoEntregado
-EstadoPedido <|.. EstadoCancelado
-
-note right of Pedido
-  RF-034, RF-035 y RF-037:
-  Secuencia lineal estricta:
-  pendiente -> en preparacion -> despachado -> entregado.
-  Rechaza el 100% de saltos inválidos.
+note right of EstadoPagoPendiente
+  Backlog RF-038 y RF-040:
+  - Inicia en pendiente (expira a los 15 min
+    liberando pedido RF-030 o reserva RF-022).
+  - Nunca confirma transferencia sin validación
+    bancaria válida (RF-040).
 end note
 
-note bottom of EstadoPendiente
-  Solo en estado pendiente el cliente
-  puede cancelar (RF-037):
-  libera stock y solicita reembolso.
-end note
-
-note bottom of EstadoEntregado
-  Estados terminales (Entregado / Cancelado):
-  rechazan cualquier transición posterior.
+note bottom of EstadoPagoConfirmado
+  Solo un pago confirmado puede pasar a
+  reembolsado (RF-038). Rechazado y
+  Reembolsado son estados terminales.
 end note
 @enduml
 \end{pumltabla}
 
 \begin{center}
 \includegraphics[width=0.98\textwidth,height=7.5cm,keepaspectratio]{diagramas/p03_state.png}\par\vspace{3pt}
-{\small\textbf{Figura 1.} Diagrama de clases del patrón \textbf{State} para el ciclo de vida del pedido.}
+{\small\textbf{Figura 1.} Diagrama de clases del patrón \textbf{State} enfocado en \textbf{RF-038} y \textbf{RF-040}.}
 \end{center}
 
 \textbf{5. Fragmentos de Código de Ejemplo e Implementación}
 
-Los fragmentos siguientes muestran la implementación en Java de la interfaz \bcode{EstadoPedido}, el contexto \bcode{Pedido} y los estados concretos conforme a \textbf{RF-034}, \textbf{RF-035} y \textbf{RF-037}.
-
-\textbf{Fragmento 1: Interfaz \bcode{EstadoPedido} y contexto \bcode{Pedido}}
+\textbf{Fragmento 1: Interfaz \bcode{EstadoPago} y contexto \bcode{Pago}}
 \begin{lstlisting}[style=javacode]
 package state;
 
 /**
- * Interfaz State del patrón de diseño State.
- * Define todas las transiciones posibles sobre un Pedido (RF-034, RF-035, RF-037).
+ * Interfaz State del patrón State para el ciclo de vida del Pago (RF-038, RF-040).
  */
-public interface EstadoPedido {
-    void preparar(Pedido pedido);
-    void despachar(Pedido pedido);
-    void entregar(Pedido pedido);
-    void cancelar(Pedido pedido);
+public interface EstadoPago {
+    void confirmar(Pago pago, boolean validadoBancariamente, String referenciaBanco);
+    void rechazar(Pago pago, String motivo);
+    void expirarPorTiempo(Pago pago);
+    void reembolsar(Pago pago);
     String nombreEstado();
 }
 \end{lstlisting}
@@ -352,80 +323,97 @@ public interface EstadoPedido {
 package state;
 
 /**
- * Contexto del patrón State: delega las transiciones de ciclo de vida
- * a su estadoActual, evitando condicionales if/else rígidos (RF-034, RF-035, RF-037).
+ * Contexto del patrón State: inicia en estado "pendiente" (RF-038) y delega
+ * las transiciones y liberación de pedido/reserva a su estadoActual.
  */
-public class Pedido {
-    private final String idPedido;
-    private final String ubicacionEntrega;
-    private final boolean pagoAsociado;
-    private boolean stockLiberado;
-    private boolean reembolsoSolicitado;
-    private String horaDespacho;
-    private EstadoPedido estadoActual;
+public class Pago {
+    private final String idPago;
+    private final String idRecursoAsociado;
+    private final String metodoPago;
+    private final double monto;
+    private String referenciaBanco = "";
+    private boolean recursoLiberado;
+    private EstadoPago estadoActual;
 
-    public Pedido(String idPedido, String ubicacionEntrega, boolean pagoAsociado) {
-        this.idPedido = idPedido;
-        this.ubicacionEntrega = ubicacionEntrega;
-        this.pagoAsociado = pagoAsociado;
-        this.estadoActual = new EstadoPendiente();
+    public Pago(String idPago, String idRecursoAsociado, String metodoPago, double monto) {
+        this.idPago = idPago;
+        this.idRecursoAsociado = idRecursoAsociado;
+        this.metodoPago = metodoPago;
+        this.monto = monto;
+        this.estadoActual = new EstadoPagoPendiente();
     }
 
-    public void cambiarEstado(EstadoPedido nuevoEstado) {
+    public void cambiarEstado(EstadoPago nuevoEstado) {
         this.estadoActual = nuevoEstado;
     }
 
-    public void preparar() { estadoActual.preparar(this); }
-    public void despachar() { estadoActual.despachar(this); }
-    public void entregar() { estadoActual.entregar(this); }
-    public void cancelar() { estadoActual.cancelar(this); }
+    public void confirmar(boolean validadoBancariamente, String referenciaBanco) {
+        estadoActual.confirmar(this, validadoBancariamente, referenciaBanco);
+    }
+
+    public void rechazar(String motivo) {
+        estadoActual.rechazar(this, motivo);
+    }
+
+    public void expirarPorTiempo() {
+        estadoActual.expirarPorTiempo(this);
+    }
+
+    public void reembolsar() {
+        estadoActual.reembolsar(this);
+    }
 
     public String obtenerNombreEstado() { return estadoActual.nombreEstado(); }
-    public String getIdPedido() { return idPedido; }
-    public String getUbicacionEntrega() { return ubicacionEntrega; }
-    public boolean isPagoAsociado() { return pagoAsociado; }
-    public boolean isStockLiberado() { return stockLiberado; }
-    public boolean isReembolsoSolicitado() { return reembolsoSolicitado; }
-    public String getHoraDespacho() { return horaDespacho; }
+    public String getIdPago() { return idPago; }
+    public String getIdRecursoAsociado() { return idRecursoAsociado; }
+    public String getMetodoPago() { return metodoPago; }
+    public double getMonto() { return monto; }
+    public String getReferenciaBanco() { return referenciaBanco; }
+    public boolean isRecursoLiberado() { return recursoLiberado; }
 
-    public void marcarStockLiberado() { this.stockLiberado = true; }
-    public void marcarReembolsoSolicitado() { this.reembolsoSolicitado = true; }
-    public void registrarHoraDespacho(String horaDespacho) { this.horaDespacho = horaDespacho; }
+    public void registrarReferenciaBanco(String referencia) { this.referenciaBanco = referencia; }
+    public void liberarRecursoAsociado() { this.recursoLiberado = true; }
 }
 \end{lstlisting}
 
-\textbf{Fragmento 2: Estados activos de pedido (\bcode{Pendiente}, \bcode{EnPreparacion} y \bcode{Despachado})}
+\textbf{Fragmento 2: Estados activos (\bcode{EstadoPagoPendiente} y \bcode{EstadoPagoConfirmado})}
 \begin{lstlisting}[style=javacode]
 package state;
 
 /**
- * Estado inicial "pendiente": solo permite pasar a "en preparacion"
- * o cancelar el pedido liberando stock reservado y solicitando reembolso (RF-034, RF-037).
+ * Estado inicial "pendiente" (RF-038):
+ * - Exige validación bancaria si el método es transferencia (RF-040).
+ * - Si expira a los 15 min, pasa a rechazado y libera el pedido (RF-030) o reserva (RF-022).
  */
-public class EstadoPendiente implements EstadoPedido {
+public class EstadoPagoPendiente implements EstadoPago {
 
     @Override
-    public void preparar(Pedido pedido) {
-        pedido.cambiarEstado(new EstadoEnPreparacion());
-    }
-
-    @Override
-    public void despachar(Pedido pedido) {
-        throw new IllegalStateException("Transición inválida: no se puede despachar desde pendiente.");
-    }
-
-    @Override
-    public void entregar(Pedido pedido) {
-        throw new IllegalStateException("Transición inválida: no se puede entregar desde pendiente.");
-    }
-
-    @Override
-    public void cancelar(Pedido pedido) {
-        pedido.marcarStockLiberado();
-        if (pedido.isPagoAsociado()) {
-            pedido.marcarReembolsoSolicitado();
+    public void confirmar(Pago pago, boolean validadoBancariamente, String referenciaBanco) {
+        if ("TRANSFERENCIA".equalsIgnoreCase(pago.getMetodoPago()) && !validadoBancariamente) {
+            throw new IllegalStateException(
+                "RF-040: nunca marcar 'confirmado' sin validación de banca móvil."
+            );
         }
-        pedido.cambiarEstado(new EstadoCancelado());
+        pago.registrarReferenciaBanco(referenciaBanco);
+        pago.cambiarEstado(new EstadoPagoConfirmado());
+    }
+
+    @Override
+    public void rechazar(Pago pago, String motivo) {
+        pago.liberarRecursoAsociado();
+        pago.cambiarEstado(new EstadoPagoRechazado());
+    }
+
+    @Override
+    public void expirarPorTiempo(Pago pago) {
+        // Regla RF-038: expira en máximo 15 min y libera el pedido o reserva asociada
+        pago.liberarRecursoAsociado();
+        pago.cambiarEstado(new EstadoPagoRechazado());
+    }
+
+    @Override
+    public void reembolsar(Pago pago) {
+        throw new IllegalStateException("No se puede reembolsar un pago pendiente sin confirmar.");
     }
 
     @Override
@@ -436,39 +424,68 @@ public class EstadoPendiente implements EstadoPedido {
 \begin{lstlisting}[style=javacode]
 package state;
 
-import java.time.LocalDateTime;
+/**
+ * Estado "confirmado" (RF-038): pago validado; solo puede pasar a "reembolsado".
+ */
+public class EstadoPagoConfirmado implements EstadoPago {
+
+    @Override
+    public void confirmar(Pago pago, boolean validadoBancariamente, String referenciaBanco) {
+        throw new IllegalStateException("El pago ya se encuentra confirmado.");
+    }
+
+    @Override
+    public void rechazar(Pago pago, String motivo) {
+        throw new IllegalStateException("Un pago confirmado no puede pasar a rechazado.");
+    }
+
+    @Override
+    public void expirarPorTiempo(Pago pago) {
+        throw new IllegalStateException("Un pago confirmado no expira por tiempo.");
+    }
+
+    @Override
+    public void reembolsar(Pago pago) {
+        pago.liberarRecursoAsociado();
+        pago.cambiarEstado(new EstadoPagoReembolsado());
+    }
+
+    @Override
+    public String nombreEstado() { return "confirmado"; }
+}
+\end{lstlisting}
+
+\textbf{Fragmento 3: Estados terminales (\bcode{EstadoPagoRechazado} y \bcode{EstadoPagoReembolsado})}
+\begin{lstlisting}[style=javacode]
+package state;
 
 /**
- * Estado "en preparacion": solo permite pasar a "despachado" registrando la hora (RF-035).
- * Rechaza cancelar por regla estricta de RF-037 para cliente.
+ * Estado terminal "rechazado" (RF-038, RF-040): no admite nuevas transiciones.
  */
-public class EstadoEnPreparacion implements EstadoPedido {
+public class EstadoPagoRechazado implements EstadoPago {
 
     @Override
-    public void preparar(Pedido pedido) {
-        throw new IllegalStateException("El pedido ya se encuentra en preparación.");
+    public void confirmar(Pago pago, boolean validadoBancariamente, String referenciaBanco) {
+        throw new IllegalStateException("Pago rechazado: no puede confirmarse.");
     }
 
     @Override
-    public void despachar(Pedido pedido) {
-        pedido.registrarHoraDespacho(LocalDateTime.now().toString());
-        pedido.cambiarEstado(new EstadoDespachado());
+    public void rechazar(Pago pago, String motivo) {
+        throw new IllegalStateException("El pago ya fue rechazado.");
     }
 
     @Override
-    public void entregar(Pedido pedido) {
-        throw new IllegalStateException("Transición inválida: debe despacharse antes de entregar.");
+    public void expirarPorTiempo(Pago pago) {
+        throw new IllegalStateException("El pago ya está en estado terminal rechazado.");
     }
 
     @Override
-    public void cancelar(Pedido pedido) {
-        throw new IllegalStateException(
-            "No permitido: un pedido en preparación ya no puede cancelarse (RF-037)."
-        );
+    public void reembolsar(Pago pago) {
+        throw new IllegalStateException("No procede reembolso sobre un pago rechazado.");
     }
 
     @Override
-    public String nombreEstado() { return "en preparacion"; }
+    public String nombreEstado() { return "rechazado"; }
 }
 \end{lstlisting}
 
@@ -476,135 +493,61 @@ public class EstadoEnPreparacion implements EstadoPedido {
 package state;
 
 /**
- * Estado "despachado": solo permite avanzar a "entregado".
- * Rechaza cancelación o retroceso (RF-034).
+ * Estado terminal "reembolsado" (RF-038): no admite nuevas transiciones.
  */
-public class EstadoDespachado implements EstadoPedido {
+public class EstadoPagoReembolsado implements EstadoPago {
 
     @Override
-    public void preparar(Pedido pedido) {
-        throw new IllegalStateException("Transición inválida: el pedido ya fue despachado.");
+    public void confirmar(Pago pago, boolean validadoBancariamente, String referenciaBanco) {
+        throw new IllegalStateException("Pago reembolsado: estado terminal.");
     }
 
     @Override
-    public void despachar(Pedido pedido) {
-        throw new IllegalStateException("El pedido ya fue despachado.");
+    public void rechazar(Pago pago, String motivo) {
+        throw new IllegalStateException("Pago reembolsado: estado terminal.");
     }
 
     @Override
-    public void entregar(Pedido pedido) {
-        pedido.cambiarEstado(new EstadoEntregado());
+    public void expirarPorTiempo(Pago pago) {
+        throw new IllegalStateException("Pago reembolsado: estado terminal.");
     }
 
     @Override
-    public void cancelar(Pedido pedido) {
-        throw new IllegalStateException("Prohibido cancelar un pedido ya despachado (RF-034).");
+    public void reembolsar(Pago pago) {
+        throw new IllegalStateException("El pago ya fue reembolsado.");
     }
 
     @Override
-    public String nombreEstado() { return "despachado"; }
-}
-\end{lstlisting}
-
-\textbf{Fragmento 3: Estados terminales (\bcode{EstadoEntregado} y \bcode{EstadoCancelado})}
-\begin{lstlisting}[style=javacode]
-package state;
-
-/**
- * Estado terminal "entregado": rechaza el 100% de transiciones posteriores (RF-034).
- */
-public class EstadoEntregado implements EstadoPedido {
-
-    @Override
-    public void preparar(Pedido pedido) {
-        throw new IllegalStateException("Pedido entregado: no admite cambios de estado.");
-    }
-
-    @Override
-    public void despachar(Pedido pedido) {
-        throw new IllegalStateException("Pedido entregado: no admite cambios de estado.");
-    }
-
-    @Override
-    public void entregar(Pedido pedido) {
-        throw new IllegalStateException("El pedido ya fue entregado.");
-    }
-
-    @Override
-    public void cancelar(Pedido pedido) {
-        throw new IllegalStateException("Prohibido cancelar un pedido ya entregado (RF-034).");
-    }
-
-    @Override
-    public String nombreEstado() { return "entregado"; }
-}
-\end{lstlisting}
-
-\begin{lstlisting}[style=javacode]
-package state;
-
-/**
- * Estado terminal "cancelado": rechaza el 100% de transiciones posteriores (RF-034).
- */
-public class EstadoCancelado implements EstadoPedido {
-
-    @Override
-    public void preparar(Pedido pedido) {
-        throw new IllegalStateException("Pedido cancelado: no puede pasar a preparación.");
-    }
-
-    @Override
-    public void despachar(Pedido pedido) {
-        throw new IllegalStateException("Pedido cancelado: no puede despacharse.");
-    }
-
-    @Override
-    public void entregar(Pedido pedido) {
-        throw new IllegalStateException("Pedido cancelado: no puede entregarse.");
-    }
-
-    @Override
-    public void cancelar(Pedido pedido) {
-        throw new IllegalStateException("El pedido ya se encuentra cancelado.");
-    }
-
-    @Override
-    public String nombreEstado() { return "cancelado"; }
+    public String nombreEstado() { return "reembolsado"; }
 }
 \end{lstlisting}
 
 \textbf{6. Verificación de Comportamiento y Coherencia}
 
 \begin{center}
-{\bfseries\small Tabla 3: Verificación de reglas SRS sobre el diseño State}\par\vspace{3pt}
+{\bfseries\small Tabla 3: Verificación de reglas de RF-038 y RF-040 del Backlog}\par\vspace{3pt}
 \renewcommand{\arraystretch}{1.15}
 {\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|Y|}
   \hline
-  \rowcolor{headgray} \textbf{Escenario Probado} & \textbf{Resultado Esperado (SRS)} & \textbf{Verificación en el Código de Ejemplo} \\
+  \rowcolor{headgray} \textbf{Escenario Probado} & \textbf{Criterio en Backlog} & \textbf{Resultado en Código} \\
   \hline
-  \textbf{Secuencia lineal completa (RF-034, RF-035)} & Avanzar en orden y guardar hora exacta al despachar. & El pedido transiciona de \bcode{pendiente} hasta \bcode{entregado} y registra \bcode{horaDespacho} al despachar. \\
+  \textbf{Confirmar sin validación (RF-040)} & Nunca marcar \texttt{confirmado} sin respuesta bancaria. & \bcode{EstadoPagoPendiente} lanza excepción si \texttt{validadoBancariamente} es falso. \\
   \hline
-  \textbf{Salto o cancelación tras preparación (RF-034, RF-037)} & Rechazar 100\% de transiciones ilegales. & Invocar \bcode{cancelar()} en \bcode{EstadoEnPreparacion} o \bcode{EstadoDespachado} lanza excepción de negocio. \\
+  \textbf{Expiración a los 15 min (RF-038)} & Liberar pedido (\textbf{RF-030}) o reserva (\textbf{RF-022}). & \bcode{expirarPorTiempo} activa \bcode{recursoLiberado=true} y pasa a \bcode{rechazado}. \\
   \hline
-  \textbf{Cancelación válida en pendiente (RF-037)} & Liberar stock reservado y solicitar reembolso si hubo pago. & \bcode{EstadoPendiente} activa \bcode{stockLiberado}, solicita reembolso y pasa a \bcode{EstadoCancelado}. \\
+  \textbf{Reembolso válido} & Solo desde pago confirmado. & Únicamente \bcode{EstadoPagoConfirmado} permite transicionar a \bcode{reembolsado}. \\
   \hline
 \end{tabularx}}
 \end{center}
-
-\textbf{Revisión crítica (coherencia y observación detectada en el SRS):}
-\begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Coherencia diagrama--código:} Todos los estados, métodos de transición y atributos del contexto definidos en el diagrama PlantUML corresponden exactamente con el código Java compilado.
-  \item \textbf{Matiz detectado entre RF-034 y RF-037 del SRS:} Mientras \textbf{RF-034} indica que un pedido no puede cancelarse después de \texttt{despachado}, \textbf{RF-037} restringe explícitamente al cliente a cancelar únicamente mientras esté en \texttt{pendiente} (desapareciendo la opción al pasar a \texttt{en preparación}). La implementación ejemplificada adopta la regla más restrictiva de \textbf{RF-037} en \bcode{EstadoEnPreparacion}, dejando documentada esta aclaración para validar con el negocio si un vendedor excepcionalmente podría anular antes del despacho.
-\end{itemize}
 
 \vspace{0.2cm}
 
 {\bfseries\fontsize{12pt}{14pt}\selectfont C.-\quad CONCLUSIONES.-}
 
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
-  \item \textbf{Cumplimiento del objetivo y seguridad en reglas:} El patrón \textbf{State} garantiza estructuralmente la secuencia lineal del pedido y el rechazo completo de saltos ilegales exigidos por \textbf{RF-034} y \textbf{RF-037}, eliminando cadenas frágiles de condicionales sobre el estado.
-  \item \textbf{Detección temprana de ambigüedades en requisitos:} Modelar explícitamente las transiciones clase por clase permitió detectar la diferencia de alcance entre \textbf{RF-034} y \textbf{RF-037} respecto a la cancelación durante \texttt{en preparación}.
-  \item \textbf{Aislamiento limpio:} El comportamiento completo del ciclo de vida queda encapsulado dentro del contexto y sus cinco estados concretos sin requerir capas arquitectónicas adicionales.
+  \item \textbf{Garantía estructural sobre RF-038 y RF-040:} El patrón \textbf{State} impide confirmaciones inválidas y protege la transición exacta entre los cuatro estados del Backlog.
+  \item \textbf{Integración limpia con Sprint 2:} Al expirar o rechazarse el pago, la liberación explícita del recurso permite devolver el stock de \textbf{RF-030} o liberar el horario de cancha de \textbf{RF-022}.
+  \item \textbf{Diseño acotado sin capas:} Todas las reglas residen en las clases de estado y el contexto \bcode{Pago} sin depender de infraestructura.
 \end{enumerate}
 
 \vspace{0.2cm}
@@ -612,9 +555,9 @@ public class EstadoCancelado implements EstadoPedido {
 {\bfseries\fontsize{12pt}{14pt}\selectfont D.-\quad RECOMENDACIONES.-}
 
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
-  \item \textbf{Aplicar el mismo criterio de State a reservas de canchas:} Cuando se diseñe el ciclo de vida de reservas (\textbf{RF-025}, \textbf{RF-027}), reutilizar el patrón \textbf{State} en un contexto propio para validar el límite de cancelación de 1 hora antes del inicio.
-  \item \textbf{Escribir pruebas unitarias por cada celda estado--evento:} Cubrir mediante pruebas automatizadas todas las transiciones permitidas y rechazadas en los cinco estados concretos para asegurar el 100\% de rechazo de saltos inválidos.
-  \item \textbf{Confirmar con el patrocinador la excepción en preparación:} Validar si solo el cliente queda bloqueado en \texttt{en preparación} (\textbf{RF-037}) o si tampoco el vendedor puede anular (\textbf{RF-034}); de ser necesario, bastaría ajustar la clase \bcode{EstadoEnPreparacion}.
+  \item \textbf{Conectar un temporizador de 15 minutos con \bcode{expirarPorTiempo}:} Invocar la expiración automática para evitar bloqueos prolongados de stock o canchas (\textbf{RF-038}).
+  \item \textbf{Cubrir con pruebas unitarias cada transición prohibida:} Verificar que \bcode{rechazado} y \bcode{reembolsado} rechacen el 100\% de cambios posteriores.
+  \item \textbf{Registrar motivo y hora en la transición de reembolso:} Facilitar la conciliación de ingresos netos requerida por \textbf{RF-044}.
 \end{enumerate}
 
 \vspace{0.25cm}
@@ -623,19 +566,20 @@ public class EstadoCancelado implements EstadoPedido {
 
 \begin{itemize}[leftmargin=1.0cm, label={--}]
   \small
-  \item Freeman, E., \& Robson, E. (2020). \textit{Head First Design Patterns: Building Extensible and Maintainable Object-Oriented Software} (2nd ed.). O'Reilly Media.
+  \item Freeman, E., \& Robson, E. (2020). \textit{Head First Design Patterns} (2nd ed.). O'Reilly Media.
   \item Gamma, E., Helm, R., Johnson, R., \& Vlissides, J. (1994). \textit{Design Patterns: Elements of Reusable Object-Oriented Software}. Addison-Wesley.
-  \item Quispe, D., Calvache, G., \& Díaz, V. (2026). \textit{Especificación de Requisitos de Software (SRS v4.0): Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR) con Gestión de Ingresos (GI)} (\texttt{G2\_SRS29148\_30719.pdf}). Universidad de las Fuerzas Armadas ESPE.
+  \item Grupo 7 (2026). \textit{Product Backlog Priorizado del Proyecto SPR + GI} (\texttt{backlog1G7.xlsx}). ESPE.
+  \item Quispe, D., Calvache, G., \& Díaz, V. (2026). \textit{Especificación de Requisitos de Software (SRS v4.0)} (\texttt{G2\_SRS29148\_30719.pdf}). ESPE.
 \end{itemize}
 
-\vspace{0.6cm}
+\vspace{0.5cm}
 
 \begin{center}
   {\bfseries\fontsize{12pt}{14pt}\selectfont Elaborado Por:}\\[2pt]
   {\bfseries\fontsize{12pt}{14pt}\selectfont Estudiantes}
 \end{center}
 
-\vspace{0.3cm}
+\vspace{0.25cm}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.1}

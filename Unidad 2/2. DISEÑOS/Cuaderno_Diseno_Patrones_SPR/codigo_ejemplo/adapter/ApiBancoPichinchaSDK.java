@@ -1,14 +1,14 @@
 package adapter;
 
 /**
- * Simula el SDK externo del proveedor bancario (Adaptee), cuyo contrato
- * usa centavos, timeout en milisegundos y cadenas crudas incompatibles con SPR.
+ * Simula el SDK externo de Banca Móvil (Adaptee), cuyo contrato usa
+ * idempotencyKey, centavos y timeout en milisegundos (RF-040).
  */
 public class ApiBancoPichinchaSDK {
 
     public String consultarMovimiento(String idempotencyKey, long montoCentavos, int timeoutMs) {
         if (timeoutMs > 5000) {
-            return "ERR_CONFIG_TIMEOUT";
+            return "ERR_TIMEOUT_SUPERA_LIMITE";
         }
         if (idempotencyKey == null || idempotencyKey.isBlank() || montoCentavos <= 0) {
             return "ERR_400|PARAMETROS_INVALIDOS";
@@ -20,12 +20,5 @@ public class ApiBancoPichinchaSDK {
             return "RECHAZADO|FONDOS_INSUFICIENTES";
         }
         return "APROBADO|BP-" + idempotencyKey + "|" + montoCentavos;
-    }
-
-    public String reversarOperacion(String idempotencyKey, long montoCentavos, String detalle) {
-        if (montoCentavos <= 0 || detalle == null || detalle.isBlank()) {
-            return "RECHAZADO|DATOS_REEMBOLSO_INVALIDOS";
-        }
-        return "REEMBOLSADO|REV-" + idempotencyKey;
     }
 }

@@ -1,15 +1,16 @@
-# Cuaderno de Diseño — Patrones de Diseño (Proyecto SPR + GI)
+# Cuaderno de Diseño — Patrones de Diseño (Backlog SPR + GI)
 
-Carpeta central con la documentación de diseño orientada a objetos (sin capas arquitectónicas ni infraestructura), diagramas PlantUML, código Java verificable y presentación funcional P.A.R.A. para el **Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR) + Gestión de Ingresos (GI)**.
+Carpeta central con la documentación de diseño orientada a objetos (sin capas arquitectónicas ni infraestructura), diagramas PlantUML, código Java 21 verificable y presentación funcional P.A.R.A. enfocados exclusivamente en los requisitos priorizados de `backlog1G7.xlsx`.
 
-## Contenido principal
+## Patrones implementados (3 patrones sin capas)
 
-- `SUBIR_NOTEBOOK_DISENO/`: Los 5 PDFs listos para cargar en **NotebookLM (Cuaderno 1: Diseño)**:
-  1. `01_SRS_G2_SRS29148_30719.pdf` — SRS v4.0 original.
-  2. `02_Propuesta_Patrones_Justificada_SRS.pdf` — Propuesta maestra justificada con requisitos RF/RNF.
-  3. `03_Patron1_Adapter.pdf` — **Adapter** (`RF-040`, `RF-041`, `RNF-009`, `RNF-013`, `RNF-020`).
-  4. `04_Patron2_Observer.pdf` — **Observer** (`RF-032`, `RNF-011`, `RF-011`, `RNF-012`, excluyendo `RF-020`).
-  5. `05_Patron3_State.pdf` — **State** (`RF-034`, `RF-035`, `RF-037`).
-- `diagramas/`: Código fuente `.puml` y diagramas `.png` compilados de cada patrón.
-- `codigo_ejemplo/`: Clases Java 21 compilables por paquete (`adapter/`, `observer/`, `state/`).
-- `presentacion_G7/`: Presentación Beamer (`presentacion_G7.pdf` y `.tex`) enfocada en implementación funcional desde P.A.R.A.
+- **Adapter** (`RF-040` / `RF-040-1`): Integración con banca móvil y *sandbox* (`ServicioBancario`, `AdaptadorBancoPichincha`, `AdaptadorSandbox`) con idempotencia, *timeout* de 5 s y hasta 2 reintentos.
+- **Strategy** (`RF-044` / `RF-044-1`, `RF-044-2`): Generación de los 4 reportes independientes y exportación intercambiable en **PDF** y **Excel** (`GeneradorReportes`, `EstrategiaExportacion`, `ExportacionPDFStrategy`, `ExportacionExcelStrategy`).
+- **State** (`RF-038` / `RF-038-1` y regla de `RF-040`, enlazado a `RF-022` y `RF-030`): Ciclo de vida estricto de `Pago` (`pendiente`, `confirmado`, `rechazado`, `reembolsado`) con bloqueo de confirmación sin validación bancaria y liberación de reserva o pedido al expirar a los 15 minutos.
+
+## Contenido
+
+- `SUBIR_NOTEBOOK_DISENO/`: Los 5 PDFs listos para **NotebookLM (Cuaderno 1: Diseño)**.
+- `diagramas/`: Código `.puml` y diagramas `.png` compilados.
+- `codigo_ejemplo/`: Código Java compilable (`adapter/`, `strategy/`, `state/`).
+- `presentacion_G7/`: Presentación Beamer (`presentacion_G7.pdf` y `.tex`).
