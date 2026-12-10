@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canchas Don Pepito · SPR + Gestión de Ingresos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- PANTALLA DE ACCESO (RF-002) -->
+  <section id="auth-screen" class="auth-shell">
+    <div class="auth-hero">
+      <div class="brand-pill">SPR + GI · Complejo Deportivo</div>
+      <h1>Canchas Don Pepito</h1>
+      <p>Plataforma operativa para reservas de canchas, tienda desde las gradas, validación bancaria y reportes gerenciales.</p>
+      <div class="hero-metrics">
+        <div class="metric-chip"><strong>Sprint 1</strong><span>Auth RF-002 · Catálogo RF-007/010</span></div>
+        <div class="metric-chip"><strong>Sprint 2</strong><span>Reservas ACID RF-022/023 · Stock RF-030</span></div>
+        <div class="metric-chip"><strong>Sprint 3</strong><span>State RF-038 · Adapter RF-040 · Strategy RF-044</span></div>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Iniciar Sesión</button>
+        <button class="auth-tab" data-auth-tab="register">Crear Cuenta Cliente</button>
+      </div>
+
+      <form id="login-form" class="stack-form">
+        <label>Correo institucional o personal
+          <input type="email" id="login-email" placeholder="cliente@donpepito.ec" required />
+        </label>
+        <label>Contraseña
+          <input type="password" id="login-pass" placeholder="••••••••" required />
+        </label>
+        <div id="auth-error" class="alert-danger hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Ingresar al Sistema</button>
+
+        <div class="demo-box">
+          <span class="demo-title">Acceso rápido de demostración (RF-002 RBAC):</span>
+          <div class="demo-buttons">
+            <button type="button" class="btn-chip" onclick="quickLogin('admin@donpepito.ec','Admin123!')">Administrador</button>
+            <button type="button" class="btn-chip" onclick="quickLogin('vendedor@donpepito.ec','Vendedor123!')">Vendedor</button>
+            <button type="button" class="btn-chip" onclick="quickLogin('cliente@donpepito.ec','Cliente123!')">Cliente</button>
+          </div>
+          <small class="hint-text">Prueba de seguridad: 5 intentos fallidos bloquean la cuenta por 5 minutos.</small>
+        </div>
+      </form>
+
+      <form id="register-form" class="stack-form hidden">
+        <label>Nombre completo
+          <input type="text" id="reg-name" placeholder="Ej. Mateo Cevallos" required />
+        </label>
+        <label>Correo electrónico
+          <input type="email" id="reg-email" placeholder="mateo@correo.com" required />
+        </label>
+        <label>Contraseña (mínimo 6 caracteres)
+          <input type="password" id="reg-pass" minlength="6" placeholder="••••••••" required />
+        </label>
+        <div id="reg-error" class="alert-danger hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Registrarme como Cliente</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="logo-badge">DP</div>
+        <div>
+          <h2>Canchas Don Pepito</h2>
+          <span class="subtitle">SPR + Gestión de Ingresos · Adapter · Strategy · State</span>
+        </div>
+      </div>
+      <div class="topbar-user">
+        <span id="user-badge" class="role-pill"></span>
+        <span id="user-name" class="user-name"></span>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Salir</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" id="main-nav">
+      <button class="nav-tab active" data-view="canchas">Canchas y Reservas</button>
+      <button class="nav-tab" data-view="tienda">Tienda y Pedidos</button>
+      <button class="nav-tab" data-view="pagos">Ingresos y Banca Móvil</button>
+      <button class="nav-tab admin-only" data-view="reportes">Reportes (PDF / Excel)</button>
+      <button class="nav-tab" data-view="patrones">Traza de Patrones</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- VISTA 1: CANCHAS Y RESERVAS (RF-022, RF-023) -->
+      <section id="view-canchas" class="view active">
+        <div class="section-head">
+          <div>
+            <h3>Disponibilidad de Canchas (RF-022 / RF-023)</h3>
+            <p>Franjas fijas de 1 hora · Máximo 30 días de anticipación · Bloqueo atómico sin solapamiento.</p>
+          </div>
+          <div class="inline-controls">
+            <label class="inline-label">Fecha:
+              <input type="date" id="canchas-fecha" />
+            </label>
+            <label class="inline-label">Método inicial:
+              <select id="reserva-metodo">
+                <option value="TRANSFERENCIA">Transferencia / Deuna</option>
+                <option value="EFECTIVO">Efectivo en complejo</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="canchas-grid" class="courts-grid"></div>
+
+        <div class="card mt-20">
+          <div class="card-header-row">
+            <h4>Reservas Recientes</h4>
+            <span class="tag-info">Sincronizado con State (RF-038)</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Cancha</th><th>Fecha</th><th>Franja</th><th>Cliente</th><th>Monto</th><th>Estado</th></tr>
+              </thead>
+              <tbody id="reservas-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: TIENDA Y PEDIDOS (RF-007, RF-010, RF-030) -->
+      <section id="view-tienda" class="view">
+        <div class="tienda-layout">
+          <div class="tienda-catalog">
+            <div class="section-head">
+              <div>
+                <h3>Catálogo de Tienda (RF-007 / RF-010)</h3>
+                <p id="catalogo-meta">Cargando productos...</p>
+              </div>
+              <button id="btn-toggle-nuevo-prod" class="btn btn-gold admin-only" onclick="toggleNuevoProducto()">+ Nuevo Producto</button>
+            </div>
+
+            <!-- Formulario Admin RF-007 -->
+            <div id="card-nuevo-producto" class="card mb-16 hidden">
+              <h4>Registrar Nuevo Producto (RF-007)</h4>
+              <form id="form-nuevo-producto" class="grid-form">
+                <input type="text" id="prod-nombre" placeholder="Nombre del producto" required />
+                <select id="prod-categoria" required>
+                  <option value="Hidratación">Hidratación</option>
+                  <option value="Bebidas">Bebidas</option>
+                  <option value="Snacks">Snacks</option>
+                  <option value="Comida Rápida">Comida Rápida</option>
+                  <option value="Accesorios">Accesorios</option>
+                </select>
+                <input type="number" id="prod-precio" step="0.01" min="0.05" placeholder="Precio USD (ej. 1.50)" required />
+                <input type="number" id="prod-stock" min="0" placeholder="Stock inicial" required />
+                <button type="submit" class="btn btn-primary">Guardar Producto</button>
+              </form>
+            </div>
+
+            <div class="filter-bar">
+              <input type="search" id="tienda-buscar" placeholder="Buscar producto por nombre..." />
+              <select id="tienda-categoria">
+                <option value="TODAS">Todas las categorías</option>
+              </select>
+            </div>
+
+            <div id="productos-grid" class="products-grid"></div>
+
+            <div class="pagination-bar">
+              <button class="btn btn-ghost btn-sm" id="btn-prev-page" onclick="cambiarPagina(-1)">Anterior</button>
+              <span id="paginacion-info">Página 1 de 1</span>
+              <button class="btn btn-ghost btn-sm" id="btn-next-page" onclick="cambiarPagina(1)">Siguiente</button>
+            </div>
+          </div>
+
+          <aside class="cart-panel card">
+            <div class="card-header-row">
+              <h4>Tu Pedido (RF-030)</h4>
+              <span class="tag-warn">Reserva 5 min</span>
+            </div>
+            <div id="cart-items" class="cart-items">
+              <p class="empty-note">Agrega snacks o bebidas del catálogo.</p>
+            </div>
+            <div class="cart-footer">
+              <label>Zona de entrega en el complejo
+                <select id="pedido-zona">
+                  <option value="Cancha 1 (Grada)">Cancha 1 (Grada)</option>
+                  <option value="Cancha 2 (Fútbol 7)">Cancha 2 (Fútbol 7)</option>
+                  <option value="Cancha 3 (Cubierta)">Cancha 3 (Cubierta)</option>
+                  <option value="Zona Social">Zona Social</option>
+                  <option value="Parqueadero">Parqueadero</option>
+                </select>
+              </label>
+              <label>Método de pago (RF-038)
+                <select id="pedido-metodo">
+                  <option value="TRANSFERENCIA">Transferencia / Deuna</option>
+                  <option value="EFECTIVO">Efectivo al entregar</option>
+                </select>
+              </label>
+              <div class="cart-total-row">
+                <span>Total Pedido</span>
+                <strong id="cart-total">$0.00</strong>
+              </div>
+              <button class="btn btn-primary btn-full" onclick="enviarPedido()">Confirmar Pedido</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VISTA 3: GESTIÓN DE INGRESOS, STATE Y ADAPTER (RF-038, RF-040) -->
+      <section id="view-pagos" class="view">
+        <div class="section-head">
+          <div>
+            <h3>Gestión de Ingresos — Pagos y Banca Móvil (RF-038 / RF-040)</h3>
+            <p>Estados del patrón <strong>State</strong> y validación externa mediante <strong>Adapter</strong>.</p>
+          </div>
+          <span id="adapter-provider-pill" class="tag-info">Proveedor activo</span>
+        </div>
+
+        <div class="pagos-grid">
+          <div class="card">
+            <div class="card-header-row">
+              <h4>Pagos Registrados</h4>
+              <span class="hint-text">Pendientes expiran a los 15 min</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Pago</th><th>Recurso</th><th>Método</th><th>Monto</th><th>Estado (State)</th><th>Referencia</th><th>Acciones</th></tr>
+                </thead>
+                <tbody id="pagos-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Terminal de Validación Bancaria (Adapter RF-040)</h4>
+            <p class="hint-text mb-12">Selecciona un pago en transferencia pendiente para validarlo contra Sandbox o Banco Pichincha.</p>
+            <form id="form-adapter" class="stack-form">
+              <label>Pago pendiente seleccionado
+                <select id="adapter-id-pago"></select>
+              </label>
+              <label>Ambiente del Adaptador (RNF-009)
+                <select id="adapter-ambiente">
+                  <option value="SANDBOX">AdaptadorSandbox (Pruebas RNF-009)</option>
+                  <option value="PRODUCCION">AdaptadorBancoPichincha (SDK Simulado)</option>
+                </select>
+              </label>
+              <label>Token de transacción bancaria (Idempotencia RF-040)
+                <input type="text" id="adapter-token" placeholder="Ej. TK-2026-001" required />
+              </label>
+              <div class="demo-buttons">
+                <button type="button" class="btn-chip" onclick="setTokenPreset('TK-2026-OK')">Token válido</button>
+                <button type="button" class="btn-chip" onclick="setTokenPreset('RECH-FONDOS')">Simular rechazo</button>
+                <button type="button" class="btn-chip" onclick="setTokenPreset('TIMEOUT-5S')">Simular timeout 5s</button>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Validar Transferencia (Adapter)</button>
+            </form>
+            <div id="adapter-result" class="adapter-result hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 4: REPORTES Y STRATEGY (RF-044) -->
+      <section id="view-reportes" class="view">
+        <div class="section-head">
+          <div>
+            <h3>Reportes Gerenciales (Patrón Strategy · RF-044)</h3>
+            <p>4 reportes independientes · Rango máximo 1 mes · Descarga real en PDF y Excel.</p>
+          </div>
+          <div class="inline-controls">
+            <button class="btn btn-primary" onclick="descargarReporte('PDF')">Descargar PDF</button>
+            <button class="btn btn-gold" onclick="descargarReporte('EXCEL')">Exportar Excel (.csv)</button>
+          </div>
+        </div>
+
+        <div class="card mb-16">
+          <form id="form-filtros-reporte" class="grid-form">
+            <label>Tipo de reporte
+              <select id="rep-tipo">
+                <option value="INGRESOS">Ingresos Netos (Tienda + Canchas)</option>
+                <option value="RESERVAS">Reservas de Canchas</option>
+                <option value="PEDIDOS">Pedidos de Tienda</option>
+                <option value="PRODUCTOS">Productos e Inventario</option>
+              </select>
+            </label>
+            <label>Desde
+              <input type="date" id="rep-inicio" />
+            </label>
+            <label>Hasta (máx. 31 días)
+              <input type="date" id="rep-fin" />
+            </label>
+            <label>Método de pago
+              <select id="rep-metodo">
+                <option value="TODOS">Todos</option>
+                <option value="EFECTIVO">Efectivo</option>
+                <option value="TRANSFERENCIA">Transferencia</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-primary" onclick="cargarPreviewReporte()">Actualizar Vista</button>
+          </form>
+        </div>
+
+        <div id="reporte-kpis" class="kpi-grid"></div>
+
+        <div class="card mt-16">
+          <div class="card-header-row">
+            <h4 id="rep-titulo-tabla">Vista Previa</h4>
+            <span id="rep-tiempo" class="tag-info"></span>
+          </div>
+          <ul id="reporte-filas" class="report-list"></ul>
+        </div>
+      </section>
+
+      <!-- VISTA 5: TRAZA EN VIVO DE PATRONES -->
+      <section id="view-patrones" class="view">
+        <div class="section-head">
+          <div>
+            <h3>Auditoría en Tiempo Real de Patrones Aplicados</h3>
+            <p>Cada interacción en la web ejecuta las clases reales de <strong>State</strong>, <strong>Adapter</strong> y <strong>Strategy</strong> en Java.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Hora</th><th>Patrón</th><th>Requisito Backlog</th><th>Evento Ejecutado</th></tr>
+              </thead>
+              <tbody id="traza-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
