@@ -1,0 +1,83 @@
+@startuml
+title Patrón Observer - Notificación de Pedidos y Alerta de Stock Mínimo (SPR)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #1E293B
+  FontSize 11
+}
+skinparam note {
+  BackgroundColor #FEF9C3
+  BorderColor #A16207
+  FontSize 10
+}
+
+class GestorEventosPedido <<Subject>> {
+  - observadores : List<ObservadorPedido>
+  + suscribir(observador : ObservadorPedido) : void
+  + desuscribir(observador : ObservadorPedido) : void
+  + notificarNuevoPedido(pedido : Pedido) : void
+}
+
+interface ObservadorPedido <<Observer>> {
+  + actualizar(pedido : Pedido) : void
+}
+
+class NotificadorVendedor <<ConcreteObserver>> {
+  - vendedoresActivos : List<String>
+  - maxReintentos : int = 3
+  + actualizar(pedido : Pedido) : void
+  - construirDetalleAlerta(pedido : Pedido) : String
+}
+
+class MonitorStockMinimo <<ConcreteObserver>> {
+  - productosEnAlerta : Set<String>
+  + actualizar(pedido : Pedido) : void
+  + verificarUmbral(producto : Producto) : boolean
+}
+
+class Pedido <<DomainEntity>> {
+  - idPedido : String
+  - ubicacionEntrega : String
+  - items : List<ItemPedido>
+  + obtenerDetalleResumen() : String
+}
+
+class ItemPedido <<DomainEntity>> {
+  - producto : Producto
+  - cantidad : int
+}
+
+class Producto <<DomainEntity>> {
+  - codigo : String
+  - nombre : String
+  - stockActual : int
+  - stockMinimo : int
+  + bajoStockMinimo() : boolean
+}
+
+GestorEventosPedido o--> "*" ObservadorPedido : notifica a
+ObservadorPedido <|.. NotificadorVendedor
+ObservadorPedido <|.. MonitorStockMinimo
+GestorEventosPedido ..> Pedido : emite evento
+ObservadorPedido ..> Pedido : lee detalle
+Pedido *-- "1..*" ItemPedido : contiene
+ItemPedido --> "1" Producto : referencia
+
+note left of NotificadorVendedor
+  RF-032 y RNF-011:
+  Envía alerta visual/sonora a todos
+  los vendedores activos en <= 5 s,
+  con hasta 3 reintentos sin confirmación.
+end note
+
+note right of MonitorStockMinimo
+  RF-011:
+  Verifica stockActual <= stockMinimo
+  tras confirmar pedido y mantiene alerta
+  visible hasta reposición.
+end note
+@enduml

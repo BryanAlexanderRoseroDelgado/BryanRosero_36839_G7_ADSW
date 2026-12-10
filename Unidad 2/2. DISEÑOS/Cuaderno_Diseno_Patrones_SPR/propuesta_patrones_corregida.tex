@@ -1,0 +1,230 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+% Configuración exacta de márgenes según formato oficial institucional
+\geometry{
+  letterpaper,
+  left=3.0cm,
+  right=3.0cm,
+  top=1.81cm,
+  bottom=1.85cm,
+  includehead,
+  headheight=2.35cm,
+  headsep=0.75cm,
+  footskip=1.15cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% Encabezado y pie de página con fancyhdr
+\pagestyle{fancy}
+\fancyhf{}
+\fancyheadoffset[L]{1.115cm}
+\fancyheadoffset[R]{1.115cm}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\bcode}[1]{\texttt{\footnotesize #1}}
+\definecolor{headgray}{gray}{0.92}
+
+% Encabezado institucional
+\fancyhead[C]{%
+  \sffamily
+  \setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{|C{3.62cm}|m{9.59cm}|@{}m{4.55cm}@{}|}
+    \hline
+    \centering\includegraphics[width=2.85cm,height=1.2cm,keepaspectratio]{logo.png} &
+    \parbox[c][2.26cm][c]{9.59cm}{%
+      \centering
+      {\bfseries\fontsize{10.5pt}{13.5pt}\selectfont
+      PROPUESTA DE PATRONES DE DISEÑO\par
+      \vspace{1pt}
+      JUSTIFICADA CON EL SRS (SPR + GI),\par
+      \vspace{1pt}
+      CARRERA: ING. DE SOFTWARE,\par
+      \vspace{1pt}
+      NRC: 36839\par}
+    } &
+    \setlength{\tabcolsep}{0pt}%
+    \begin{tabular}{C{1.58cm}|C{2.97cm}}
+      \multicolumn{2}{c}{\parbox[c][1.25cm][c]{4.55cm}{\centering\bfseries\fontsize{10.5pt}{12pt}\selectfont DCCO/ISOJ}} \\
+      \hline
+      \parbox[c][1.01cm][c]{1.58cm}{\hspace{4pt}\bfseries\fontsize{8pt}{10pt}\selectfont Página:} &
+      \parbox[c][1.01cm][c]{2.97cm}{\centering\fontsize{8pt}{10pt}\selectfont \thepage{} de \pageref{LastPage}}
+    \end{tabular} \\
+    \hline
+  \end{tabular}%
+}
+
+% Pie de página institucional
+\fancyfoot[L]{%
+  \sffamily\fontsize{8pt}{10.5pt}\selectfont
+  \textbf{Código de documento:} \textit{ADSW-CD-G7-2026-00-PROPUESTA}\\[2pt]
+  \textbf{Fecha:} 10/Dic/2026%
+}
+
+\begin{document}
+
+\vspace*{0.02cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont A.-\quad OBJETIVO.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item Proponer y justificar la aplicación de tres patrones de diseño orientados a objetos (\textbf{Adapter}, \textbf{Observer} y \textbf{State}) para el \textit{Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR)} con su módulo de \textit{Gestión de Ingresos (GI)}, estableciendo trazabilidad directa con los requisitos funcionales y no funcionales del SRS v4.0 (\bcode{G2\_SRS29148\_30719.pdf}).
+  \item Delimitar el alcance de diseño exclusivamente al nivel de clases, interfaces y relaciones de cada patrón, excluyendo capas de arquitectura, detalles de infraestructura y patrones descartados bajo los principios \textbf{KISS} y \textbf{YAGNI}.
+  \item Servir como documento maestro de justificación dentro del \textit{Cuaderno de Diseño} enlazando los tres informes independientes (patrón por patrón) con su definición en PlantUML, diagramas y código Java de ejemplo.
+\end{enumerate}
+
+\vspace{0.25cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont B.-\quad DESARROLLO.-}
+
+\textbf{1. Alcance del Diseño y Criterio de Selección (3 Patrones sin Capas de Arquitectura)}
+
+El proyecto \textbf{SPR + GI} automatiza la reserva de canchas deportivas, pedidos de productos desde las gradas con ubicación GPS o sectorización, control de inventario y cobros en efectivo o transferencia bancaria. Siguiendo el lineamiento académico del \textit{Cuaderno de Diseño}, esta propuesta:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Se acota a tres patrones GoF:} \textbf{Adapter} (Estructural), \textbf{Observer} (Comportamental) y \textbf{State} (Comportamental), atacando los tres problemas de mayor riesgo técnico especificados en el SRS v4.0 sin caer en sobre-ingeniería.
+  \item \textbf{Excluye capas de arquitectura e infraestructura:} No se modelan capas de presentación, lógica de negocio, persistencia ni transacciones de base de datos; por esa razón se excluye también \textit{Facade} en esta entrega.
+  \item \textbf{Separa la documentación:} Cada patrón cuenta además con su documento independiente en el Cuaderno de Diseño para evitar ambigüedades al consultar trazabilidad, diagramas PlantUML o código fuente.
+\end{itemize}
+
+\textbf{2. Matriz Maestra de Justificación con Requerimientos del SRS v4.0}
+
+La \textbf{Tabla 1} resume exactamente qué requisitos del documento \bcode{G2\_SRS29148\_30719.pdf} justifican cada patrón seleccionado.
+
+\begin{center}
+{\bfseries\small Tabla 1: Justificación de los 3 patrones propuestos frente a requisitos del SRS v4.0}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.55cm}|>{\raggedright\arraybackslash}p{2.75cm}|>{\raggedright\arraybackslash}p{4.2cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Patrón (Tipo)} & \textbf{Requisitos SRS} & \textbf{Exigencia / Métrica del SRS} & \textbf{Justificación de Diseño} \\
+  \hline
+  \textbf{Adapter} \newline (Estructural) & \textbf{RF-040}, \textbf{RF-041}, \textbf{RNF-009}, \textbf{RNF-013}, \textbf{RNF-020} & Integración con Banco Pichincha y \textit{sandbox} (3 casos); espera máx. 5\,s, hasta 2 reintentos, idempotencia y referencia con marca de tiempo no editable. & Aísla contratos incompatibles del SDK externo tras \bcode{ServicioBancario} e intercambia \bcode{AdaptadorSandbox} en pruebas sin tocar la lógica de cobro. \\
+  \hline
+  \textbf{Observer} \newline (Comportamental) & \textbf{RF-032}, \textbf{RNF-011}, \textbf{RF-011}, \textbf{RNF-012} & Alerta visual/sonora de nuevo pedido a todos los vendedores activos en $\le 5\text{ s}$ (hasta 3 reintentos) y alerta de stock mínimo en $\le 1\text{ min}$. & Desacopla el evento de nuevo pedido mediante \bcode{GestorEventosPedido} y \bcode{ObservadorPedido}, disparando alertas de vendedor y control de umbral sin mezclar canchas (\textbf{RF-020}). \\
+  \hline
+  \textbf{State} \newline (Comportamental) & \textbf{RF-034}, \textbf{RF-035}, \textbf{RF-037} & Secuencia lineal \texttt{pendiente} $\rightarrow$ \texttt{en preparación} $\rightarrow$ \texttt{despachado} $\rightarrow$ \texttt{entregado}; 100\% rechazo de saltos; hora exacta de despacho; cancelar solo en \texttt{pendiente}. & Encapsula cada estado en una clase \bcode{Estado*} eliminando bloques \texttt{if/else} en \bcode{Pedido} y garantizando rechazo estructural de transiciones inválidas. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{3. Análisis Justificado de Cada Patrón en el Proyecto}
+
+\textbf{3.1 Patrón Adapter (Estructural) --- Aislamiento de la Plataforma de Banca Móvil}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Por qué se justifica en el SRS:} El \textbf{RNF-009} obliga a integrar el módulo de Gestión de Ingresos con la API de Banco Pichincha (y con un ambiente \textit{sandbox} para validar al menos confirmación, rechazo y devolución antes de producción). Además, \textbf{RF-040} y \textbf{RNF-013} exigen tiempo límite de 5\,s, hasta 2 reintentos automáticos e idempotencia para no duplicar pagos confirmados, mientras \textbf{RF-041} requiere devoluciones por el mismo método y \textbf{RNF-020} exige conservar referencia y marca de tiempo no editables.
+  \item \textbf{Solución sin capas arquitectónicas:} \bcode{GestorPagoTransferencia} (\textit{Client}) depende solo de \bcode{ServicioBancario} (con \bcode{verificarTransferencia} y \bcode{solicitarReembolso} usando token de transacción). \bcode{AdaptadorBancoPichincha} adapta hacia el SDK externo, aplica espera de 5\,s, hasta 2 reintentos y control de tokens confirmados, y \bcode{AdaptadorSandbox} cubre \textbf{RNF-009}.
+\end{itemize}
+
+\textbf{3.2 Patrón Observer (Comportamental) --- Alertas de Pedidos y Stock Mínimo}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Por qué se justifica en el SRS:} Cuando ingresa un pedido desde las gradas, \textbf{RF-032} y \textbf{RNF-011} exigen alertar a todos los vendedores activos en $\le 5\text{ s}$ (con hasta 3 reintentos si falta confirmación y detalle exacto de productos/ubicación para apoyar \textbf{RNF-012}), y al mismo tiempo \textbf{RF-011} exige alertar si algún producto alcanza su stock mínimo.
+  \item \textbf{Acotamiento de alcance (sin RF-020):} \bcode{GestorEventosPedido} (\textit{Subject}) notifica a través de \bcode{ObservadorPedido} (\textit{Observer}) a \bcode{NotificadorVendedor} y \bcode{MonitorStockMinimo}. Para preservar cohesión, la interfaz \bcode{ObservadorPedido} se limita exclusivamente a eventos de pedidos y stock (\textbf{RF-032}, \textbf{RNF-011}, \textbf{RF-011}), dejando fuera la alerta de fin de turno de canchas (\textbf{RF-020}).
+\end{itemize}
+
+\textbf{3.3 Patrón State (Comportamental) --- Control Estricto del Ciclo de Vida del Pedido}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Por qué se justifica en el SRS:} El \textbf{RF-034} impone transiciones lineales estrictas y exige rechazar el 100\% de saltos fuera de tabla; \textbf{RF-035} exige registrar la hora exacta al despachar; y \textbf{RF-037} restringe al cliente a cancelar únicamente mientras el pedido está en \texttt{pendiente}, liberando stock reservado y generando solicitud de reembolso si hubo pago.
+  \item \textbf{Elección frente a Strategy:} Aunque \textit{Strategy} también encapsula comportamientos tras una interfaz, en pedidos no se intercambian algoritmos independientes sino etapas secuenciales con reglas de transición prohibidas y permitidas. \bcode{Pedido} (\textit{Context}) delega sus acciones en \bcode{EstadoPedido} (\bcode{EstadoPendiente}, \bcode{EstadoEnPreparacion}, \bcode{EstadoDespachado}, \bcode{EstadoEntregado} y \bcode{EstadoCancelado}).
+\end{itemize}
+
+\textbf{4. Justificación Crítica de Patrones Descartados (YAGNI, KISS y Alcance Actual)}
+
+Para evitar la sobre-ingeniería (\textit{Golden Hammer}) y respetar el alcance sin diseño arquitectónico, la \textbf{Tabla 2} justifica por qué no se incluyen los demás patrones en esta entrega.
+
+\begin{center}
+{\bfseries\small Tabla 2: Motivo de exclusión de otros patrones GoF frente al SRS v4.0}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.1cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Patrón / Familia} & \textbf{Justificación de Exclusión en Esta Entrega} \\
+  \hline
+  \textbf{Facade} (Estructural) & Aunque podría coordinar múltiples módulos y atomicidad (\textbf{RNF-007}, \textbf{RNF-021}), orquestar subsistemas y transacciones corresponde a diseño de capas de arquitectura, tema excluido de esta entrega. \\
+  \hline
+  \textbf{Creacionales} (Builder, Prototype, Abstract Factory, Factory Method) & Las entidades del SRS (\bcode{Cancha}, \bcode{Producto}, \bcode{Reserva}, \bcode{Pedido}, \bcode{Pago}) tienen atributos directos sin ensamblajes complejos ni familias multiplataforma que justifiquen fábricas abstractas. \\
+  \hline
+  \textbf{Otros Estructurales} (Composite, Decorator, Proxy, Bridge, Flyweight) & Productos y canchas forman listas planas sin árbol parte-todo (\textbf{RF-007}), no hay recargos por capas dinámicas, el volumen local no satura memoria y RBAC (\textbf{RNF-002}) no requiere proxys manuales por entidad. \\
+  \hline
+  \textbf{Otros Comportamentales} (Command, Memento, Iterator, Mediator, Strategy) & No se exige pila \textit{Undo/Redo} en interfaz (devoluciones contables según \textbf{RF-041}/\textbf{RF-043}); la paginación (\textbf{RF-010}, \textbf{RF-042}) la cubren colecciones nativas; y dado el límite de 3 patrones, \textbf{State} aporta mayor valor crítico sobre \textbf{RF-034} y \textbf{RF-037} que \textbf{Strategy}. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{5. Organización del Paquete del Cuaderno de Diseño}
+
+Esta propuesta se complementa con tres informes individuales (\textit{Adapter}, \textit{Observer} y \textit{State}), cada uno acompañado de su código PlantUML limpio, diagrama compilado y fragmentos de código Java verificados contra las reglas del SRS v4.0.
+
+\vspace{0.2cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont C.-\quad CONCLUSIONES.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item \textbf{Trazabilidad directa con requisitos críticos:} La selección de \textbf{Adapter}, \textbf{Observer} y \textbf{State} cubre exactamente los puntos de mayor riesgo técnico del SRS v4.0: integración bancaria externa (\textbf{RF-040}, \textbf{RNF-009}, \textbf{RNF-013}), reactividad en tiempo real e inventario (\textbf{RF-032}, \textbf{RNF-011}, \textbf{RF-011}) y control estricto de estados (\textbf{RF-034}, \textbf{RF-035}, \textbf{RF-037}).
+  \item \textbf{Respeto estricto del alcance sin arquitectura:} Excluir \textit{Facade} y mantener cada patrón aislado a nivel de clases e interfaces orientadas a objetos evita mezclar capas arquitectónicas antes de tiempo y facilita la consulta clara en el Cuaderno de Diseño.
+  \item \textbf{Prevención de sobre-ingeniería:} Documentar explícitamente los patrones descartados bajo \textbf{YAGNI} y \textbf{KISS} demuestra criterio técnico para no introducir complejidad accidental en el proyecto.
+\end{enumerate}
+
+\vspace{0.2cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont D.-\quad RECOMENDACIONES.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item \textbf{Cargar las fuentes separadas en el Cuaderno de Diseño:} Mantener el SRS v4.0, esta propuesta justificada y los tres documentos individuales de patrón como fuentes separadas para asegurar trazabilidad precisa sin mezclar conceptos entre patrones.
+  \item \textbf{Retomar la evaluación de Facade al diseñar arquitectura:} Cuando se aborden las capas de negocio y persistencia en una etapa posterior, evaluar la orquestación transaccional entre módulos (\textbf{RNF-007}, \textbf{RNF-021}).
+  \item \textbf{Ejecutar pruebas dirigidas por requisito antes de producción:} Validar los 3 casos mínimos de \textit{sandbox} (\textbf{RNF-009}), latencia de alertas con concurrencia (\textbf{RNF-011}) y el 100\% de rechazo de transiciones inválidas (\textbf{RF-034}).
+\end{enumerate}
+
+\vspace{0.25cm}
+
+{\bfseries\fontsize{11pt}{13pt}\selectfont FUENTES BIBLIOGRÁFICAS.-}
+
+\begin{itemize}[leftmargin=1.0cm, label={--}]
+  \small
+  \item Freeman, E., \& Robson, E. (2020). \textit{Head First Design Patterns: Building Extensible and Maintainable Object-Oriented Software} (2nd ed.). O'Reilly Media.
+  \item Gamma, E., Helm, R., Johnson, R., \& Vlissides, J. (1994). \textit{Design Patterns: Elements of Reusable Object-Oriented Software}. Addison-Wesley.
+  \item Kerievsky, J. (2004). \textit{Refactoring to Patterns}. Addison-Wesley Professional.
+  \item Quispe, D., Calvache, G., \& Díaz, V. (2026). \textit{Especificación de Requisitos de Software (SRS v4.0): Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR) con Gestión de Ingresos (GI)} (\texttt{G2\_SRS29148\_30719.pdf}). Universidad de las Fuerzas Armadas ESPE.
+\end{itemize}
+
+\vspace{0.55cm}
+
+\begin{center}
+  {\bfseries\fontsize{12pt}{14pt}\selectfont Elaborado Por:}\\[2pt]
+  {\bfseries\fontsize{12pt}{14pt}\selectfont Estudiantes}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular}{|C{7.59cm}|C{7.59cm}|}
+  \hline
+  \rule{0pt}{3.2ex}Bryan Rosero\rule[-1.2ex]{0pt}{1.2ex} & Benjamín Robalino \\
+  \hline
+  \rule{0pt}{2.2cm} & \\
+  \hline
+  \rule{0pt}{3.2ex}Estudiante 1\rule[-1.2ex]{0pt}{1.2ex} & Estudiante 2 \\
+  \hline
+\end{tabular}
+\end{center}
+
+\end{document}

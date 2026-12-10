@@ -1,0 +1,91 @@
+@startuml
+title Patrón State - Control Estricto del Ciclo de Vida del Pedido (SPR)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #1E293B
+  FontSize 11
+}
+skinparam note {
+  BackgroundColor #FEF9C3
+  BorderColor #A16207
+  FontSize 10
+}
+
+class Pedido <<Context>> {
+  - idPedido : String
+  - ubicacionEntrega : String
+  - pagoAsociado : boolean
+  - stockLiberado : boolean
+  - reembolsoSolicitado : boolean
+  - horaDespacho : String
+  - estadoActual : EstadoPedido
+  + Pedido(idPedido : String, ubicacionEntrega : String, pagoAsociado : boolean)
+  + cambiarEstado(nuevoEstado : EstadoPedido) : void
+  + preparar() : void
+  + despachar() : void
+  + entregar() : void
+  + cancelar() : void
+  + obtenerNombreEstado() : String
+}
+
+interface EstadoPedido <<State>> {
+  + preparar(pedido : Pedido) : void
+  + despachar(pedido : Pedido) : void
+  + entregar(pedido : Pedido) : void
+  + cancelar(pedido : Pedido) : void
+  + nombreEstado() : String
+}
+
+class EstadoPendiente <<ConcreteState>> {
+  + preparar(pedido : Pedido) : void
+  + cancelar(pedido : Pedido) : void
+  + nombreEstado() : String
+}
+
+class EstadoEnPreparacion <<ConcreteState>> {
+  + despachar(pedido : Pedido) : void
+  + nombreEstado() : String
+}
+
+class EstadoDespachado <<ConcreteState>> {
+  + entregar(pedido : Pedido) : void
+  + nombreEstado() : String
+}
+
+class EstadoEntregado <<ConcreteState>> {
+  + nombreEstado() : String
+}
+
+class EstadoCancelado <<ConcreteState>> {
+  + nombreEstado() : String
+}
+
+Pedido o--> "1" EstadoPedido : estadoActual
+EstadoPedido <|.. EstadoPendiente
+EstadoPedido <|.. EstadoEnPreparacion
+EstadoPedido <|.. EstadoDespachado
+EstadoPedido <|.. EstadoEntregado
+EstadoPedido <|.. EstadoCancelado
+
+note right of Pedido
+  RF-034, RF-035 y RF-037:
+  Secuencia lineal estricta:
+  pendiente -> en preparacion -> despachado -> entregado.
+  Rechaza el 100% de saltos inválidos.
+end note
+
+note bottom of EstadoPendiente
+  Solo en estado pendiente el cliente
+  puede cancelar (RF-037):
+  libera stock y solicita reembolso.
+end note
+
+note bottom of EstadoEntregado
+  Estados terminales (Entregado / Cancelado):
+  rechazan cualquier transición posterior.
+end note
+@enduml

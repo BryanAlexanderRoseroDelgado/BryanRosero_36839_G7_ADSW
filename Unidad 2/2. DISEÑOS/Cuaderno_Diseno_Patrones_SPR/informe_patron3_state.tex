@@ -1,0 +1,654 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[listings,breakable]{tcolorbox}
+
+% Configuración exacta de márgenes según formato oficial institucional
+\geometry{
+  letterpaper,
+  left=3.0cm,
+  right=3.0cm,
+  top=1.81cm,
+  bottom=1.85cm,
+  includehead,
+  headheight=2.35cm,
+  headsep=0.75cm,
+  footskip=1.15cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% Encabezado y pie de página con fancyhdr
+\pagestyle{fancy}
+\fancyhf{}
+\fancyheadoffset[L]{1.115cm}
+\fancyheadoffset[R]{1.115cm}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\bcode}[1]{\texttt{\footnotesize #1}}
+
+% Encabezado institucional
+\fancyhead[C]{%
+  \sffamily
+  \setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{|C{3.62cm}|m{9.59cm}|@{}m{4.55cm}@{}|}
+    \hline
+    \centering\includegraphics[width=2.85cm,height=1.2cm,keepaspectratio]{logo.png} &
+    \parbox[c][2.26cm][c]{9.59cm}{%
+      \centering
+      {\bfseries\fontsize{10.5pt}{13.5pt}\selectfont
+      CUADERNO DE DISEÑO --- PATRÓN\par
+      \vspace{1pt}
+      STATE (PROYECTO SPR + GI),\par
+      \vspace{1pt}
+      CARRERA: ING. DE SOFTWARE,\par
+      \vspace{1pt}
+      NRC: 36839\par}
+    } &
+    \setlength{\tabcolsep}{0pt}%
+    \begin{tabular}{C{1.58cm}|C{2.97cm}}
+      \multicolumn{2}{c}{\parbox[c][1.25cm][c]{4.55cm}{\centering\bfseries\fontsize{10.5pt}{12pt}\selectfont DCCO/ISOJ}} \\
+      \hline
+      \parbox[c][1.01cm][c]{1.58cm}{\hspace{4pt}\bfseries\fontsize{8pt}{10pt}\selectfont Página:} &
+      \parbox[c][1.01cm][c]{2.97cm}{\centering\fontsize{8pt}{10pt}\selectfont \thepage{} de \pageref{LastPage}}
+    \end{tabular} \\
+    \hline
+  \end{tabular}%
+}
+
+% Pie de página institucional
+\fancyfoot[L]{%
+  \sffamily\fontsize{8pt}{10.5pt}\selectfont
+  \textbf{Código de documento:} \textit{ADSW-CD-G7-2026-03-STATE}\\[2pt]
+  \textbf{Fecha:} 10/Dic/2026%
+}
+
+% Colores y estilos para código Java y PlantUML
+\definecolor{codegreen}{rgb}{0,0.48,0}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codepurple}{rgb}{0.55,0,0.70}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.98}
+\definecolor{headgray}{gray}{0.92}
+
+\lstdefinestyle{javacode}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen}\itshape,
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showstringspaces=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{black!25},
+    language=Java
+}
+
+\lstdefinestyle{pumlstyle}{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{codegray},
+    frame=none
+}
+
+\newtcblisting{pumltabla}[1]{
+    breakable,
+    listing only,
+    arc=0pt,
+    outer arc=0pt,
+    boxrule=0.5pt,
+    titlerule=0.5pt,
+    colframe=black!80,
+    colback=backcolour,
+    colbacktitle=headgray,
+    coltitle=black,
+    fonttitle=\small\bfseries,
+    left=14pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    toptitle=4pt,
+    bottomtitle=4pt,
+    title={#1},
+    listing options={style=pumlstyle}
+}
+
+\lstset{
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+\begin{document}
+
+\vspace*{0.02cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont A.-\quad OBJETIVO.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item Diseñar y documentar el patrón de comportamiento \textbf{State} aplicado al control estricto del ciclo de vida de los pedidos en el proyecto \textbf{SPR + GI}, garantizando trazabilidad directa con los requisitos del SRS v4.0 (\bcode{G2\_SRS29148\_30719.pdf}).
+  \item Analizar críticamente sus ventajas, desventajas, impacto en los principios SOLID y comparación frente a estructuras condicionales (\texttt{if/else} o \texttt{switch}) y al patrón \textit{Strategy}.
+  \item Formalizar el diseño mediante su definición PlantUML, diagrama de clases compilado (sin capas arquitectónicas ni detalles de base de datos) y fragmentos de código Java de ejemplo que validen el rechazo de transiciones inválidas.
+\end{enumerate}
+
+\vspace{0.25cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont B.-\quad DESARROLLO.-}
+
+\textbf{1. Alcance en el Cuaderno de Diseño y Trazabilidad con el SRS}
+
+Como tercer documento independiente del Cuaderno de Diseño (junto a \textbf{Adapter} y \textbf{Observer}), este informe detalla el patrón \textbf{State} únicamente mediante sus clases de dominio, interfaces y reglas de transición, sin incorporar capas de arquitectura ni coordinación transaccional externa.
+
+El SRS exige un flujo lineal estricto sobre cada pedido: \texttt{pendiente} $\rightarrow$ \texttt{en preparación} $\rightarrow$ \texttt{despachado} $\rightarrow$ \texttt{entregado}, con rechazo total de saltos o cancelaciones fuera de regla. La \textbf{Tabla 1} resume la trazabilidad con el SRS.
+
+\begin{center}
+{\bfseries\small Tabla 1: Trazabilidad del patrón State con el SRS v4.0 (\texttt{G2\_SRS29148\_30719.pdf})}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.7cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Requisito} & \textbf{Descripción / Criterio en el SRS} & \textbf{Aporte del Patrón State} \\
+  \hline
+  \textbf{RF-034} (Alta) & Transicionar pedido según secuencia lineal (\texttt{pendiente} $\rightarrow$ \texttt{en preparación} $\rightarrow$ \texttt{despachado} $\rightarrow$ \texttt{entregado}); rechazar el \textbf{100\%} de saltos inválidos o cancelaciones tras \texttt{despachado}. & Cada clase \bcode{Estado*} valida únicamente sus transiciones legales y lanza \bcode{IllegalStateException} ante cualquier salto no permitido. \\
+  \hline
+  \textbf{RF-035} (Alta) & Despachar pedido cambiando a \texttt{despachado} y registrando la hora exacta de despacho en el historial. & \bcode{EstadoEnPreparacion} ejecuta el cambio hacia \bcode{EstadoDespachado} y registra \bcode{horaDespacho} dentro del pedido. \\
+  \hline
+  \textbf{RF-037} (Media) & Permitir al cliente cancelar únicamente en estado \texttt{pendiente}; al cambiar a \texttt{en preparación} desaparece la opción. Al cancelar, liberar stock reservado y solicitar reembolso si hay pago. & \bcode{EstadoPendiente} libera stock, marca la solicitud de reembolso y cambia a \bcode{EstadoCancelado}; desde \bcode{EstadoEnPreparacion} en adelante se rechaza la cancelación. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{2. Análisis del Problema, Participantes e Interacción}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Problema que resuelve e intención:} Si la clase \bcode{Pedido} controlara su ciclo de vida con cadenas de \texttt{if/else} o \texttt{switch} basadas en un texto o enumeración de estado, cada método (\texttt{preparar}, \texttt{despachar}, \texttt{entregar}, \texttt{cancelar}) crecería con validaciones repetidas y propensas a error cuando cambie una regla. La intención de \textbf{State} es encapsular el comportamiento específico de cada estado en una clase independiente y permitir que el contexto cambie su objeto interno en tiempo de ejecución.
+  \item \textbf{Flujo de interacción:}
+    \begin{enumerate}[label=\arabic*., leftmargin=1.3em]
+      \item Al crearse un \bcode{Pedido} (\textit{Context}), inicia con \bcode{estadoActual} igual a \bcode{EstadoPendiente}.
+      \item Cuando se invoca una operación como \bcode{pedido.cancelar()} o \bcode{pedido.despachar()}, el pedido delega directamente la llamada a \bcode{estadoActual}.
+      \item Si la transición es válida, el estado concreto actualiza el contexto (por ejemplo, liberando stock o registrando la hora) e invoca \bcode{cambiarEstado(...)} con el siguiente estado. Si es inválida, lanza una excepción sin que el contexto evalúe condicionales.
+    \end{enumerate}
+\end{itemize}
+
+\begin{center}
+{\bfseries\small Tabla 2: Participantes y responsabilidades del patrón State}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{2.7cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Clase / Interfaz} & \textbf{Rol GoF} & \textbf{Responsabilidad en el Proyecto SPR} \\
+  \hline
+  \bcode{Pedido} & \textit{Context} & Conserva los datos del pedido y una referencia a \bcode{estadoActual}, delegando cada transición sin condicionales. \\
+  \hline
+  \bcode{EstadoPedido} & \textit{State} & Interfaz común que declara \texttt{preparar}, \texttt{despachar}, \texttt{entregar}, \texttt{cancelar} y \texttt{nombreEstado}. \\
+  \hline
+  \bcode{EstadoPendiente} & \textit{ConcreteState} & Permite pasar a \bcode{EstadoEnPreparacion} o cancelar liberando stock y marcando reembolso (\textbf{RF-037}). \\
+  \hline
+  \bcode{EstadoEnPreparacion} & \textit{ConcreteState} & Solo permite pasar a \bcode{EstadoDespachado} registrando \bcode{horaDespacho} (\textbf{RF-035}); rechaza cancelar. \\
+  \hline
+  \bcode{EstadoDespachado} & \textit{ConcreteState} & Solo permite avanzar hacia \bcode{EstadoEntregado}; rechaza cancelación y retrocesos (\textbf{RF-034}). \\
+  \hline
+  \bcode{EstadoEntregado}, \bcode{EstadoCancelado} & \textit{ConcreteState} (terminales) & Representan estados finales del ciclo y rechazan el 100\% de transiciones posteriores. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{3. Evaluación Crítica: Ventajas, Desventajas y Alternativas}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Ventajas e impacto en SOLID:}
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{Responsabilidad Única (SRP) y Abierto/Cerrado (OCP):} Las reglas de cada etapa viven en su propia clase; añadir o ajustar un estado no obliga a editar bloques gigantes en \bcode{Pedido}.
+      \item \textbf{Prevención de saltos inválidos:} Cumple de forma estructural la exigencia de \textbf{RF-034} (100\% de rechazo a transiciones ilegales) porque cada estado define explícitamente lo único que acepta.
+    \end{itemize}
+  \item \textbf{Desventajas y cuándo evitarlo:}
+    \begin{itemize}[leftmargin=1.2em]
+      \item Incrementa el número de clases (una interfaz y cinco clases concretas para pedidos). En entidades con dos estados simples sin reglas diferenciadas (como activo/inactivo), un valor booleano sería preferible.
+    \end{itemize}
+  \item \textbf{Comparación con alternativas y criterio de cambio:}
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textit{Alternativa sin patrón (bloque \texttt{switch}):} Concentrar las validaciones dentro de \bcode{Pedido} genera duplicación y alto acoplamiento cuando varios métodos dependen del estado.
+      \item \textit{Alternativa con otro patrón (Strategy):} Aunque comparten estructura de composición similar, \textit{Strategy} selecciona algoritmos intercambiables desde fuera sin secuencia obligatoria, mientras que \textbf{State} encadena transiciones internas con reglas estrictas de sucesión. Cambiaríamos \textbf{State} por un autómata declarativo en tabla únicamente si el negocio manejara decenas de estados configurables en caliente.
+    \end{itemize}
+\end{itemize}
+
+\textbf{4. Definición en PlantUML y Diagrama de Clases}
+
+A continuación se presenta la definición limpia en PlantUML y el diagrama de clases compilado (\textbf{Figura 1}), restringidos únicamente a los elementos propios del patrón.
+
+\begin{pumltabla}{Código PlantUML 1: Definición del patrón State (diagramas/p03\_state.puml)}
+@startuml
+title Patrón State - Control Estricto del Ciclo de Vida del Pedido (SPR)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+
+class Pedido <<Context>> {
+  - idPedido : String
+  - ubicacionEntrega : String
+  - pagoAsociado : boolean
+  - stockLiberado : boolean
+  - reembolsoSolicitado : boolean
+  - horaDespacho : String
+  - estadoActual : EstadoPedido
+  + Pedido(idPedido : String, ubicacionEntrega : String, pagoAsociado : boolean)
+  + cambiarEstado(nuevoEstado : EstadoPedido) : void
+  + preparar() : void
+  + despachar() : void
+  + entregar() : void
+  + cancelar() : void
+  + obtenerNombreEstado() : String
+}
+
+interface EstadoPedido <<State>> {
+  + preparar(pedido : Pedido) : void
+  + despachar(pedido : Pedido) : void
+  + entregar(pedido : Pedido) : void
+  + cancelar(pedido : Pedido) : void
+  + nombreEstado() : String
+}
+
+class EstadoPendiente <<ConcreteState>> {
+  + preparar(pedido : Pedido) : void
+  + cancelar(pedido : Pedido) : void
+  + nombreEstado() : String
+}
+
+class EstadoEnPreparacion <<ConcreteState>> {
+  + despachar(pedido : Pedido) : void
+  + nombreEstado() : String
+}
+
+class EstadoDespachado <<ConcreteState>> {
+  + entregar(pedido : Pedido) : void
+  + nombreEstado() : String
+}
+
+class EstadoEntregado <<ConcreteState>> {
+  + nombreEstado() : String
+}
+
+class EstadoCancelado <<ConcreteState>> {
+  + nombreEstado() : String
+}
+
+Pedido o--> "1" EstadoPedido : estadoActual
+EstadoPedido <|.. EstadoPendiente
+EstadoPedido <|.. EstadoEnPreparacion
+EstadoPedido <|.. EstadoDespachado
+EstadoPedido <|.. EstadoEntregado
+EstadoPedido <|.. EstadoCancelado
+
+note right of Pedido
+  RF-034, RF-035 y RF-037:
+  Secuencia lineal estricta:
+  pendiente -> en preparacion -> despachado -> entregado.
+  Rechaza el 100% de saltos inválidos.
+end note
+
+note bottom of EstadoPendiente
+  Solo en estado pendiente el cliente
+  puede cancelar (RF-037):
+  libera stock y solicita reembolso.
+end note
+
+note bottom of EstadoEntregado
+  Estados terminales (Entregado / Cancelado):
+  rechazan cualquier transición posterior.
+end note
+@enduml
+\end{pumltabla}
+
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=7.5cm,keepaspectratio]{diagramas/p03_state.png}\par\vspace{3pt}
+{\small\textbf{Figura 1.} Diagrama de clases del patrón \textbf{State} para el ciclo de vida del pedido.}
+\end{center}
+
+\textbf{5. Fragmentos de Código de Ejemplo e Implementación}
+
+Los fragmentos siguientes muestran la implementación en Java de la interfaz \bcode{EstadoPedido}, el contexto \bcode{Pedido} y los estados concretos conforme a \textbf{RF-034}, \textbf{RF-035} y \textbf{RF-037}.
+
+\textbf{Fragmento 1: Interfaz \bcode{EstadoPedido} y contexto \bcode{Pedido}}
+\begin{lstlisting}[style=javacode]
+package state;
+
+/**
+ * Interfaz State del patrón de diseño State.
+ * Define todas las transiciones posibles sobre un Pedido (RF-034, RF-035, RF-037).
+ */
+public interface EstadoPedido {
+    void preparar(Pedido pedido);
+    void despachar(Pedido pedido);
+    void entregar(Pedido pedido);
+    void cancelar(Pedido pedido);
+    String nombreEstado();
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=javacode]
+package state;
+
+/**
+ * Contexto del patrón State: delega las transiciones de ciclo de vida
+ * a su estadoActual, evitando condicionales if/else rígidos (RF-034, RF-035, RF-037).
+ */
+public class Pedido {
+    private final String idPedido;
+    private final String ubicacionEntrega;
+    private final boolean pagoAsociado;
+    private boolean stockLiberado;
+    private boolean reembolsoSolicitado;
+    private String horaDespacho;
+    private EstadoPedido estadoActual;
+
+    public Pedido(String idPedido, String ubicacionEntrega, boolean pagoAsociado) {
+        this.idPedido = idPedido;
+        this.ubicacionEntrega = ubicacionEntrega;
+        this.pagoAsociado = pagoAsociado;
+        this.estadoActual = new EstadoPendiente();
+    }
+
+    public void cambiarEstado(EstadoPedido nuevoEstado) {
+        this.estadoActual = nuevoEstado;
+    }
+
+    public void preparar() { estadoActual.preparar(this); }
+    public void despachar() { estadoActual.despachar(this); }
+    public void entregar() { estadoActual.entregar(this); }
+    public void cancelar() { estadoActual.cancelar(this); }
+
+    public String obtenerNombreEstado() { return estadoActual.nombreEstado(); }
+    public String getIdPedido() { return idPedido; }
+    public String getUbicacionEntrega() { return ubicacionEntrega; }
+    public boolean isPagoAsociado() { return pagoAsociado; }
+    public boolean isStockLiberado() { return stockLiberado; }
+    public boolean isReembolsoSolicitado() { return reembolsoSolicitado; }
+    public String getHoraDespacho() { return horaDespacho; }
+
+    public void marcarStockLiberado() { this.stockLiberado = true; }
+    public void marcarReembolsoSolicitado() { this.reembolsoSolicitado = true; }
+    public void registrarHoraDespacho(String horaDespacho) { this.horaDespacho = horaDespacho; }
+}
+\end{lstlisting}
+
+\textbf{Fragmento 2: Estados activos de pedido (\bcode{Pendiente}, \bcode{EnPreparacion} y \bcode{Despachado})}
+\begin{lstlisting}[style=javacode]
+package state;
+
+/**
+ * Estado inicial "pendiente": solo permite pasar a "en preparacion"
+ * o cancelar el pedido liberando stock reservado y solicitando reembolso (RF-034, RF-037).
+ */
+public class EstadoPendiente implements EstadoPedido {
+
+    @Override
+    public void preparar(Pedido pedido) {
+        pedido.cambiarEstado(new EstadoEnPreparacion());
+    }
+
+    @Override
+    public void despachar(Pedido pedido) {
+        throw new IllegalStateException("Transición inválida: no se puede despachar desde pendiente.");
+    }
+
+    @Override
+    public void entregar(Pedido pedido) {
+        throw new IllegalStateException("Transición inválida: no se puede entregar desde pendiente.");
+    }
+
+    @Override
+    public void cancelar(Pedido pedido) {
+        pedido.marcarStockLiberado();
+        if (pedido.isPagoAsociado()) {
+            pedido.marcarReembolsoSolicitado();
+        }
+        pedido.cambiarEstado(new EstadoCancelado());
+    }
+
+    @Override
+    public String nombreEstado() { return "pendiente"; }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=javacode]
+package state;
+
+import java.time.LocalDateTime;
+
+/**
+ * Estado "en preparacion": solo permite pasar a "despachado" registrando la hora (RF-035).
+ * Rechaza cancelar por regla estricta de RF-037 para cliente.
+ */
+public class EstadoEnPreparacion implements EstadoPedido {
+
+    @Override
+    public void preparar(Pedido pedido) {
+        throw new IllegalStateException("El pedido ya se encuentra en preparación.");
+    }
+
+    @Override
+    public void despachar(Pedido pedido) {
+        pedido.registrarHoraDespacho(LocalDateTime.now().toString());
+        pedido.cambiarEstado(new EstadoDespachado());
+    }
+
+    @Override
+    public void entregar(Pedido pedido) {
+        throw new IllegalStateException("Transición inválida: debe despacharse antes de entregar.");
+    }
+
+    @Override
+    public void cancelar(Pedido pedido) {
+        throw new IllegalStateException(
+            "No permitido: un pedido en preparación ya no puede cancelarse (RF-037)."
+        );
+    }
+
+    @Override
+    public String nombreEstado() { return "en preparacion"; }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=javacode]
+package state;
+
+/**
+ * Estado "despachado": solo permite avanzar a "entregado".
+ * Rechaza cancelación o retroceso (RF-034).
+ */
+public class EstadoDespachado implements EstadoPedido {
+
+    @Override
+    public void preparar(Pedido pedido) {
+        throw new IllegalStateException("Transición inválida: el pedido ya fue despachado.");
+    }
+
+    @Override
+    public void despachar(Pedido pedido) {
+        throw new IllegalStateException("El pedido ya fue despachado.");
+    }
+
+    @Override
+    public void entregar(Pedido pedido) {
+        pedido.cambiarEstado(new EstadoEntregado());
+    }
+
+    @Override
+    public void cancelar(Pedido pedido) {
+        throw new IllegalStateException("Prohibido cancelar un pedido ya despachado (RF-034).");
+    }
+
+    @Override
+    public String nombreEstado() { return "despachado"; }
+}
+\end{lstlisting}
+
+\textbf{Fragmento 3: Estados terminales (\bcode{EstadoEntregado} y \bcode{EstadoCancelado})}
+\begin{lstlisting}[style=javacode]
+package state;
+
+/**
+ * Estado terminal "entregado": rechaza el 100% de transiciones posteriores (RF-034).
+ */
+public class EstadoEntregado implements EstadoPedido {
+
+    @Override
+    public void preparar(Pedido pedido) {
+        throw new IllegalStateException("Pedido entregado: no admite cambios de estado.");
+    }
+
+    @Override
+    public void despachar(Pedido pedido) {
+        throw new IllegalStateException("Pedido entregado: no admite cambios de estado.");
+    }
+
+    @Override
+    public void entregar(Pedido pedido) {
+        throw new IllegalStateException("El pedido ya fue entregado.");
+    }
+
+    @Override
+    public void cancelar(Pedido pedido) {
+        throw new IllegalStateException("Prohibido cancelar un pedido ya entregado (RF-034).");
+    }
+
+    @Override
+    public String nombreEstado() { return "entregado"; }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=javacode]
+package state;
+
+/**
+ * Estado terminal "cancelado": rechaza el 100% de transiciones posteriores (RF-034).
+ */
+public class EstadoCancelado implements EstadoPedido {
+
+    @Override
+    public void preparar(Pedido pedido) {
+        throw new IllegalStateException("Pedido cancelado: no puede pasar a preparación.");
+    }
+
+    @Override
+    public void despachar(Pedido pedido) {
+        throw new IllegalStateException("Pedido cancelado: no puede despacharse.");
+    }
+
+    @Override
+    public void entregar(Pedido pedido) {
+        throw new IllegalStateException("Pedido cancelado: no puede entregarse.");
+    }
+
+    @Override
+    public void cancelar(Pedido pedido) {
+        throw new IllegalStateException("El pedido ya se encuentra cancelado.");
+    }
+
+    @Override
+    public String nombreEstado() { return "cancelado"; }
+}
+\end{lstlisting}
+
+\textbf{6. Verificación de Comportamiento y Coherencia}
+
+\begin{center}
+{\bfseries\small Tabla 3: Verificación de reglas SRS sobre el diseño State}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Escenario Probado} & \textbf{Resultado Esperado (SRS)} & \textbf{Verificación en el Código de Ejemplo} \\
+  \hline
+  \textbf{Secuencia lineal completa (RF-034, RF-035)} & Avanzar en orden y guardar hora exacta al despachar. & El pedido transiciona de \bcode{pendiente} hasta \bcode{entregado} y registra \bcode{horaDespacho} al despachar. \\
+  \hline
+  \textbf{Salto o cancelación tras preparación (RF-034, RF-037)} & Rechazar 100\% de transiciones ilegales. & Invocar \bcode{cancelar()} en \bcode{EstadoEnPreparacion} o \bcode{EstadoDespachado} lanza excepción de negocio. \\
+  \hline
+  \textbf{Cancelación válida en pendiente (RF-037)} & Liberar stock reservado y solicitar reembolso si hubo pago. & \bcode{EstadoPendiente} activa \bcode{stockLiberado}, solicita reembolso y pasa a \bcode{EstadoCancelado}. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{Revisión crítica (coherencia y observación detectada en el SRS):}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Coherencia diagrama--código:} Todos los estados, métodos de transición y atributos del contexto definidos en el diagrama PlantUML corresponden exactamente con el código Java compilado.
+  \item \textbf{Matiz detectado entre RF-034 y RF-037 del SRS:} Mientras \textbf{RF-034} indica que un pedido no puede cancelarse después de \texttt{despachado}, \textbf{RF-037} restringe explícitamente al cliente a cancelar únicamente mientras esté en \texttt{pendiente} (desapareciendo la opción al pasar a \texttt{en preparación}). La implementación ejemplificada adopta la regla más restrictiva de \textbf{RF-037} en \bcode{EstadoEnPreparacion}, dejando documentada esta aclaración para validar con el negocio si un vendedor excepcionalmente podría anular antes del despacho.
+\end{itemize}
+
+\vspace{0.2cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont C.-\quad CONCLUSIONES.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item \textbf{Cumplimiento del objetivo y seguridad en reglas:} El patrón \textbf{State} garantiza estructuralmente la secuencia lineal del pedido y el rechazo completo de saltos ilegales exigidos por \textbf{RF-034} y \textbf{RF-037}, eliminando cadenas frágiles de condicionales sobre el estado.
+  \item \textbf{Detección temprana de ambigüedades en requisitos:} Modelar explícitamente las transiciones clase por clase permitió detectar la diferencia de alcance entre \textbf{RF-034} y \textbf{RF-037} respecto a la cancelación durante \texttt{en preparación}.
+  \item \textbf{Aislamiento limpio:} El comportamiento completo del ciclo de vida queda encapsulado dentro del contexto y sus cinco estados concretos sin requerir capas arquitectónicas adicionales.
+\end{enumerate}
+
+\vspace{0.2cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont D.-\quad RECOMENDACIONES.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item \textbf{Aplicar el mismo criterio de State a reservas de canchas:} Cuando se diseñe el ciclo de vida de reservas (\textbf{RF-025}, \textbf{RF-027}), reutilizar el patrón \textbf{State} en un contexto propio para validar el límite de cancelación de 1 hora antes del inicio.
+  \item \textbf{Escribir pruebas unitarias por cada celda estado--evento:} Cubrir mediante pruebas automatizadas todas las transiciones permitidas y rechazadas en los cinco estados concretos para asegurar el 100\% de rechazo de saltos inválidos.
+  \item \textbf{Confirmar con el patrocinador la excepción en preparación:} Validar si solo el cliente queda bloqueado en \texttt{en preparación} (\textbf{RF-037}) o si tampoco el vendedor puede anular (\textbf{RF-034}); de ser necesario, bastaría ajustar la clase \bcode{EstadoEnPreparacion}.
+\end{enumerate}
+
+\vspace{0.25cm}
+
+{\bfseries\fontsize{11pt}{13pt}\selectfont FUENTES BIBLIOGRÁFICAS.-}
+
+\begin{itemize}[leftmargin=1.0cm, label={--}]
+  \small
+  \item Freeman, E., \& Robson, E. (2020). \textit{Head First Design Patterns: Building Extensible and Maintainable Object-Oriented Software} (2nd ed.). O'Reilly Media.
+  \item Gamma, E., Helm, R., Johnson, R., \& Vlissides, J. (1994). \textit{Design Patterns: Elements of Reusable Object-Oriented Software}. Addison-Wesley.
+  \item Quispe, D., Calvache, G., \& Díaz, V. (2026). \textit{Especificación de Requisitos de Software (SRS v4.0): Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR) con Gestión de Ingresos (GI)} (\texttt{G2\_SRS29148\_30719.pdf}). Universidad de las Fuerzas Armadas ESPE.
+\end{itemize}
+
+\vspace{0.6cm}
+
+\begin{center}
+  {\bfseries\fontsize{12pt}{14pt}\selectfont Elaborado Por:}\\[2pt]
+  {\bfseries\fontsize{12pt}{14pt}\selectfont Estudiantes}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular}{|C{7.59cm}|C{7.59cm}|}
+  \hline
+  \rule{0pt}{3.2ex}Bryan Rosero\rule[-1.2ex]{0pt}{1.2ex} & Benjamín Robalino \\
+  \hline
+  \rule{0pt}{2.2cm} & \\
+  \hline
+  \rule{0pt}{3.2ex}Estudiante 1\rule[-1.2ex]{0pt}{1.2ex} & Estudiante 2 \\
+  \hline
+\end{tabular}
+\end{center}
+
+\end{document}

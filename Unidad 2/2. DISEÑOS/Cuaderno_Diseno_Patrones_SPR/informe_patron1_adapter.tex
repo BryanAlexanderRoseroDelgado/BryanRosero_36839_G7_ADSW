@@ -1,0 +1,586 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[listings,breakable]{tcolorbox}
+
+% Configuración exacta de márgenes según formato oficial institucional
+\geometry{
+  letterpaper,
+  left=3.0cm,
+  right=3.0cm,
+  top=1.81cm,
+  bottom=1.85cm,
+  includehead,
+  headheight=2.35cm,
+  headsep=0.75cm,
+  footskip=1.15cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% Encabezado y pie de página con fancyhdr
+\pagestyle{fancy}
+\fancyhf{}
+\fancyheadoffset[L]{1.115cm}
+\fancyheadoffset[R]{1.115cm}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\bcode}[1]{\texttt{\footnotesize #1}}
+
+% Encabezado institucional
+\fancyhead[C]{%
+  \sffamily
+  \setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{|C{3.62cm}|m{9.59cm}|@{}m{4.55cm}@{}|}
+    \hline
+    \centering\includegraphics[width=2.85cm,height=1.2cm,keepaspectratio]{logo.png} &
+    \parbox[c][2.26cm][c]{9.59cm}{%
+      \centering
+      {\bfseries\fontsize{10.5pt}{13.5pt}\selectfont
+      CUADERNO DE DISEÑO --- PATRÓN\par
+      \vspace{1pt}
+      ADAPTER (PROYECTO SPR + GI),\par
+      \vspace{1pt}
+      CARRERA: ING. DE SOFTWARE,\par
+      \vspace{1pt}
+      NRC: 36839\par}
+    } &
+    \setlength{\tabcolsep}{0pt}%
+    \begin{tabular}{C{1.58cm}|C{2.97cm}}
+      \multicolumn{2}{c}{\parbox[c][1.25cm][c]{4.55cm}{\centering\bfseries\fontsize{10.5pt}{12pt}\selectfont DCCO/ISOJ}} \\
+      \hline
+      \parbox[c][1.01cm][c]{1.58cm}{\hspace{4pt}\bfseries\fontsize{8pt}{10pt}\selectfont Página:} &
+      \parbox[c][1.01cm][c]{2.97cm}{\centering\fontsize{8pt}{10pt}\selectfont \thepage{} de \pageref{LastPage}}
+    \end{tabular} \\
+    \hline
+  \end{tabular}%
+}
+
+% Pie de página institucional
+\fancyfoot[L]{%
+  \sffamily\fontsize{8pt}{10.5pt}\selectfont
+  \textbf{Código de documento:} \textit{ADSW-CD-G7-2026-01-ADAPTER}\\[2pt]
+  \textbf{Fecha:} 10/Dic/2026%
+}
+
+% Colores y estilos para código Java y PlantUML
+\definecolor{codegreen}{rgb}{0,0.48,0}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codepurple}{rgb}{0.55,0,0.70}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.98}
+\definecolor{headgray}{gray}{0.92}
+
+\lstdefinestyle{javacode}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen}\itshape,
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showstringspaces=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{black!25},
+    language=Java
+}
+
+\lstdefinestyle{pumlstyle}{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{codegray},
+    frame=none
+}
+
+\newtcblisting{pumltabla}[1]{
+    breakable,
+    listing only,
+    arc=0pt,
+    outer arc=0pt,
+    boxrule=0.5pt,
+    titlerule=0.5pt,
+    colframe=black!80,
+    colback=backcolour,
+    colbacktitle=headgray,
+    coltitle=black,
+    fonttitle=\small\bfseries,
+    left=14pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    toptitle=4pt,
+    bottomtitle=4pt,
+    title={#1},
+    listing options={style=pumlstyle}
+}
+
+\lstset{
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+\begin{document}
+
+\vspace*{0.02cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont A.-\quad OBJETIVO.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item Diseñar y documentar el patrón estructural \textbf{Adapter} aplicado a la integración con la plataforma de banca móvil del \textit{Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR)} y su módulo de \textit{Gestión de Ingresos (GI)}, asegurando trazabilidad directa con los requisitos del SRS v4.0 (\bcode{G2\_SRS29148\_30719.pdf}).
+  \item Evaluar críticamente las ventajas, desventajas, impacto en los principios SOLID y alternativas frente al acoplamiento directo con el proveedor bancario, determinando en qué escenarios se justifica su uso.
+  \item Formalizar el modelo del patrón mediante su definición y diagrama de clases en \textbf{PlantUML} (sin mezclar capas de arquitectura), junto con fragmentos de código Java de ejemplo que reflejen idempotencia, \textit{timeout} de 5 segundos, reintentos y soporte de pruebas en \textit{sandbox}.
+\end{enumerate}
+
+\vspace{0.25cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont B.-\quad DESARROLLO.-}
+
+\textbf{1. Alcance en el Cuaderno de Diseño y Trazabilidad con el SRS}
+
+Para la presente entrega del Cuaderno de Diseño sobre el proyecto \textbf{SPR + GI}, se seleccionaron únicamente tres patrones de diseño orientados a objetos (\textbf{Adapter}, \textbf{Observer} y \textbf{State}) y se documentan de manera independiente, excluyendo intencionalmente capas de arquitectura e infraestructura (como presentación, persistencia o coordinación transaccional mediante \textit{Facade}).
+
+El patrón \textbf{Adapter} resuelve la integración del módulo de Gestión de Ingresos con el actor externo \textbf{Plataforma de Banca Móvil (Banco Pichincha)}. Las APIs externas manejan nombres de operaciones, unidades monetarias (centavos en lugar de dólares decimales), códigos de error y tiempos de espera incompatibles con el dominio del SPR. En la \textbf{Tabla 1} se detalla la trazabilidad con el documento SRS original.
+
+\begin{center}
+{\bfseries\small Tabla 1: Trazabilidad del patrón Adapter con el SRS v4.0 (\texttt{G2\_SRS29148\_30719.pdf})}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.7cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Requisito} & \textbf{Descripción / Criterio en el SRS} & \textbf{Aporte del Patrón Adapter} \\
+  \hline
+  \textbf{RF-040} (Alta) & Procesar transferencia por banca móvil: \textit{timeout} máximo de \textbf{5 s}, hasta \textbf{2 reintentos} automáticos e \textbf{idempotencia} para no duplicar confirmaciones; si no responde, pasa a \texttt{rechazado}. & \bcode{AdaptadorBancoPichincha} encapsula el ciclo de hasta 2 reintentos con límite de 5 s y controla \texttt{tokenTransaccion} para garantizar idempotencia antes de retornar el estado. \\
+  \hline
+  \textbf{RF-041} (Alta) & Registrar devolución total o parcial por el mismo método de pago dentro de un plazo de 7 días. & \bcode{ServicioBancario} expone el método \bcode{solicitarReembolso(...)} con contrato uniforme independientemente del SDK bancario utilizado. \\
+  \hline
+  \textbf{RNF-009} (Alta) & Integrar mediante API con Banco Pichincha o ambiente \textit{sandbox} equivalente; validar al menos 3 casos (éxito, rechazo y devolución) antes de producción. & Al programar contra \bcode{ServicioBancario}, basta intercambiar \bcode{AdaptadorSandbox} por \bcode{AdaptadorBancoPichincha} sin alterar al cliente. \\
+  \hline
+  \textbf{RNF-013} (Alta) & El 95\% de validaciones en \textit{sandbox} deben responder en $\le 5\text{ s}$; aplicar \textit{timeout} y reintentos de RF-040. & El adaptador impone espera máxima de 5\,s y hasta 2 reintentos en cada invocación al servicio externo. \\
+  \hline
+  \textbf{RNF-020} (Media) & Conservar referencia de transacción y marca de tiempo no editable para validez probatoria (Art. 2 Ley de Comercio Electrónico). & El objeto \bcode{RespuestaBancaria} devuelto por el adaptador encapsula \bcode{referenciaBanco} y \bcode{marcaTiempo} inmutables. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{2. Análisis del Problema, Participantes e Interacción}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Problema que resuelve e intención:} Si las clases de cobro y devolución del SPR invocaran directamente los métodos del SDK de Banco Pichincha, el dominio quedaría acoplado a cadenas de texto crudas, parámetros en centavos y reglas específicas del proveedor; además, probar en ambiente \textit{sandbox} obligaría a llenar el negocio de condicionales de entorno. La intención de \textbf{Adapter} es convertir la interfaz incompatible de una clase externa (\textit{Adaptee}) en la interfaz estable que espera el sistema (\textit{Target}).
+  \item \textbf{Flujo de interacción:}
+    \begin{enumerate}[label=\arabic*., leftmargin=1.3em]
+      \item \bcode{GestorPagoTransferencia} (\textit{Client}) recibe la orden de confirmar una transferencia o devolver un monto y llama únicamente a \bcode{ServicioBancario}.
+      \item En ejecución, \bcode{AdaptadorBancoPichincha} intercepta la solicitud de verificación con el token y el monto, revisa si el token ya fue confirmado (idempotencia de RF-040), convierte dólares a centavos y consulta al SDK externo con espera máxima de 5\,s y hasta 2 reintentos.
+      \item Finalmente, traduce la respuesta cruda en un objeto \bcode{RespuestaBancaria} normalizado (\texttt{confirmado}, \texttt{rechazado} o \texttt{reembolsado}) con su referencia y marca de tiempo; en pruebas (\textbf{RNF-009}) se inyecta \bcode{AdaptadorSandbox}.
+    \end{enumerate}
+\end{itemize}
+
+\begin{center}
+{\bfseries\small Tabla 2: Participantes y responsabilidades del patrón Adapter}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{2.0cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Clase / Interfaz} & \textbf{Rol GoF} & \textbf{Responsabilidad en el Proyecto SPR + GI} \\
+  \hline
+  \bcode{GestorPagoTransferencia} & \textit{Client} & Solicita verificar transferencias o tramitar reembolsos usando exclusivamente la interfaz \bcode{ServicioBancario}. \\
+  \hline
+  \bcode{ServicioBancario} & \textit{Target} & Define el contrato estable del proyecto: \bcode{verificarTransferencia} y \bcode{solicitarReembolso} con parámetro \bcode{tokenTransaccion}. \\
+  \hline
+  \bcode{AdaptadorBancoPichincha} & \textit{Adapter} & Implementa \bcode{ServicioBancario}, envuelve al SDK bancario, aplica \textit{timeout} de 5 s, hasta 2 reintentos e idempotencia por token. \\
+  \hline
+  \bcode{AdaptadorSandbox} & \textit{Adapter} (pruebas) & Implementa \bcode{ServicioBancario} simulando éxito, rechazo y devolución para cumplir RNF-009 sin red bancaria real. \\
+  \hline
+  \bcode{ApiBancoPichinchaSDK} & \textit{Adaptee} & Representa el SDK externo incompatible (opera en centavos y retorna tramas crudas). \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{3. Evaluación Crítica: Ventajas, Desventajas y Alternativas}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Ventajas e impacto en SOLID:}
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{Inversión de Dependencias (DIP) y Responsabilidad Única (SRP):} El cliente \bcode{GestorPagoTransferencia} depende solo de la abstracción \bcode{ServicioBancario} y no de detalles del banco; además, la lógica de reintentos, conversión de unidades y control de token duplicado queda aislada dentro del adaptador.
+      \item \textbf{Abierto/Cerrado (OCP) y facilidad de prueba:} Permite incorporar la clase de prueba \bcode{AdaptadorSandbox} (RNF-009) o migrar a otro proveedor bancario sin modificar el cliente ni las reglas de cobro.
+    \end{itemize}
+  \item \textbf{Desventajas y cuándo evitarlo:}
+    \begin{itemize}[leftmargin=1.2em]
+      \item Introduce clases e interfaces adicionales (la interfaz \bcode{ServicioBancario}, la clase \bcode{RespuestaBancaria} y cada adaptador). Si el sistema usara un servicio interno único bajo control del propio equipo y sin ambiente \textit{sandbox}, envolverlo sería sobre-ingeniería innecesaria.
+    \end{itemize}
+  \item \textbf{Comparación con alternativas y criterio de cambio:}
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textit{Alternativa sin patrón:} Invocar \bcode{ApiBancoPichinchaSDK} directamente con un bloque \texttt{if (modoSandbox) ... else ...} dentro de los métodos de cobro. Esto violaría OCP/DIP y obligaría a tocar código financiero ante cualquier cambio del proveedor.
+      \item \textit{Alternativa con otro patrón (Bridge / Facade):} \textit{Facade} simplifica múltiples subsistemas internos, pero aquí el problema puntual es compatibilizar una interfaz externa incompatible. Cambiaríamos \textit{Adapter} por una integración directa únicamente si el proveedor adoptara exactamente el contrato de dominio propio y no existiera ambiente \textit{sandbox} separado.
+    \end{itemize}
+\end{itemize}
+
+\textbf{4. Definición en PlantUML y Diagrama de Clases}
+
+A continuación se presenta la definición limpia en PlantUML (exclusivamente clases, interfaces y relaciones propias del patrón) y su diagrama compilado (\textbf{Figura 1}).
+
+\begin{pumltabla}{Código PlantUML 1: Definición del patrón Adapter (diagramas/p01\_adapter.puml)}
+@startuml
+title Patrón Adapter - Aislamiento de la Plataforma de Banca Móvil (SPR + GI)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam roundcorner 6
+
+class GestorPagoTransferencia <<Client>> {
+  - servicioBancario : ServicioBancario
+  + GestorPagoTransferencia(servicioBancario : ServicioBancario)
+  + procesarPago(tokenTransaccion : String, monto : double) : RespuestaBancaria
+  + procesarDevolucion(tokenTransaccion : String, monto : double, motivo : String) : RespuestaBancaria
+}
+
+interface ServicioBancario <<Target>> {
+  + verificarTransferencia(tokenTransaccion : String, monto : double) : RespuestaBancaria
+  + solicitarReembolso(tokenTransaccion : String, monto : double, motivo : String) : RespuestaBancaria
+}
+
+class RespuestaBancaria <<DTO>> {
+  - confirmado : boolean
+  - referenciaBanco : String
+  - codigoEstado : String
+  - mensaje : String
+  - marcaTiempo : String
+}
+
+class AdaptadorBancoPichincha <<Adapter>> {
+  - sdkBanco : ApiBancoPichinchaSDK
+  - tokensConfirmados : Set<String>
+  - timeoutSegundos : int = 5
+  - maxReintentos : int = 2
+  + AdaptadorBancoPichincha(sdkBanco : ApiBancoPichinchaSDK)
+  + verificarTransferencia(tokenTransaccion : String, monto : double) : RespuestaBancaria
+  + solicitarReembolso(tokenTransaccion : String, monto : double, motivo : String) : RespuestaBancaria
+}
+
+class AdaptadorSandbox <<AdapterPrueba>> {
+  - tokensConfirmados : Set<String>
+  + verificarTransferencia(tokenTransaccion : String, monto : double) : RespuestaBancaria
+  + solicitarReembolso(tokenTransaccion : String, monto : double, motivo : String) : RespuestaBancaria
+}
+
+class ApiBancoPichinchaSDK <<Adaptee>> {
+  + consultarMovimiento(idempotencyKey : String, montoCentavos : long, timeoutMs : int) : String
+  + reversarOperacion(idempotencyKey : String, montoCentavos : long, detalle : String) : String
+}
+
+GestorPagoTransferencia --> ServicioBancario : usa
+ServicioBancario ..> RespuestaBancaria : retorna
+ServicioBancario <|.. AdaptadorBancoPichincha
+ServicioBancario <|.. AdaptadorSandbox
+AdaptadorBancoPichincha --> ApiBancoPichinchaSDK : adapta contrato
+
+note right of AdaptadorBancoPichincha
+  Reglas RF-040 y RNF-013:
+  - tokenTransaccion garantiza idempotencia.
+  - Timeout máximo de 5 s por intento.
+  - Hasta 2 reintentos automáticos.
+  - Devuelve referencia y marca de tiempo (RNF-020).
+end note
+
+note bottom of AdaptadorSandbox
+  Requisito RNF-009:
+  Permite probar éxito, rechazo y devolución
+  en sandbox antes de pasar a producción.
+end note
+@enduml
+\end{pumltabla}
+
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=7.5cm,keepaspectratio]{diagramas/p01_adapter.png}\par\vspace{3pt}
+{\small\textbf{Figura 1.} Diagrama de clases del patrón \textbf{Adapter} para el aislamiento de la plataforma de banca móvil.}
+\end{center}
+
+\textbf{5. Fragmentos de Código de Ejemplo e Implementación}
+
+Los siguientes fragmentos muestran cómo se implementaría el patrón en Java dentro del proyecto SPR + GI, reflejando la estructura del diagrama y las reglas de \textbf{RF-040}, \textbf{RF-041}, \textbf{RNF-009}, \textbf{RNF-013} y \textbf{RNF-020}.
+
+\textbf{Fragmento 1: Contrato objetivo y objeto de respuesta normalizado}
+\begin{lstlisting}[style=javacode]
+package adapter;
+
+/**
+ * Interfaz objetivo (Target) que define el contrato limpio que utiliza
+ * el sistema SPR + GI para validar transferencias y reembolsos (RF-040, RF-041).
+ */
+public interface ServicioBancario {
+    RespuestaBancaria verificarTransferencia(String tokenTransaccion, double monto);
+    RespuestaBancaria solicitarReembolso(String tokenTransaccion, double monto, String motivo);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=javacode]
+package adapter;
+
+import java.time.Instant;
+
+/**
+ * Objeto de respuesta normalizado para el dominio del SPR + GI.
+ * Conserva referencia bancaria y marca de tiempo no editable (RNF-020).
+ */
+public class RespuestaBancaria {
+    private final boolean confirmado;
+    private final String referenciaBanco;
+    private final String codigoEstado;
+    private final String mensaje;
+    private final String marcaTiempo;
+
+    public RespuestaBancaria(boolean confirmado, String referenciaBanco,
+                             String codigoEstado, String mensaje) {
+        this.confirmado = confirmado;
+        this.referenciaBanco = referenciaBanco;
+        this.codigoEstado = codigoEstado;
+        this.mensaje = mensaje;
+        this.marcaTiempo = Instant.now().toString();
+    }
+
+    public boolean isConfirmado() { return confirmado; }
+    public String getReferenciaBanco() { return referenciaBanco; }
+    public String getCodigoEstado() { return codigoEstado; }
+    public String getMensaje() { return mensaje; }
+    public String getMarcaTiempo() { return marcaTiempo; }
+}
+\end{lstlisting}
+
+\textbf{Fragmento 2: Adaptador de producción (idempotencia, \textit{timeout} de 5 s y 2 reintentos)}
+\begin{lstlisting}[style=javacode]
+package adapter;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Adaptador concreto para Banco Pichincha (Adapter).
+ * Traduce el contrato externo y aplica timeout de 5 s, hasta 2 reintentos
+ * e idempotencia por tokenTransaccion (RF-040, RNF-009, RNF-013, RNF-020).
+ */
+public class AdaptadorBancoPichincha implements ServicioBancario {
+    private static final int TIMEOUT_MS = 5000;
+    private static final int MAX_REINTENTOS = 2;
+
+    private final ApiBancoPichinchaSDK sdkBanco;
+    private final Map<String, RespuestaBancaria> tokensConfirmados = new HashMap<>();
+
+    public AdaptadorBancoPichincha(ApiBancoPichinchaSDK sdkBanco) {
+        this.sdkBanco = sdkBanco;
+    }
+
+    @Override
+    public RespuestaBancaria verificarTransferencia(String tokenTransaccion, double monto) {
+        // Control de idempotencia (RF-040): no duplicar si la confirmación ya fue validada
+        if (tokensConfirmados.containsKey(tokenTransaccion)) {
+            return tokensConfirmados.get(tokenTransaccion);
+        }
+
+        long montoCentavos = Math.round(monto * 100);
+        String respuestaCruda = "TIMEOUT";
+
+        // Hasta 1 intento inicial + 2 reintentos automáticos con timeout <= 5 s (RF-040, RNF-013)
+        for (int intento = 0; intento <= MAX_REINTENTOS; intento++) {
+            respuestaCruda = sdkBanco.consultarMovimiento(tokenTransaccion, montoCentavos, TIMEOUT_MS);
+            if (!"TIMEOUT".equals(respuestaCruda)) {
+                break;
+            }
+        }
+
+        if (respuestaCruda.startsWith("APROBADO|")) {
+            String[] partes = respuestaCruda.split("\\|");
+            RespuestaBancaria ok = new RespuestaBancaria(
+                true, partes[1], "confirmado", "Transferencia verificada con éxito."
+            );
+            tokensConfirmados.put(tokenTransaccion, ok);
+            return ok;
+        }
+
+        String motivo = "TIMEOUT".equals(respuestaCruda)
+            ? "Sin respuesta bancaria tras agotar los reintentos (timeout 5 s)."
+            : respuestaCruda;
+        return new RespuestaBancaria(false, "", "rechazado", motivo);
+    }
+
+    @Override
+    public RespuestaBancaria solicitarReembolso(String tokenTransaccion, double monto, String motivo) {
+        long montoCentavos = Math.round(monto * 100);
+        String respuestaCruda = sdkBanco.reversarOperacion(tokenTransaccion, montoCentavos, motivo);
+
+        if (respuestaCruda.startsWith("REEMBOLSADO|")) {
+            String[] partes = respuestaCruda.split("\\|");
+            return new RespuestaBancaria(
+                true, partes[1], "reembolsado", "Devolución procesada por banca móvil."
+            );
+        }
+        return new RespuestaBancaria(false, "", "rechazado", respuestaCruda);
+    }
+}
+\end{lstlisting}
+
+\textbf{Fragmento 3: Adaptador \textit{Sandbox} de pruebas y cliente desacoplado}
+\begin{lstlisting}[style=javacode]
+package adapter;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Adaptador Sandbox para pruebas previas a producción (RNF-009):
+ * simula confirmación exitosa, rechazo y devolución sin depender del banco real.
+ */
+public class AdaptadorSandbox implements ServicioBancario {
+    private final Map<String, RespuestaBancaria> tokensConfirmados = new HashMap<>();
+
+    @Override
+    public RespuestaBancaria verificarTransferencia(String tokenTransaccion, double monto) {
+        if (tokensConfirmados.containsKey(tokenTransaccion)) {
+            return tokensConfirmados.get(tokenTransaccion);
+        }
+        if (tokenTransaccion == null || tokenTransaccion.startsWith("ERR") || monto <= 0) {
+            return new RespuestaBancaria(false, "", "rechazado", "Rechazo simulado en sandbox.");
+        }
+        RespuestaBancaria ok = new RespuestaBancaria(
+            true, "SBX-" + tokenTransaccion, "confirmado", "Confirmación exitosa en sandbox."
+        );
+        tokensConfirmados.put(tokenTransaccion, ok);
+        return ok;
+    }
+
+    @Override
+    public RespuestaBancaria solicitarReembolso(String tokenTransaccion, double monto, String motivo) {
+        if (!tokensConfirmados.containsKey(tokenTransaccion)) {
+            return new RespuestaBancaria(false, "", "rechazado", "Token no encontrado en sandbox.");
+        }
+        return new RespuestaBancaria(
+            true, "SBX-REV-" + tokenTransaccion, "reembolsado", "Devolución simulada en sandbox."
+        );
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=javacode]
+package adapter;
+
+/**
+ * Cliente (Client) del patrón Adapter: opera únicamente con ServicioBancario,
+ * sin acoplarse al SDK real de Banco Pichincha ni al ambiente sandbox.
+ */
+public class GestorPagoTransferencia {
+    private final ServicioBancario servicioBancario;
+
+    public GestorPagoTransferencia(ServicioBancario servicioBancario) {
+        this.servicioBancario = servicioBancario;
+    }
+
+    public RespuestaBancaria procesarPago(String tokenTransaccion, double monto) {
+        return servicioBancario.verificarTransferencia(tokenTransaccion, monto);
+    }
+
+    public RespuestaBancaria procesarDevolucion(String tokenTransaccion, double monto, String motivo) {
+        return servicioBancario.solicitarReembolso(tokenTransaccion, monto, motivo);
+    }
+}
+\end{lstlisting}
+
+\textbf{6. Verificación de Comportamiento y Coherencia}
+
+\begin{center}
+{\bfseries\small Tabla 3: Verificación de reglas SRS sobre el diseño Adapter}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Escenario Probado} & \textbf{Resultado Esperado (SRS)} & \textbf{Verificación en el Código de Ejemplo} \\
+  \hline
+  \textbf{Confirmación repetida con igual token (RF-040)} & No duplicar el registro ni reconfirmar cobro. & El mapa \bcode{tokensConfirmados} detecta si el token ya existe y devuelve la respuesta previa confirmada. \\
+  \hline
+  \textbf{Caída o demora $> 5\text{ s}$ (RF-040, RNF-013)} & Esperar máx. 5 s, reintentar hasta 2 veces y marcar \texttt{rechazado} si falla. & El bucle ejecuta hasta 2 reintentos con espera de 5\,s; al agotar los intentos devuelve estado \bcode{rechazado}. \\
+  \hline
+  \textbf{Pruebas en Sandbox (RNF-009)} & Validar éxito, rechazo y devolución sin tocar lógica de cobro. & El cliente recibe \bcode{AdaptadorSandbox} por constructor y ejecuta los tres casos limpiamente. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{Revisión crítica (coherencia y límites del ejemplo):}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Coherencia diagrama--código:} Todos los métodos del contrato \bcode{ServicioBancario} y los métodos del SDK bancario (\bcode{consultarMovimiento} y \bcode{reversarOperacion}) coinciden exactamente entre el diagrama PlantUML y el código Java compilado.
+  \item \textbf{Limitación declarada del prototipo de ejemplo:} En los fragmentos de ejemplo, el registro \bcode{tokensConfirmados} reside en memoria y \bcode{ApiBancoPichinchaSDK} simula el contrato bancario de forma local. En la implementación definitiva del proyecto deberá respaldarse con el cliente HTTPS/TLS 1.2+ (\textbf{RNF-003}) y almacenamiento duradero.
+\end{itemize}
+
+\vspace{0.2cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont C.-\quad CONCLUSIONES.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item \textbf{Cumplimiento del objetivo y desacoplamiento real:} La aplicación de \textbf{Adapter} resuelve de forma limpia la incompatibilidad entre el dominio del SPR + GI y la API externa de Banco Pichincha, aislando conversiones monetarias, códigos de error, \textit{timeout} de 5 segundos, reintentos e idempotencia fuera de las reglas de cobro.
+  \item \textbf{Valor práctico para pruebas (\textbf{RNF-009}):} Al depender solo de \bcode{ServicioBancario}, el equipo valida éxito, rechazo y devolución usando \bcode{AdaptadorSandbox} sin riesgo ni dependencias externas antes de pasar a producción.
+  \item \textbf{Balance de complejidad:} El pequeño costo de introducir una interfaz y la clase de respuesta \bcode{RespuestaBancaria} queda ampliamente justificado frente a un acoplamiento directo con el proveedor externo, sin necesidad de agregar capas arquitectónicas en esta etapa.
+\end{enumerate}
+
+\vspace{0.2cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont D.-\quad RECOMENDACIONES.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item \textbf{Validar el ciclo de 3 escenarios en Sandbox antes del despliegue:} Ejecutar pruebas automatizadas sobre \bcode{AdaptadorSandbox} y sobre el ambiente \textit{sandbox} bancario cubriendo confirmación exitosa, rechazo y devolución en $\le 5\text{ s}$ (\textbf{RNF-009}, \textbf{RNF-013}).
+  \item \textbf{Persistir los tokens confirmados al integrar almacenamiento:} No depender únicamente de un mapa en memoria para \bcode{tokensConfirmados}; garantizar unicidad del token de transacción también ante reinicios para cumplir estrictamente la idempotencia de \textbf{RF-040}.
+  \item \textbf{Conservar inmutabilidad de comprobantes:} Mantener los atributos \bcode{referenciaBanco} y \bcode{marcaTiempo} como campos no editables tras la confirmación de pago para asegurar respaldo probatorio conforme a \textbf{RNF-020}.
+\end{enumerate}
+
+\vspace{0.25cm}
+
+{\bfseries\fontsize{11pt}{13pt}\selectfont FUENTES BIBLIOGRÁFICAS.-}
+
+\begin{itemize}[leftmargin=1.0cm, label={--}]
+  \small
+  \item Freeman, E., \& Robson, E. (2020). \textit{Head First Design Patterns: Building Extensible and Maintainable Object-Oriented Software} (2nd ed.). O'Reilly Media.
+  \item Gamma, E., Helm, R., Johnson, R., \& Vlissides, J. (1994). \textit{Design Patterns: Elements of Reusable Object-Oriented Software}. Addison-Wesley.
+  \item Quispe, D., Calvache, G., \& Díaz, V. (2026). \textit{Especificación de Requisitos de Software (SRS v4.0): Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR) con Gestión de Ingresos (GI)} (\texttt{G2\_SRS29148\_30719.pdf}). Universidad de las Fuerzas Armadas ESPE.
+\end{itemize}
+
+\vspace{0.6cm}
+
+\begin{center}
+  {\bfseries\fontsize{12pt}{14pt}\selectfont Elaborado Por:}\\[2pt]
+  {\bfseries\fontsize{12pt}{14pt}\selectfont Estudiantes}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular}{|C{7.59cm}|C{7.59cm}|}
+  \hline
+  \rule{0pt}{3.2ex}Bryan Rosero\rule[-1.2ex]{0pt}{1.2ex} & Benjamín Robalino \\
+  \hline
+  \rule{0pt}{2.2cm} & \\
+  \hline
+  \rule{0pt}{3.2ex}Estudiante 1\rule[-1.2ex]{0pt}{1.2ex} & Estudiante 2 \\
+  \hline
+\end{tabular}
+\end{center}
+
+\end{document}

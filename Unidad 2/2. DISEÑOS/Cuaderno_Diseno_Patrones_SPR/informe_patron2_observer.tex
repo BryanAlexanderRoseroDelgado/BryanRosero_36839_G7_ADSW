@@ -1,0 +1,598 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[listings,breakable]{tcolorbox}
+
+% Configuración exacta de márgenes según formato oficial institucional
+\geometry{
+  letterpaper,
+  left=3.0cm,
+  right=3.0cm,
+  top=1.81cm,
+  bottom=1.85cm,
+  includehead,
+  headheight=2.35cm,
+  headsep=0.75cm,
+  footskip=1.15cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% Encabezado y pie de página con fancyhdr
+\pagestyle{fancy}
+\fancyhf{}
+\fancyheadoffset[L]{1.115cm}
+\fancyheadoffset[R]{1.115cm}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\bcode}[1]{\texttt{\footnotesize #1}}
+
+% Encabezado institucional
+\fancyhead[C]{%
+  \sffamily
+  \setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{|C{3.62cm}|m{9.59cm}|@{}m{4.55cm}@{}|}
+    \hline
+    \centering\includegraphics[width=2.85cm,height=1.2cm,keepaspectratio]{logo.png} &
+    \parbox[c][2.26cm][c]{9.59cm}{%
+      \centering
+      {\bfseries\fontsize{10.5pt}{13.5pt}\selectfont
+      CUADERNO DE DISEÑO --- PATRÓN\par
+      \vspace{1pt}
+      OBSERVER (PROYECTO SPR + GI),\par
+      \vspace{1pt}
+      CARRERA: ING. DE SOFTWARE,\par
+      \vspace{1pt}
+      NRC: 36839\par}
+    } &
+    \setlength{\tabcolsep}{0pt}%
+    \begin{tabular}{C{1.58cm}|C{2.97cm}}
+      \multicolumn{2}{c}{\parbox[c][1.25cm][c]{4.55cm}{\centering\bfseries\fontsize{10.5pt}{12pt}\selectfont DCCO/ISOJ}} \\
+      \hline
+      \parbox[c][1.01cm][c]{1.58cm}{\hspace{4pt}\bfseries\fontsize{8pt}{10pt}\selectfont Página:} &
+      \parbox[c][1.01cm][c]{2.97cm}{\centering\fontsize{8pt}{10pt}\selectfont \thepage{} de \pageref{LastPage}}
+    \end{tabular} \\
+    \hline
+  \end{tabular}%
+}
+
+% Pie de página institucional
+\fancyfoot[L]{%
+  \sffamily\fontsize{8pt}{10.5pt}\selectfont
+  \textbf{Código de documento:} \textit{ADSW-CD-G7-2026-02-OBSERVER}\\[2pt]
+  \textbf{Fecha:} 10/Dic/2026%
+}
+
+% Colores y estilos para código Java y PlantUML
+\definecolor{codegreen}{rgb}{0,0.48,0}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codepurple}{rgb}{0.55,0,0.70}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.98}
+\definecolor{headgray}{gray}{0.92}
+
+\lstdefinestyle{javacode}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen}\itshape,
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showstringspaces=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{black!25},
+    language=Java
+}
+
+\lstdefinestyle{pumlstyle}{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{codegray},
+    frame=none
+}
+
+\newtcblisting{pumltabla}[1]{
+    breakable,
+    listing only,
+    arc=0pt,
+    outer arc=0pt,
+    boxrule=0.5pt,
+    titlerule=0.5pt,
+    colframe=black!80,
+    colback=backcolour,
+    colbacktitle=headgray,
+    coltitle=black,
+    fonttitle=\small\bfseries,
+    left=14pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    toptitle=4pt,
+    bottomtitle=4pt,
+    title={#1},
+    listing options={style=pumlstyle}
+}
+
+\lstset{
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+\begin{document}
+
+\vspace*{0.02cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont A.-\quad OBJETIVO.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item Diseñar y documentar el patrón de comportamiento \textbf{Observer} aplicado a las notificaciones automáticas de nuevos pedidos y control de stock mínimo dentro del proyecto \textbf{SPR + GI}, manteniendo trazabilidad directa con el documento SRS v4.0 (\bcode{G2\_SRS29148\_30719.pdf}).
+  \item Analizar críticamente sus ventajas, desventajas, impacto en SOLID y comparación frente a mecanismos acoplados o de consulta periódica (\textit{polling}), identificando los límites adecuados de alcance para la interfaz \bcode{ObservadorPedido}.
+  \item Documentar el diseño mediante definición PlantUML, diagrama de clases compilado (sin capas arquitectónicas ni infraestructura) y fragmentos de código Java de ejemplo verificados.
+\end{enumerate}
+
+\vspace{0.25cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont B.-\quad DESARROLLO.-}
+
+\textbf{1. Alcance en el Cuaderno de Diseño y Trazabilidad con el SRS}
+
+Este documento forma parte de la entrega separada por patrón del Cuaderno de Diseño (junto con \textbf{Adapter} y \textbf{State}), enfocándose únicamente en las clases e interacciones orientadas a objetos sin modelar capas de arquitectura ni detalles de transporte tecnológico.
+
+Respecto a la trazabilidad con el SRS, este modelo se delimita estrictamente a eventos de \textbf{pedidos y control de inventario} (\textbf{RF-032}, \textbf{RNF-011}, \textbf{RF-011} y \textbf{RNF-012}). Se excluye intencionalmente \textbf{RF-020} (alerta de 10 minutos antes de finalizar una reserva de cancha) para preservar cohesión y evitar mezclar reservas dentro de \bcode{ObservadorPedido}. La \textbf{Tabla 1} resume dicha trazabilidad.
+
+\begin{center}
+{\bfseries\small Tabla 1: Trazabilidad del patrón Observer con el SRS v4.0 (\texttt{G2\_SRS29148\_30719.pdf})}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.7cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Requisito} & \textbf{Descripción / Criterio en el SRS} & \textbf{Aporte del Patrón Observer} \\
+  \hline
+  \textbf{RF-032} (Alta) & Notificar al vendedor mediante alerta visual y sonora la existencia de un nuevo pedido con cantidad y tipo de producto; si hay varios vendedores activos, avisar a todos y reintentar hasta 3 veces sin confirmación. & \bcode{NotificadorVendedor} se suscribe a \bcode{GestorEventosPedido} y envía el resumen del pedido a cada vendedor activo aplicando hasta 3 reintentos. \\
+  \hline
+  \textbf{RNF-011} (Alta) & La alerta de nuevo pedido debe llegar al vendedor en máximo \textbf{5 s} desde su registro (95\% bajo hasta 10 pedidos concurrentes). & La notificación por eventos dispara la reacción inmediata de los suscriptores al registrarse el pedido, sin esperar ciclos largos de consulta. \\
+  \hline
+  \textbf{RF-011} (Alta) & Alertar al administrador en máximo 1 minuto cuando un producto alcance el \textbf{stock mínimo}, manteniéndola visible hasta su reposición. & \bcode{MonitorStockMinimo} reacciona ante cada nuevo pedido evaluando los umbrales de sus productos y registra o limpia alertas activas. \\
+  \hline
+  \textbf{RNF-012} (Alta) & Proveer notificación inmediata, ubicación y detalle del pedido para apoyar entregas en objetivo de 10 minutos. & \bcode{Pedido} entrega su ubicación y detalle de productos a los observadores en un único evento. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{2. Análisis del Problema, Participantes e Interacción}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Problema que resuelve e intención:} Al registrarse un nuevo pedido en el SPR deben ocurrir varias reacciones independientes de forma inmediata: avisar a los vendedores activos con el detalle exacto (\textbf{RF-032}) y revisar si algún producto bajó al stock mínimo (\textbf{RF-011}). Si el módulo de pedidos instanciara directamente cada clase notificadora y monitora, quedaría fuertemente acoplado y habría que modificarlo cada vez que se agregue una nueva reacción (por ejemplo, estadísticas diarias). La intención de \textbf{Observer} es definir una dependencia uno-a-muchos donde el publicador notifica automáticamente a todos los suscriptores registrados sin conocer sus clases concretas.
+  \item \textbf{Flujo de interacción:}
+    \begin{enumerate}[label=\arabic*., leftmargin=1.3em]
+      \item Durante la configuración inicial, el \bcode{NotificadorVendedor} y el \bcode{MonitorStockMinimo} se registran en \bcode{GestorEventosPedido} usando \bcode{suscribir(...)}.
+      \item Cuando se confirma un \bcode{Pedido}, el publicador invoca \bcode{notificarNuevoPedido} y recorre la lista de suscriptores ejecutando el método \bcode{actualizar(pedido)} en cada uno.
+      \item De forma desacoplada, \bcode{NotificadorVendedor} difunde la alerta a los vendedores activos (con hasta 3 reintentos) y \bcode{MonitorStockMinimo} inspecciona cada \bcode{ItemPedido} para verificar si algún \bcode{Producto} cayó en stock mínimo.
+    \end{enumerate}
+\end{itemize}
+
+\begin{center}
+{\bfseries\small Tabla 2: Participantes y responsabilidades del patrón Observer}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{2.7cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Clase / Interfaz} & \textbf{Rol GoF} & \textbf{Responsabilidad en el Proyecto SPR} \\
+  \hline
+  \bcode{GestorEventosPedido} & \textit{Subject} (Publicador) & Mantiene la lista de suscriptores y dispara \bcode{notificarNuevoPedido} ante cada nuevo pedido. \\
+  \hline
+  \bcode{ObservadorPedido} & \textit{Observer} (Suscriptor) & Interfaz con el contrato único \bcode{actualizar(pedido)} para reaccionar ante pedidos confirmados. \\
+  \hline
+  \bcode{NotificadorVendedor} & \textit{ConcreteObserver} & Construye el resumen del pedido (ubicación y productos) y notifica a los vendedores con hasta 3 reintentos. \\
+  \hline
+  \bcode{MonitorStockMinimo} & \textit{ConcreteObserver} & Evalúa \bcode{bajoStockMinimo()} en los productos del pedido y administra la lista de productos en alerta. \\
+  \hline
+  \bcode{Pedido}, \bcode{ItemPedido}, \bcode{Producto} & Entidades de dominio & Proveen el detalle exacto de cantidades, ubicación de entrega y stock actual/mínimo. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{3. Evaluación Crítica: Ventajas, Desventajas y Alternativas}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Ventajas e impacto en SOLID:}
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{Abierto/Cerrado (OCP) e Inversión de Dependencias (DIP):} Se pueden añadir nuevos observadores (como registro de métricas) sobre \bcode{GestorEventosPedido} sin modificar el emisor, que solo conoce la interfaz \bcode{ObservadorPedido}.
+      \item \textbf{Responsabilidad Única (SRP):} La creación del pedido, la emisión de alertas al vendedor y la vigilancia de umbral de inventario permanecen separadas en clases pequeñas y fáciles de probar.
+    \end{itemize}
+  \item \textbf{Desventajas y cuándo evitarlo:}
+    \begin{itemize}[leftmargin=1.2em]
+      \item El orden de ejecución de los observadores no debe asumirse si hay dependencias ocultas entre ellos, y olvidar desuscribir objetos temporales puede retener memoria. Además, si solo existiera una única acción fija y sin posibilidad de extensión, un llamado directo sería más simple y directo.
+    \end{itemize}
+  \item \textbf{Comparación con alternativas y criterio de cambio:}
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textit{Alternativa sin patrón (acoplamiento directo o polling):} Llamar directamente desde el registro del pedido a cada servicio o consultar la lista cada 5 segundos (\textit{polling}). El llamado directo rompe OCP y el \textit{polling} consume recursos continuos arriesgando el límite de 5\,s de \textbf{RNF-011} bajo concurrencia.
+      \item \textit{Criterio de cambio:} Cambiaríamos \textit{Observer} síncrono en memoria por una cola de mensajes asíncrona únicamente si el número de suscriptores o el tiempo de respuesta de uno de ellos bloqueara la entrega de alertas dentro de los 5 segundos exigidos.
+    \end{itemize}
+\end{itemize}
+
+\textbf{4. Definición en PlantUML y Diagrama de Clases}
+
+La definición PlantUML siguiente modela únicamente las clases, interfaces y relaciones del patrón (\textbf{Figura 1}), sin mezclar capas arquitectónicas ni alertas de canchas (\textbf{RF-020}).
+
+\begin{pumltabla}{Código PlantUML 1: Definición del patrón Observer (diagramas/p02\_observer.puml)}
+@startuml
+title Patrón Observer - Notificación de Pedidos y Alerta de Stock Mínimo (SPR)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+
+class GestorEventosPedido <<Subject>> {
+  - observadores : List<ObservadorPedido>
+  + suscribir(observador : ObservadorPedido) : void
+  + desuscribir(observador : ObservadorPedido) : void
+  + notificarNuevoPedido(pedido : Pedido) : void
+}
+
+interface ObservadorPedido <<Observer>> {
+  + actualizar(pedido : Pedido) : void
+}
+
+class NotificadorVendedor <<ConcreteObserver>> {
+  - vendedoresActivos : List<String>
+  - maxReintentos : int = 3
+  + actualizar(pedido : Pedido) : void
+  - construirDetalleAlerta(pedido : Pedido) : String
+}
+
+class MonitorStockMinimo <<ConcreteObserver>> {
+  - productosEnAlerta : Set<String>
+  + actualizar(pedido : Pedido) : void
+  + verificarUmbral(producto : Producto) : boolean
+}
+
+class Pedido <<DomainEntity>> {
+  - idPedido : String
+  - ubicacionEntrega : String
+  - items : List<ItemPedido>
+  + obtenerDetalleResumen() : String
+}
+
+class ItemPedido <<DomainEntity>> {
+  - producto : Producto
+  - cantidad : int
+}
+
+class Producto <<DomainEntity>> {
+  - codigo : String
+  - nombre : String
+  - stockActual : int
+  - stockMinimo : int
+  + bajoStockMinimo() : boolean
+}
+
+GestorEventosPedido o--> "*" ObservadorPedido : notifica a
+ObservadorPedido <|.. NotificadorVendedor
+ObservadorPedido <|.. MonitorStockMinimo
+GestorEventosPedido ..> Pedido : emite evento
+ObservadorPedido ..> Pedido : lee detalle
+Pedido *-- "1..*" ItemPedido : contiene
+ItemPedido --> "1" Producto : referencia
+
+note left of NotificadorVendedor
+  RF-032 y RNF-011:
+  Envía alerta visual/sonora a todos
+  los vendedores activos en <= 5 s,
+  con hasta 3 reintentos sin confirmación.
+end note
+
+note right of MonitorStockMinimo
+  RF-011:
+  Verifica stockActual <= stockMinimo
+  tras confirmar pedido y mantiene alerta
+  visible hasta reposición.
+end note
+@enduml
+\end{pumltabla}
+
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=7.5cm,keepaspectratio]{diagramas/p02_observer.png}\par\vspace{3pt}
+{\small\textbf{Figura 1.} Diagrama de clases del patrón \textbf{Observer} para notificación de pedidos y control de stock mínimo.}
+\end{center}
+
+\textbf{5. Fragmentos de Código de Ejemplo e Implementación}
+
+Los fragmentos siguientes muestran la implementación en Java de las entidades de pedido/stock, el publicador y los observadores desacoplados conforme a \textbf{RF-032}, \textbf{RNF-011} y \textbf{RF-011}.
+
+\textbf{Fragmento 1: Entidades de dominio \bcode{Producto}, \bcode{ItemPedido} y \bcode{Pedido}}
+\begin{lstlisting}[style=javacode]
+package observer;
+
+/**
+ * Entidad de dominio Producto utilizada por MonitorStockMinimo (RF-011).
+ */
+public class Producto {
+    private final String codigo;
+    private final String nombre;
+    private int stockActual;
+    private final int stockMinimo;
+
+    public Producto(String codigo, String nombre, int stockActual, int stockMinimo) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.stockActual = stockActual;
+        this.stockMinimo = stockMinimo;
+    }
+
+    public void descontarStock(int cantidad) {
+        this.stockActual = Math.max(0, this.stockActual - cantidad);
+    }
+
+    public boolean bajoStockMinimo() {
+        return stockActual <= stockMinimo;
+    }
+
+    public String getCodigo() { return codigo; }
+    public String getNombre() { return nombre; }
+    public int getStockActual() { return stockActual; }
+    public int getStockMinimo() { return stockMinimo; }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=javacode]
+package observer;
+
+import java.util.List;
+
+/**
+ * Entidad de dominio Pedido que encapsula los datos requeridos en la alerta (RF-032).
+ */
+public class Pedido {
+    private final String idPedido;
+    private final String ubicacionEntrega;
+    private final List<ItemPedido> items;
+
+    public Pedido(String idPedido, String ubicacionEntrega, List<ItemPedido> items) {
+        this.idPedido = idPedido;
+        this.ubicacionEntrega = ubicacionEntrega;
+        this.items = List.copyOf(items);
+    }
+
+    public String obtenerDetalleResumen() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Pedido ").append(idPedido).append(" [Ubicación: ").append(ubicacionEntrega).append("] -> ");
+        for (int i = 0; i < items.size(); i++) {
+            ItemPedido item = items.get(i);
+            sb.append(item.getCantidad()).append("x ").append(item.getProducto().getNombre());
+            if (i < items.size() - 1) {
+                sb.append(", ");
+            }
+        }
+        return sb.toString();
+    }
+
+    public String getIdPedido() { return idPedido; }
+    public List<ItemPedido> getItems() { return items; }
+}
+\end{lstlisting}
+
+\textbf{Fragmento 2: Interfaz \bcode{ObservadorPedido} y publicador \bcode{GestorEventosPedido}}
+\begin{lstlisting}[style=javacode]
+package observer;
+
+/**
+ * Interfaz Suscriptor (Observer) que reaccionará ante eventos de nuevos pedidos.
+ */
+public interface ObservadorPedido {
+    void actualizar(Pedido pedido);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=javacode]
+package observer;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Sujeto / Publicador (Subject) del patrón Observer.
+ * Administra suscriptores y propaga el evento de nuevo pedido (RF-032, RNF-011, RF-011).
+ */
+public class GestorEventosPedido {
+    private final List<ObservadorPedido> observadores = new ArrayList<>();
+
+    public void suscribir(ObservadorPedido observador) {
+        if (observador != null && !observadores.contains(observador)) {
+            observadores.add(observador);
+        }
+    }
+
+    public void desuscribir(ObservadorPedido observador) {
+        observadores.remove(observador);
+    }
+
+    public void notificarNuevoPedido(Pedido pedido) {
+        for (ObservadorPedido observador : observadores) {
+            observador.actualizar(pedido);
+        }
+    }
+}
+\end{lstlisting}
+
+\textbf{Fragmento 3: Observadores concretos \bcode{NotificadorVendedor} y \bcode{MonitorStockMinimo}}
+\begin{lstlisting}[style=javacode]
+package observer;
+
+import java.util.List;
+
+/**
+ * Observador concreto 1: notifica a todos los vendedores activos
+ * el detalle exacto del nuevo pedido, con hasta 3 reintentos (RF-032, RNF-011).
+ */
+public class NotificadorVendedor implements ObservadorPedido {
+    private static final int MAX_REINTENTOS = 3;
+    private final List<String> vendedoresActivos;
+
+    public NotificadorVendedor(List<String> vendedoresActivos) {
+        this.vendedoresActivos = List.copyOf(vendedoresActivos);
+    }
+
+    @Override
+    public void actualizar(Pedido pedido) {
+        String mensaje = construirDetalleAlerta(pedido);
+        for (String vendedor : vendedoresActivos) {
+            boolean confirmado = false;
+            for (int intento = 1; intento <= MAX_REINTENTOS && !confirmado; intento++) {
+                confirmado = enviarConConfirmacion(vendedor, mensaje);
+            }
+        }
+    }
+
+    private String construirDetalleAlerta(Pedido pedido) {
+        return "[ALERTA NUEVO PEDIDO <=5s] " + pedido.obtenerDetalleResumen();
+    }
+
+    private boolean enviarConConfirmacion(String vendedor, String mensaje) {
+        System.out.println("Notificando a " + vendedor + ": " + mensaje);
+        return true;
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=javacode]
+package observer;
+
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * Observador concreto 2: verifica tras un pedido si algún producto
+ * alcanzó su stock mínimo para activar alerta administrativa (RF-011).
+ */
+public class MonitorStockMinimo implements ObservadorPedido {
+    private final Set<String> productosEnAlerta = new HashSet<>();
+
+    @Override
+    public void actualizar(Pedido pedido) {
+        for (ItemPedido item : pedido.getItems()) {
+            Producto producto = item.getProducto();
+            if (verificarUmbral(producto)) {
+                productosEnAlerta.add(producto.getCodigo());
+                System.out.println("[ALERTA STOCK MINIMO] " + producto.getNombre()
+                    + " (actual=" + producto.getStockActual()
+                    + ", minimo=" + producto.getStockMinimo() + ")");
+            } else {
+                productosEnAlerta.remove(producto.getCodigo());
+            }
+        }
+    }
+
+    public boolean verificarUmbral(Producto producto) {
+        return producto.bajoStockMinimo();
+    }
+
+    public Set<String> getProductosEnAlerta() {
+        return Collections.unmodifiableSet(productosEnAlerta);
+    }
+}
+\end{lstlisting}
+
+\textbf{6. Verificación de Comportamiento y Coherencia}
+
+\begin{center}
+{\bfseries\small Tabla 3: Verificación de reglas SRS sobre el diseño Observer}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|Y|}
+  \hline
+  \rowcolor{headgray} \textbf{Escenario Probado} & \textbf{Resultado Esperado (SRS)} & \textbf{Verificación en el Código de Ejemplo} \\
+  \hline
+  \textbf{Nuevo pedido con varios vendedores (RF-032)} & Avisar a todos los vendedores activos con cantidad, tipo y reintentar hasta 3 veces. & \bcode{NotificadorVendedor} itera sobre \bcode{vendedoresActivos} y aplica hasta 3 intentos por vendedor. \\
+  \hline
+  \textbf{Producto alcanza umbral mínimo (RF-011)} & Activar alerta y conservarla hasta que se reponga por encima del umbral. & \bcode{MonitorStockMinimo} agrega el código a \bcode{productosEnAlerta} al cumplir el umbral y lo retira cuando se supera. \\
+  \hline
+  \textbf{Cohesión de eventos (sin RF-020)} & No mezclar alertas de canchas dentro de la interfaz de pedidos. & \bcode{ObservadorPedido} recibe únicamente \bcode{Pedido}, manteniendo trazabilidad limpia en pedidos y stock. \\
+  \hline
+\end{tabularx}}
+\end{center}
+
+\textbf{Revisión crítica (coherencia y límites del ejemplo):}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Coherencia diagrama--código:} Todos los nombres de clases, métodos y relaciones definidos en el diagrama PlantUML coinciden exactamente con el código Java compilado en el paquete de ejemplo.
+  \item \textbf{Limitación declarada del prototipo de ejemplo:} En los fragmentos, el envío al vendedor se simula por consola dentro de \bcode{enviarConConfirmacion}. Al implementarse en el sistema final, deberá conectarse con el canal de notificaciones en tiempo real que asegure la latencia de $\le 5\text{ s}$ (\textbf{RNF-011}) y los avisos de canchas (\textbf{RF-020}) deberán modelarse en un publicador separado para no sobrecargar \bcode{ObservadorPedido}.
+\end{itemize}
+
+\vspace{0.2cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont C.-\quad CONCLUSIONES.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item \textbf{Cumplimiento del objetivo y bajo acoplamiento:} El patrón \textbf{Observer} permite que un mismo evento de nuevo pedido dispare alertas operativas al vendedor y validaciones de inventario al administrador sin acoplar la entidad ni el emisor a detalles de notificación.
+  \item \textbf{Corrección de alcance y cohesión:} Limitar \bcode{ObservadorPedido} exclusivamente a los requisitos \textbf{RF-032}, \textbf{RNF-011} y \textbf{RF-011} evita mezclar temporizadores de reservas de canchas (\textbf{RF-020}) dentro de una interfaz pensada para pedidos, logrando mayor claridad en el Cuaderno de Diseño.
+  \item \textbf{Extensibilidad controlada:} Si en versiones posteriores se requiere registrar métricas de ventas o bitácoras ante cada pedido, basta suscribir nuevos observadores sin modificar las clases existentes.
+\end{enumerate}
+
+\vspace{0.2cm}
+
+{\bfseries\fontsize{12pt}{14pt}\selectfont D.-\quad RECOMENDACIONES.-}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em]
+  \item \textbf{Modelar RF-020 en un publicador independiente:} Para el aviso de 10 minutos antes de finalizar una reserva de cancha, definir un evento o publicador propio de reservas en lugar de reutilizar \bcode{ObservadorPedido}.
+  \item \textbf{Ejecutar pruebas de concurrencia para RNF-011:} Verificar que ante 10 pedidos concurrentes, la notificación a múltiples vendedores activos mantenga el tiempo de entrega en $\le 5\text{ s}$ sin bloqueos entre observadores.
+  \item \textbf{Aislar fallos entre observadores:} Al ejecutar la notificación de cada nuevo pedido, conviene capturar excepciones por suscriptor para que un fallo puntual no bloquee a los demás.
+\end{enumerate}
+
+\vspace{0.25cm}
+
+{\bfseries\fontsize{11pt}{13pt}\selectfont FUENTES BIBLIOGRÁFICAS.-}
+
+\begin{itemize}[leftmargin=1.0cm, label={--}]
+  \small
+  \item Freeman, E., \& Robson, E. (2020). \textit{Head First Design Patterns: Building Extensible and Maintainable Object-Oriented Software} (2nd ed.). O'Reilly Media.
+  \item Gamma, E., Helm, R., Johnson, R., \& Vlissides, J. (1994). \textit{Design Patterns: Elements of Reusable Object-Oriented Software}. Addison-Wesley.
+  \item Quispe, D., Calvache, G., \& Díaz, V. (2026). \textit{Especificación de Requisitos de Software (SRS v4.0): Sistema de Pedidos y Reservas para Canchas Don Pepito (SPR) con Gestión de Ingresos (GI)} (\texttt{G2\_SRS29148\_30719.pdf}). Universidad de las Fuerzas Armadas ESPE.
+\end{itemize}
+
+\vspace{0.6cm}
+
+\begin{center}
+  {\bfseries\fontsize{12pt}{14pt}\selectfont Elaborado Por:}\\[2pt]
+  {\bfseries\fontsize{12pt}{14pt}\selectfont Estudiantes}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular}{|C{7.59cm}|C{7.59cm}|}
+  \hline
+  \rule{0pt}{3.2ex}Bryan Rosero\rule[-1.2ex]{0pt}{1.2ex} & Benjamín Robalino \\
+  \hline
+  \rule{0pt}{2.2cm} & \\
+  \hline
+  \rule{0pt}{3.2ex}Estudiante 1\rule[-1.2ex]{0pt}{1.2ex} & Estudiante 2 \\
+  \hline
+\end{tabular}
+\end{center}
+
+\end{document}

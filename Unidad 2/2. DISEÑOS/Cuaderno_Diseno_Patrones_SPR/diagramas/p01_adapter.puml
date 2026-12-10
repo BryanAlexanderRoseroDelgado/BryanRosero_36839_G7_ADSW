@@ -1,0 +1,79 @@
+@startuml
+title Patrón Adapter - Aislamiento de la Plataforma de Banca Móvil (SPR + GI)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam roundcorner 6
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #1E293B
+  FontSize 11
+}
+skinparam note {
+  BackgroundColor #FEF9C3
+  BorderColor #A16207
+  FontSize 10
+}
+
+class GestorPagoTransferencia <<Client>> {
+  - servicioBancario : ServicioBancario
+  + GestorPagoTransferencia(servicioBancario : ServicioBancario)
+  + procesarPago(tokenTransaccion : String, monto : double) : RespuestaBancaria
+  + procesarDevolucion(tokenTransaccion : String, monto : double, motivo : String) : RespuestaBancaria
+}
+
+interface ServicioBancario <<Target>> {
+  + verificarTransferencia(tokenTransaccion : String, monto : double) : RespuestaBancaria
+  + solicitarReembolso(tokenTransaccion : String, monto : double, motivo : String) : RespuestaBancaria
+}
+
+class RespuestaBancaria <<DTO>> {
+  - confirmado : boolean
+  - referenciaBanco : String
+  - codigoEstado : String
+  - mensaje : String
+  - marcaTiempo : String
+}
+
+class AdaptadorBancoPichincha <<Adapter>> {
+  - sdkBanco : ApiBancoPichinchaSDK
+  - tokensConfirmados : Set<String>
+  - timeoutSegundos : int = 5
+  - maxReintentos : int = 2
+  + AdaptadorBancoPichincha(sdkBanco : ApiBancoPichinchaSDK)
+  + verificarTransferencia(tokenTransaccion : String, monto : double) : RespuestaBancaria
+  + solicitarReembolso(tokenTransaccion : String, monto : double, motivo : String) : RespuestaBancaria
+}
+
+class AdaptadorSandbox <<AdapterPrueba>> {
+  - tokensConfirmados : Set<String>
+  + verificarTransferencia(tokenTransaccion : String, monto : double) : RespuestaBancaria
+  + solicitarReembolso(tokenTransaccion : String, monto : double, motivo : String) : RespuestaBancaria
+}
+
+class ApiBancoPichinchaSDK <<Adaptee>> {
+  + consultarMovimiento(idempotencyKey : String, montoCentavos : long, timeoutMs : int) : String
+  + reversarOperacion(idempotencyKey : String, montoCentavos : long, detalle : String) : String
+}
+
+GestorPagoTransferencia --> ServicioBancario : usa
+ServicioBancario ..> RespuestaBancaria : retorna
+ServicioBancario <|.. AdaptadorBancoPichincha
+ServicioBancario <|.. AdaptadorSandbox
+AdaptadorBancoPichincha --> ApiBancoPichinchaSDK : adapta contrato
+
+note right of AdaptadorBancoPichincha
+  Reglas RF-040 y RNF-013:
+  - tokenTransaccion garantiza idempotencia.
+  - Timeout máximo de 5 s por intento.
+  - Hasta 2 reintentos automáticos.
+  - Devuelve referencia y marca de tiempo (RNF-020).
+end note
+
+note bottom of AdaptadorSandbox
+  Requisito RNF-009:
+  Permite probar éxito, rechazo y devolución
+  en sandbox antes de pasar a producción.
+end note
+@enduml

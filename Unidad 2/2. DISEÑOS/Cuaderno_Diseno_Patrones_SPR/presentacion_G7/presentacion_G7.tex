@@ -1,0 +1,637 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% --- PAQUETES BÁSICOS ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+
+% --- TEMA Y ESTILO BEAMER PASTEL INSTITUCIONAL ESPE ---
+\usetheme{Boadilla}
+\usecolortheme{default}
+
+% Paleta de Colores Pastel Institucional ESPE
+\definecolor{CanvasBG}{RGB}{249, 250, 252}
+\definecolor{InkDark}{RGB}{45, 55, 72}
+\definecolor{ESPEGreen}{RGB}{178, 220, 194}
+\definecolor{ESPEGreenDark}{RGB}{72, 132, 98}
+\definecolor{ESPEGreenLight}{RGB}{238, 248, 242}
+
+\definecolor{DarkSlate}{RGB}{192, 220, 238}
+\definecolor{SlateAccent}{RGB}{68, 108, 142}
+\definecolor{SkyLight}{RGB}{238, 246, 252}
+
+\definecolor{CosmicIndigo}{RGB}{208, 204, 244}
+\definecolor{LavAccent}{RGB}{106, 95, 173}
+\definecolor{LavLight}{RGB}{245, 244, 253}
+
+\definecolor{PastelPeach}{RGB}{249, 218, 198}
+\definecolor{PeachAccent}{RGB}{184, 106, 76}
+\definecolor{PeachLight}{RGB}{254, 245, 240}
+
+\definecolor{LightGray}{RGB}{244, 246, 249}
+\definecolor{BorderGray}{RGB}{214, 221, 230}
+
+\setbeamercolor{background canvas}{bg=CanvasBG}
+\setbeamercolor{normal text}{fg=InkDark, bg=CanvasBG}
+\setbeamercolor{structure}{fg=ESPEGreenDark}
+\setbeamercolor{frametitle}{bg=ESPEGreen, fg=InkDark}
+\setbeamercolor{titlelike}{bg=DarkSlate, fg=InkDark}
+\setbeamercolor{palette primary}{bg=ESPEGreen, fg=InkDark}
+\setbeamercolor{palette secondary}{bg=DarkSlate, fg=InkDark}
+\setbeamercolor{palette tertiary}{bg=CosmicIndigo, fg=InkDark}
+
+\setbeamerfont{frametitle}{size=\normalsize, series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.82cm, dp=0.22cm, leftskip=0.55cm, rightskip=0.55cm]{frametitle}%
+    \parbox[c]{0.88\paperwidth}{%
+      \usebeamerfont{frametitle}\bfseries\color{InkDark}\insertframetitle%
+      \hfill%
+      \tikz[baseline=-0.5ex]{\fill[ESPEGreenDark!70] (0,0) circle (2.2pt); \fill[SlateAccent!70] (0.22,0) circle (2.2pt); \fill[LavAccent!70] (0.44,0) circle (2.2pt);}%
+    }%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  {\color{ESPEGreenDark!45}\hrule height 1pt}%
+}
+
+\setbeamertemplate{items}[circle]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+% Pie de página institucional
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{palette tertiary}%
+    \usebeamerfont{author in head/foot}\textbf{ESPE} | Ing. de Software
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{palette secondary}%
+    \usebeamerfont{title in head/foot}NRC 36839 -- Proyecto SPR + P.A.R.A.
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{palette primary}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}%
+    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}%
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% Estilo compacto para cajas pastel
+\tcbset{
+  pastelbox/.style={
+    arc=2mm,
+    boxrule=0.8pt,
+    coltitle=InkDark,
+    fonttitle=\scriptsize\bfseries,
+    top=4pt, bottom=4pt, left=6pt, right=6pt,
+    toptitle=3pt, bottomtitle=3pt
+  }
+}
+
+% Configuración de listings para código Java limpio
+\lstset{
+  language=Java,
+  basicstyle=\ttfamily\tiny,
+  keywordstyle=\color{LavAccent}\bfseries,
+  commentstyle=\color{SlateAccent!85}\itshape,
+  stringstyle=\color{PeachAccent},
+  numberstyle=\tiny\color{InkDark!50},
+  numbers=none,
+  breaklines=true,
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{BorderGray},
+  backgroundcolor=\color{LightGray},
+  tabsize=2,
+  xleftmargin=3pt,
+  xrightmargin=3pt,
+  aboveskip=2pt,
+  belowskip=2pt,
+  extendedchars=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+% Metadatos Institucionales
+\title[\textbf{Patrones en SPR + P.A.R.A. -- NRC 36839}]{\textbf{Patrones de Diseño en Implementación SPR + GI}}
+\subtitle{Perspectiva Funcional desde P.A.R.A. -- Grupo 7}
+\author[Rosero, Robalino \& Díaz]{Bryan Rosero \and Benjamín Robalino \and Victoria Díaz}
+\institute[ESPE]{Universidad de las Fuerzas Armadas ESPE\\
+Carrera de Ingeniería de Software\\
+Análisis y Diseño de Software -- NRC: 36839}
+\date{Diciembre 2026}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: PORTADA INSTITUCIONAL
+% ------------------------------------------------------------------------------
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[CanvasBG] (current page.north west) rectangle (current page.south east);
+    \fill[DarkSlate!50] ([xshift=1.5cm, yshift=-1.6cm]current page.south west) circle (3.2cm);
+    \fill[CosmicIndigo!40] ([xshift=-1.2cm, yshift=-2.2cm]current page.north east) circle (2.8cm);
+    \fill[ESPEGreen] (current page.north west) rectangle ([yshift=-1.2cm]current page.north east);
+    \draw[ESPEGreenDark!60, line width=1pt] ([yshift=-1.2cm]current page.north west) -- ([yshift=-1.2cm]current page.north east);
+    \node[anchor=west, text=InkDark, font=\small\bfseries] at ([xshift=0.8cm, yshift=-0.6cm]current page.north west) {UNIVERSIDAD DE LAS FUERZAS ARMADAS ESPE};
+    \node[anchor=east] at ([xshift=-0.8cm, yshift=-0.6cm]current page.north east) {
+      \includegraphics[height=0.75cm, keepaspectratio]{espe.png}
+    };
+  \end{tikzpicture}
+
+  \vspace{1.05cm}
+  \begin{center}
+    {\large \color{SlateAccent} \textbf{DEPARTAMENTO DE CIENCIAS DE LA COMPUTACIÓN}}\\[0.2ex]
+    {\normalsize \color{InkDark} \textbf{CARRERA DE INGENIERÍA DE SOFTWARE}}\\[1.1ex]
+
+    \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, arc=4mm, width=0.92\textwidth, halign=center, boxrule=1pt, top=7pt, bottom=7pt]
+      {\Large \color{InkDark} \textbf{Patrones de Diseño en Implementación: SPR + GI}}\\[0.5ex]
+      {\small \color{LavAccent} \textbf{Perspectiva Funcional desde la Estructura P.A.R.A. (Canchas Don Pepito)}}
+    \end{tcolorbox}
+
+    \vspace{0.25cm}
+    \begin{tcolorbox}[pastelbox, colback=white, colframe=ESPEGreenDark!75, width=0.88\textwidth, halign=center, arc=3mm, boxrule=0.9pt, top=6pt, bottom=6pt]
+      \small
+      \textbf{Universidad de las Fuerzas Armadas ESPE -- Sede Sangolquí}\\[0.3ex]
+      \textbf{Asignatura:} Análisis y Diseño de Software -- \textbf{NRC:} 36839\\[0.7ex]
+      \textbf{Estudiantes (Grupo 7):} Bryan Rosero, Benjamín Robalino \& Victoria Díaz\\[0.3ex]
+      \textbf{Docente:} Ing. Jenny Ruiz\\[0.3ex]
+      \textbf{Enfoque:} Implementación Funcional de \textbf{Adapter}, \textbf{Observer} y \textbf{State} (Base SRS v4.0)
+    \end{tcolorbox}
+  \end{center}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: HOJA DE RUTA (100% IMPLEMENTACIÓN DESDE P.A.R.A.)
+% ------------------------------------------------------------------------------
+\begin{frame}{Hoja de Ruta: Del Espacio P.A.R.A. a la Implementación}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={1. Enfoque P.A.R.A. Centrado en Implementación}, top=3pt, bottom=3pt]
+        \begin{itemize}\setlength\itemsep{0.08em}
+          \scriptsize
+          \item Proyecto activo: \textbf{SPR + Gestión de Ingresos (Canchas Don Pepito)}.
+          \item Alineación entre Notion P.A.R.A., Sprints de Jira y código ejecutable.
+          \item Trazabilidad directa con el \textbf{SRS v4.0} (\texttt{G2\_SRS29148\_30719.pdf}).
+        \end{itemize}
+      \end{tcolorbox}
+      \vspace{0.05cm}
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={2. Alcance Acotado: 3 Patrones sin Capas}, top=3pt, bottom=3pt]
+        \begin{itemize}\setlength\itemsep{0.08em}
+          \scriptsize
+          \item \textbf{Adapter:} Aislamiento de Banco Pichincha y \textit{sandbox}.
+          \item \textbf{Observer:} Alertas de nuevos pedidos y stock mínimo.
+          \item \textbf{State:} Control lineal estricto del ciclo de vida del pedido.
+          \item \textit{Excluidos:} Capas arquitectónicas y Facade en esta entrega.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={3. Implementación Funcional en Código Java}, top=3pt, bottom=3pt]
+        \begin{itemize}\setlength\itemsep{0.08em}
+          \scriptsize
+          \item Reglas operativas reales codificadas y compiladas en Java 21.
+          \item Idempotencia, \textit{timeout} 5\,s y 2 reintentos en pagos bancarios.
+          \item Notificación concurrente $\le 5\text{ s}$ y rechazo del 100\% de saltos de estado.
+        \end{itemize}
+      \end{tcolorbox}
+      \vspace{0.05cm}
+      \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, colbacktitle=PastelPeach, title={4. Trazabilidad en Cuaderno de Diseño y Pruebas}, top=3pt, bottom=3pt]
+        \begin{itemize}\setlength\itemsep{0.08em}
+          \scriptsize
+          \item Carga separada por patrón en \textbf{NotebookLM (Cuaderno 1: Diseño)}.
+          \item Reorganización limpia de \textbf{Proyecto / Áreas / Recursos / Archivos}.
+          \item Verificación funcional de casos límite del SRS.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: ESTRUCTURA P.A.R.A. PARA IMPLEMENTACIÓN
+% ------------------------------------------------------------------------------
+\begin{frame}{Estructura P.A.R.A. Aplicada a la Implementación en Notion}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={P -- Proyecto (Activo: Implementación SPR + GI)}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{0.12em}
+          \item \textbf{Meta activa:} Construir el núcleo funcional y banca móvil.
+          \item \textbf{Alcance ejecutable:} 7 módulos del SRS + Sprints Jira (\texttt{SCRUM-22..33}).
+          \item \textbf{Entregables vivos:} SRS v4.0, Casos de Uso, Prototipo Vercel y matriz de pruebas funcionales.
+        \end{itemize}
+      \end{tcolorbox}
+      \vspace{0.08cm}
+      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={R -- Recursos (Insumos Reutilizables)}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{0.12em}
+          \item \textbf{NotebookLM Cuaderno 1 (Diseño):} SRS + 3 PDFs de patrones separados.
+          \item \textbf{Artefactos técnicos:} Diagramas PlantUML (\texttt{.puml/.png}) y paquetes Java (\texttt{codigo\_ejemplo/}).
+          \item \textbf{Normativa:} LOPDP y Ley de Comercio Electrónico (\textbf{RNF-020}).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={A -- Áreas (Responsabilidades Continuas)}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{0.12em}
+          \item \textbf{Gestión de requisitos:} Trazabilidad continua contra SRS v4.0.
+          \item \textbf{Diseño OOP y Patrones:} \textbf{Adapter}, \textbf{Observer} y \textbf{State} documentados sin capas arquitectónicas.
+          \item \textbf{Implementación y Pruebas:} Reglas críticas en código y sandbox.
+          \item \textbf{UI/UX:} Consistencia con prototipo de usabilidad.
+        \end{itemize}
+      \end{tcolorbox}
+      \vspace{0.08cm}
+      \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, colbacktitle=PastelPeach, title={A -- Archivos (Solo Histórico Inactivo)}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{0.12em}
+          \item \textbf{Regla P.A.R.A.:} Lo activo (SRS y checklist vigente) pasa a \textbf{Proyecto}.
+          \item \textbf{Aquí queda:} La propuesta descartada de 5 patrones (que incluía \textit{Facade}) y borradores históricos reemplazados.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: MAPA FUNCIONAL DE IMPLEMENTACIÓN (MÓDULOS + SPRINT + PATRÓN)
+% ------------------------------------------------------------------------------
+\begin{frame}{Mapa Funcional: Módulos del SPR, Sprints y Patrones Elegidos}
+  \begin{table}[h]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.22}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.6cm}}
+      \toprule
+      \rowcolor{ESPEGreen}
+      \textbf{Módulo / Área Funcional} & \textbf{Sprint Jira} & \textbf{Patrón Implementado} & \textbf{Problema Funcional que Resuelve (SRS)} \\
+      \midrule
+      \rowcolor{SkyLight}
+      \textbf{Gestión de Ingresos (GI)} & Sprint 2 (\texttt{SCRUM-30..33}) & \textbf{Adapter} (Estructural) & Aísla API de Banco Pichincha (\textbf{RF-040}, \textbf{RF-041}, \textbf{RNF-009}); aplica \textit{timeout} 5\,s, 2 reintentos e idempotencia. \\
+      \rowcolor{white}
+      \textbf{Pedidos y Productos} & Sprint 0--1 (\texttt{SCRUM-22..29}) & \textbf{Observer} (Comportamental) & Notifica nuevo pedido al vendedor en $\le 5\text{ s}$ (\textbf{RF-032}, \textbf{RNF-011}) y alerta stock mínimo (\textbf{RF-011}). \\
+      \rowcolor{LavLight}
+      \textbf{Pedidos (Ciclo de Vida)} & Sprint 1 (\texttt{SCRUM-27..29}) & \textbf{State} (Comportamental) & Impone secuencia lineal estricta y bloquea cancelación tras preparación (\textbf{RF-034}, \textbf{RF-035}, \textbf{RF-037}). \\
+      \bottomrule
+    \end{tabular}%
+    }
+  \end{table}
+
+  \vspace{0.15cm}
+  \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, width=\textwidth, halign=center]
+    \scriptsize \textbf{Decisión Metodológica (Entrega Actual):} No se implementan capas de arquitectura ni el patrón \textit{Facade}; cada patrón resuelve un cuello de botella funcional concreto directamente en el dominio OOP.
+  \end{tcolorbox}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: PATRÓN 1 - ADAPTER (MODELO Y TRAZABILIDAD)
+% ------------------------------------------------------------------------------
+\begin{frame}{Patrón 1: Adapter -- Aislamiento de la Banca Móvil (GI)}
+  \begin{columns}[T]
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Reglas Funcionales Cubiertas}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{0.14em}
+          \item \textbf{RF-040 y RNF-013:} Espera máxima de \textbf{5\,s}, hasta \textbf{2 reintentos} automáticos e \textbf{idempotencia} vía \texttt{tokenTransaccion}.
+          \item \textbf{RF-041:} Devoluciones uniformes mediante \texttt{solicitarReembolso}.
+          \item \textbf{RNF-009:} \texttt{AdaptadorSandbox} intercambiado en pruebas (éxito, rechazo y devolución).
+          \item \textbf{RNF-020:} Retorna \texttt{RespuestaBancaria} con referencia y marca de tiempo no editables.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.54\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=white, colframe=SlateAccent!60, colbacktitle=DarkSlate, title={Diagrama de Clases (Sin Capas de Arquitectura)}]
+        \centering
+        \includegraphics[width=\linewidth, height=4.4cm, keepaspectratio]{../diagramas/p01_adapter.png}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: PATRÓN 1 - ADAPTER (CÓDIGO DE IMPLEMENTACIÓN)
+% ------------------------------------------------------------------------------
+\begin{frame}[fragile]{Implementación Java: Adapter (Idempotencia, Timeout y Reintentos)}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Target y Cliente Desacoplado}]
+\begin{lstlisting}
+public interface ServicioBancario {
+    RespuestaBancaria verificarTransferencia(
+        String tokenTransaccion, double monto);
+    RespuestaBancaria solicitarReembolso(
+        String tokenTransaccion, double monto, String motivo);
+}
+
+public class GestorPagoTransferencia {
+    private final ServicioBancario servicioBancario;
+    public GestorPagoTransferencia(ServicioBancario sb) {
+        this.servicioBancario = sb;
+    }
+    public RespuestaBancaria procesarPago(
+            String token, double monto) {
+        return servicioBancario
+            .verificarTransferencia(token, monto);
+    }
+}
+\end{lstlisting}
+        \tiny \color{SlateAccent}\textbf{Impacto funcional:} Cambiar entre \texttt{AdaptadorSandbox} (pruebas RNF-009) y producción no altera el código de cobro.
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.52\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={AdaptadorBancoPichincha (RF-040 / RNF-013)}]
+\begin{lstlisting}
+public RespuestaBancaria verificarTransferencia(
+        String tokenTransaccion, double monto) {
+    if (tokensConfirmados.containsKey(tokenTransaccion))
+        return tokensConfirmados.get(tokenTransaccion);
+
+    long centavos = Math.round(monto * 100);
+    String cruda = "TIMEOUT";
+    for (int i = 0; i <= 2; i++) { // hasta 2 reintentos
+        cruda = sdkBanco.consultarMovimiento(
+            tokenTransaccion, centavos, 5000); // max 5s
+        if (!"TIMEOUT".equals(cruda)) break;
+    }
+    if (cruda.startsWith("APROBADO|")) {
+        RespuestaBancaria ok = new RespuestaBancaria(
+            true, cruda.split("\\|")[1], "confirmado", "OK");
+        tokensConfirmados.put(tokenTransaccion, ok);
+        return ok;
+    }
+    return new RespuestaBancaria(false, "", "rechazado", cruda);
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: PATRÓN 2 - OBSERVER (MODELO Y TRAZABILIDAD)
+% ------------------------------------------------------------------------------
+\begin{frame}{Patrón 2: Observer -- Alertas de Pedidos y Stock Mínimo}
+  \begin{columns}[T]
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={Trazabilidad Acotada (Sin Mezclar Canchas)}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{0.14em}
+          \item \textbf{RF-032:} Alerta visual/sonora con cantidad y productos; avisa a todos los vendedores activos con hasta \textbf{3 reintentos}.
+          \item \textbf{RNF-011 y RNF-012:} Entrega en máximo \textbf{5 segundos} con ubicación del cliente.
+          \item \textbf{RF-011:} Evalúa umbral de \textbf{stock mínimo} tras el pedido y mantiene alerta hasta reposición.
+          \item \textit{Corrección clave:} Se excluye \textbf{RF-020} (canchas) de \texttt{ObservadorPedido}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.54\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=white, colframe=ESPEGreenDark!60, colbacktitle=ESPEGreen, title={Diagrama de Clases (Sin Infraestructura)}]
+        \centering
+        \includegraphics[width=\linewidth, height=4.4cm, keepaspectratio]{../diagramas/p02_observer.png}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: PATRÓN 2 - OBSERVER (CÓDIGO DE IMPLEMENTACIÓN)
+% ------------------------------------------------------------------------------
+\begin{frame}[fragile]{Implementación Java: Observer (Publicador y Suscriptores)}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=white, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Publicador GestorEventosPedido}]
+\begin{lstlisting}
+public interface ObservadorPedido {
+    void actualizar(Pedido pedido);
+}
+
+public class GestorEventosPedido {
+    private final List<ObservadorPedido> obs = new ArrayList<>();
+
+    public void suscribir(ObservadorPedido o) {
+        if (o != null && !obs.contains(o)) obs.add(o);
+    }
+
+    public void notificarNuevoPedido(Pedido pedido) {
+        for (ObservadorPedido o : obs) {
+            o.actualizar(pedido);
+        }
+    }
+}
+\end{lstlisting}
+        \tiny \color{SlateAccent}\textbf{Ventaja:} Cumple OCP; añadir auditoría o métricas solo requiere un nuevo suscriptor.
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.52\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={NotificadorVendedor y MonitorStockMinimo}]
+\begin{lstlisting}
+// NotificadorVendedor (RF-032, RNF-011)
+public void actualizar(Pedido pedido) {
+    String msg = "[ALERTA <=5s] " + pedido.obtenerDetalleResumen();
+    for (String v : vendedoresActivos) {
+        boolean ok = false;
+        for (int t = 1; t <= 3 && !ok; t++)
+            ok = enviarConConfirmacion(v, msg);
+    }
+}
+
+// MonitorStockMinimo (RF-011)
+public void actualizar(Pedido pedido) {
+    for (ItemPedido item : pedido.getItems()) {
+        Producto p = item.getProducto();
+        if (p.bajoStockMinimo()) productosEnAlerta.add(p.getCodigo());
+        else productosEnAlerta.remove(p.getCodigo());
+    }
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9: PATRÓN 3 - STATE (MODELO Y TRAZABILIDAD)
+% ------------------------------------------------------------------------------
+\begin{frame}{Patrón 3: State -- Ciclo de Vida Estricto del Pedido}
+  \begin{columns}[T]
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={Reglas Funcionales de Transición}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{0.14em}
+          \item \textbf{RF-034:} Secuencia lineal obligatoria: \texttt{pendiente} $\rightarrow$ \texttt{en preparación} $\rightarrow$ \texttt{despachado} $\rightarrow$ \texttt{entregado}; rechaza el \textbf{100\%} de saltos inválidos.
+          \item \textbf{RF-035:} Al despachar registra \texttt{horaDespacho} exacta en el pedido.
+          \item \textbf{RF-037:} Cliente solo cancela en \texttt{pendiente} (libera stock y pide reembolso); en preparación bloquea cancelación.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.54\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=white, colframe=LavAccent!60, colbacktitle=CosmicIndigo, title={Diagrama de Clases (Pedido + 5 Estados Concretos)}]
+        \centering
+        \includegraphics[width=\linewidth, height=4.4cm, keepaspectratio]{../diagramas/p03_state.png}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10: PATRÓN 3 - STATE (CÓDIGO DE IMPLEMENTACIÓN)
+% ------------------------------------------------------------------------------
+\begin{frame}[fragile]{Implementación Java: State (Contexto Pedido y Estados Concretos)}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=LavLight, colframe=LavAccent!70, colbacktitle=CosmicIndigo, title={Contexto Pedido (Delegación Sin If/Else)}]
+\begin{lstlisting}
+public class Pedido {
+    private EstadoPedido estadoActual;
+
+    public Pedido(String id, String ubicacion, boolean pagado) {
+        this.idPedido = id;
+        this.ubicacionEntrega = ubicacion;
+        this.pagoAsociado = pagado;
+        this.estadoActual = new EstadoPendiente();
+    }
+
+    public void cambiarEstado(EstadoPedido nuevo) {
+        this.estadoActual = nuevo;
+    }
+    public void preparar()  { estadoActual.preparar(this); }
+    public void despachar() { estadoActual.despachar(this); }
+    public void entregar()  { estadoActual.entregar(this); }
+    public void cancelar()  { estadoActual.cancelar(this); }
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.52\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=PeachLight, colframe=PeachAccent!70, colbacktitle=PastelPeach, title={Reglas en EstadoPendiente y EstadoEnPreparacion}]
+\begin{lstlisting}
+// En EstadoPendiente (RF-037)
+public void cancelar(Pedido pedido) {
+    pedido.marcarStockLiberado();
+    if (pedido.isPagoAsociado())
+        pedido.marcarReembolsoSolicitado();
+    pedido.cambiarEstado(new EstadoCancelado());
+}
+
+// En EstadoEnPreparacion (RF-035 y RF-037)
+public void despachar(Pedido pedido) {
+    pedido.registrarHoraDespacho(LocalDateTime.now().toString());
+    pedido.cambiarEstado(new EstadoDespachado());
+}
+public void cancelar(Pedido pedido) {
+    throw new IllegalStateException(
+        "No permitido cancelar en preparacion (RF-037).");
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 11: FLUJO INTEGRADO DE IMPLEMENTACIÓN Y PRUEBAS
+% ------------------------------------------------------------------------------
+\begin{frame}{Flujo Funcional Integrado y Verificación en Java}
+  \centering
+  \begin{tikzpicture}[
+    scale=0.88, every node/.style={transform shape},
+    stepnode/.style={rectangle, rounded corners=3mm, minimum width=3.2cm, minimum height=1.25cm, align=center, draw=InkDark, line width=0.8pt, font=\scriptsize\bfseries},
+    arrow/.style={-{Stealth[length=2.5mm]}, line width=1.1pt, draw=InkDark!75}
+  ]
+    \node (p1) [stepnode, fill=LavLight, draw=LavAccent] at (-5.3, 0) {
+      \textbf{1. Creación de Pedido}\\
+      \tiny\textnormal{\textbf{Patrón State} (\texttt{EstadoPendiente})}\\
+      \tiny\textnormal{Controla transiciones RF-034 / RF-037}
+    };
+
+    \node (p2) [stepnode, fill=SkyLight, draw=SlateAccent] at (0, 0) {
+      \textbf{2. Validación Bancaria}\\
+      \tiny\textnormal{\textbf{Patrón Adapter} (\texttt{ServicioBancario})}\\
+      \tiny\textnormal{Token idempotente, 5\,s, 2 reintentos}
+    };
+
+    \node (p3) [stepnode, fill=ESPEGreenLight, draw=ESPEGreenDark] at (5.3, 0) {
+      \textbf{3. Eventos y Stock}\\
+      \tiny\textnormal{\textbf{Patrón Observer} (\texttt{GestorEventosPedido})}\\
+      \tiny\textnormal{Alerta vendedor $\le 5\text{ s}$ + umbral stock}
+    };
+
+    \draw [arrow] (p1) -- node[above=4pt, align=center, font=\tiny\bfseries, text=InkDark] {si paga\\transferencia} (p2);
+    \draw [arrow] (p2) -- node[above=4pt, align=center, font=\tiny\bfseries, text=InkDark] {pago\\confirmado} (p3);
+  \end{tikzpicture}
+
+  \vspace{0.25cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={Resultados Verificados en Compilación y Ejecución}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{0.15em}
+          \item \textbf{Adapter:} Idempotencia confirmada (\texttt{IDEMP=true}), timeout mapeado a \texttt{rechazado}, reembolso y sandbox validados.
+          \item \textbf{Observer:} Alerta emitida a \texttt{Vendedor\_1} y \texttt{Vendedor\_2} + alerta activa de stock mínimo (\texttt{P01}).
+          \item \textbf{State:} Transición lineal a \texttt{entregado}; cancelación en preparación rechazada y stock liberado al cancelar en \texttt{pendiente}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!70, colbacktitle=DarkSlate, title={Conexión Directa con Cuaderno y P.A.R.A.}]
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{0.15em}
+          \item \textbf{NotebookLM Cuaderno 1 (Diseño):} Carga el SRS + los 3 PDFs independientes sin ruido arquitectónico.
+          \item \textbf{Notion P.A.R.A.:} La sección vacía de patrones en \textit{Áreas} se completa y enlaza con el Sprint activo en \textit{Proyecto}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 12: CONCLUSIONES Y CIERRE
+% ------------------------------------------------------------------------------
+\begin{frame}{Conclusiones de Implementación y Cierre Académico}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=ESPEGreenLight, colframe=ESPEGreenDark!70, colbacktitle=ESPEGreen, title={Conclusiones Clave}]
+        \scriptsize
+        \begin{enumerate}\setlength\itemsep{0.25em}
+          \item \textbf{P.A.R.A. + Implementación real:} Separar lo activo (\textit{Proyecto}), prácticas continuas (\textit{Áreas}) y artefactos de código/PlantUML (\textit{Recursos}) evita duplicidad entre Notion, Jira y el código.
+          \item \textbf{Precisión sobre cantidad:} Tres patrones bien justificados (\textbf{Adapter}, \textbf{Observer}, \textbf{State}) resuelven los puntos críticos del SRS sin sobre-ingeniería ni mezcla temprana de capas arquitectónicas.
+          \item \textbf{Trazabilidad probada:} Cada regla crítica del SRS (timeout 5\,s, idempotencia, alerta $\le 5\text{ s}$, stock mínimo y rechazo de saltos) queda respaldada por diagramas y código Java verificable.
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[pastelbox, colback=SkyLight, colframe=SlateAccent!75, colbacktitle=DarkSlate, title={Agradecimiento y Preguntas}, halign=center]
+        \vspace{0.18cm}
+        {\normalsize \textbf{¡Muchas Gracias por su Atención!}}\\[0.8ex]
+        {\footnotesize \textbf{Grupo 7 -- NRC 36839}}\\[1.1ex]
+        \scriptsize
+        \textbf{Estudiantes:}\\
+        Bryan Rosero\\
+        Benjamín Robalino\\
+        Victoria Díaz\\[1ex]
+        \textbf{Docente:}\\
+        Ing. Jenny Ruiz\\[1.2ex]
+        \textit{Espacio abierto para preguntas.}
+        \vspace{0.15cm}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
